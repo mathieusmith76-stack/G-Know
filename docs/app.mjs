@@ -944,13 +944,15 @@ function donnerAvis() {
     etoiles.append(b);
   }
 
-  const sujet = el('select', 'large');
+  const sujet = el('select');
   sujet.setAttribute('aria-label', t('avisSujet'));
   for (const id of SUJETS_AVIS) {
     const option = el('option', '', t(`avis_${id}`));
     option.value = id;
     sujet.append(option);
   }
+  const ligne = el('div', 'tete');
+  ligne.append(etoiles, sujet);
 
   const texte = el('textarea', 'saisie');
   texte.rows = 2;
@@ -977,7 +979,7 @@ function donnerAvis() {
     envoyer.disabled = !note;
   });
   noter(0);
-  const bloc = volet(t('avis'), etoiles, sujet, texte, envoyer, message);
+  const bloc = volet(t('avis'), ligne, texte, envoyer, message);
   bloc.addEventListener('change', (e) => e.stopPropagation()); // ne touche pas au code de transfert
   return bloc;
 }
