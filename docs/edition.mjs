@@ -109,6 +109,11 @@ export function verifierEdition(edition, attendues) {
     if (!SANS_SOURCE.has(id) && !(rempli(s?.source?.nom) && lienSur(s?.source?.url))) {
       erreurs.push(`${id} : source https manquante`);
     }
+    // La traduction est exigée pour l'édition du jour, et vérifiée dès qu'elle est là.
+    if (attendues || s?.en) {
+      if (!rempli(s?.en?.titre) || !rempli(s?.en?.texte)) erreurs.push(`${id} : version anglaise manquante`);
+      else if (s.en.texte.length > TEXTE_MAX) erreurs.push(`${id} : texte anglais trop long (${s.en.texte.length}/${TEXTE_MAX})`);
+    }
   }
   for (const id of attendues ?? ['question']) if (!vues.has(id)) erreurs.push(`rubrique manquante : ${id}`);
   if (attendues) for (const id of vues) if (!attendues.includes(id)) erreurs.push(`rubrique en trop : ${id}`);

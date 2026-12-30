@@ -1,4 +1,5 @@
 import { RUBRIQUES, lienSur } from './edition.mjs';
+import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { STYLES, aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
@@ -30,28 +31,34 @@ let etat = lireEtat(lireStockage());
 let edition = null;
 let vue = 'jour';
 
+const t = (nom) => TEXTES[etat.langue][nom];
+const theme = (rubrique) => nomTheme(rubrique, etat.langue);
+const groupe = (nom) => nomFamille(nom, etat.langue);
+
 function enregistrer() {
   try {
     localStorage.setItem(CLE, JSON.stringify(etat));
     return true;
   } catch (erreur) {
     console.warn('Impossible d’enregistrer', erreur);
-    $('#avis').textContent = 'Ce navigateur ne permet pas d’enregistrer tes choix.';
+    $('#avis').textContent = t('stockage');
     return false;
   }
 }
 
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const aujourdHui = () => iso(new Date());
-const jour = (date, options) => new Date(`${date}T12:00:00`).toLocaleDateString('fr-FR', options);
+const jour = (date, options) => new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), options);
 
 const rubriqueDe = (id) => RUBRIQUES.find((r) => r.id === id);
 const themes = () => etat.themes ?? themesParDefaut();
 
 function carte(section, date, etiquette) {
   const rubrique = rubriqueDe(section.id);
+  const { titre, texte } = traduire(section, etat.langue);
   const article = el('article', `carte ${rubrique.id}`);
   const coeur = bouton('coeur', '', () => {
+    // Le like garde le texte français et sa traduction : il suit la langue choisie.
     etat = { ...etat, likes: basculerLike(etat.likes, date, section, aujourdHui()) };
     enregistrer();
     // Dans le fil du jour, on ne redessine pas tout pour garder la position de lecture.
@@ -62,15 +69,15 @@ function carte(section, date, etiquette) {
     const aime = estAime(etat.likes, date, section);
     coeur.textContent = aime ? '♥' : '♡';
     coeur.setAttribute('aria-pressed', String(aime));
-    coeur.setAttribute('aria-label', aime ? `Retirer « ${section.titre} » des favoris` : `Garder « ${section.titre} »`);
+    coeur.setAttribute('aria-label', `${aime ? t('retirer') : t('garder')} : ${titre}`);
   };
   majCoeur();
   // Le cœur partage la première ligne avec la rubrique ; la source ferme la carte.
   const tete = el('div', 'entete');
-  tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${rubrique.nom}`), coeur);
-  article.append(tete, el('h2', '', section.titre), el('p', '', section.texte));
+  tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${theme(rubrique)}`), coeur);
+  article.append(tete, el('h2', '', titre), el('p', '', texte));
   if (section.source && lienSur(section.source.url)) {
-    const source = el('a', 'source', `Source : ${section.source.nom}`);
+    const source = el('a', 'source', `${t('source')} ${section.source.nom}`);
     source.href = section.source.url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
@@ -79,7 +86,7 @@ function carte(section, date, etiquette) {
   return article;
 }
 
-const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, source: like.source });
+const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, source: like.source, en: like.en });
 
 function afficherJour() {
   const page = $('#page');
@@ -100,27 +107,27 @@ function afficherJour() {
     .sort((a, b) => rang(a) - rang(b));
   for (const { rubrique, s } of visibles) {
     // Un seul raccourci par famille, même si une édition en contient plusieurs sujets.
-    const raccourci = rubrique.id === 'question' ? '🤔 Question' : s.bonus ? '🎁 Bonus' : rubrique.groupe;
+    const raccourci = rubrique.id === 'question' ? t('question') : s.bonus ? t('bonus') : groupe(rubrique.groupe);
     if (![...sommaire.children].some((a) => a.textContent === raccourci)) {
       const lien = el('a', '', raccourci);
       lien.href = `#${rubrique.id}`;
       sommaire.append(lien);
     }
-    const famille = s.bonus ? '🎁 Bonus' : rubrique.groupe;
-    const article = carte(s, edition.date, `${famille} · ${rubrique.emoji} ${rubrique.nom}`);
+    const famille = s.bonus ? t('bonus') : groupe(rubrique.groupe);
+    const article = carte(s, edition.date, `${famille} · ${rubrique.emoji} ${theme(rubrique)}`);
     article.id = rubrique.id;
     page.append(article);
   }
-  if (!visibles.length) page.append(el('p', 'vide', 'Rien aujourd’hui pour tes thèmes. Ajoutes-en dans Réglages.'));
+  if (!visibles.length) page.append(el('p', 'vide', t('rien')));
 
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
   const duJour = new Set(edition.sections.map((s) => cle(edition.date, s)));
   const rappels = aRevoir(etat.likes.filter((l) => !duJour.has(l.cle)), aujourdHui());
   if (rappels.length) {
-    page.append(el('h3', 'intertitre', 'Tu t’en souviens ?'));
+    page.append(el('h3', 'intertitre', t('souviens')));
     for (const like of rappels) {
       const rubrique = rubriqueDe(like.rubrique);
-      page.append(carte(commeSection(like), like.date, `${rubrique.emoji} Aimé le ${jour(like.ajoute, { day: 'numeric', month: 'long' })}`));
+      page.append(carte(commeSection(like), like.date, `${rubrique.emoji} ${t('aimeLe')} ${jour(like.ajoute, { day: 'numeric', month: 'long' })}`));
     }
   }
 }
@@ -130,16 +137,18 @@ function afficherFavoris() {
   page.replaceChildren();
   const groupes = parTheme(etat.likes);
   if (!groupes.length) {
-    page.append(el('p', 'vide', 'Rien ici pour l’instant. Touche ♡ sous une info que tu veux raconter.'));
+    page.append(el('p', 'vide', t('aucunFavori')));
     return;
   }
   for (const { rubrique, likes } of groupes) {
-    page.append(el('h3', 'intertitre', `${rubrique.emoji} ${rubrique.nom}`));
+    page.append(el('h3', 'intertitre', `${rubrique.emoji} ${theme(rubrique)}`));
     for (const like of likes) {
       page.append(carte(commeSection(like), like.date, jour(like.date, { day: 'numeric', month: 'long', year: 'numeric' })));
     }
   }
 }
+
+const alphabetique = (nom) => (a, b) => nom(a).localeCompare(nom(b), etat.langue);
 
 // Une famille : sa case coche tout, le bouton montre le détail.
 function famille({ nom, rubriques }) {
@@ -148,17 +157,17 @@ function famille({ nom, rubriques }) {
   const etiquette = el('label');
   const tout = el('input');
   tout.type = 'checkbox';
-  etiquette.append(tout, nom);
+  etiquette.append(tout, groupe(nom));
 
   const liste = el('div', 'choix');
   liste.hidden = true;
-  const cases = rubriques.map((rubrique) => {
+  const cases = [...rubriques].sort(alphabetique(theme)).map((rubrique) => {
     const choix = el('label');
     const caseACocher = el('input');
     caseACocher.type = 'checkbox';
     caseACocher.value = rubrique.id;
     caseACocher.checked = themes().includes(rubrique.id);
-    choix.append(caseACocher, `${rubrique.emoji} ${rubrique.nom}`);
+    choix.append(caseACocher, `${rubrique.emoji} ${theme(rubrique)}`);
     liste.append(choix);
     return caseACocher;
   });
@@ -173,7 +182,7 @@ function famille({ nom, rubriques }) {
     tout.indeterminate = n > 0 && n < cases.length;
     deplier.textContent = `${n}/${cases.length} ${liste.hidden ? '▸' : '▾'}`;
     deplier.setAttribute('aria-expanded', String(!liste.hidden));
-    deplier.setAttribute('aria-label', `Détail de ${nom} : ${n} sur ${cases.length} cochés`);
+    deplier.setAttribute('aria-label', `${t('detail')} ${groupe(nom)} : ${n}/${cases.length}`);
   };
   tout.addEventListener('change', () => {
     for (const c of cases) c.checked = tout.checked;
@@ -189,27 +198,26 @@ function famille({ nom, rubriques }) {
 
 function choixThemes(premiereFois) {
   const bloc = el('form', 'bloc');
-  bloc.append(el('h2', '', premiereFois ? 'Choisis tes thèmes' : 'Mes thèmes'));
-  if (premiereFois) bloc.append(el('p', '', 'Tu pourras les changer dans les réglages.'));
+  bloc.append(el('h2', '', premiereFois ? t('choisis') : t('mesThemes')));
+  if (premiereFois) bloc.append(el('p', '', t('plusTard')));
 
   const liste = el('div', 'familles');
-  liste.append(...parGroupes().map(famille));
+  liste.append(...parGroupes().sort(alphabetique((g) => groupe(g.nom))).map(famille));
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
-  const valider = el('button', 'principal', 'C’est parti');
-  const aide = el('p', 'vide', 'Coche une famille, ou ouvre-la (▸). Chaque matin : un sujet par famille et trois bonus.');
-  bloc.append(aide, liste);
+  const valider = el('button', 'principal', t('partir'));
+  bloc.append(el('p', 'vide', t('aide')), liste);
   if (premiereFois) bloc.append(valider);
   bloc.append(message);
 
   const garder = () => {
     const choisis = [...liste.querySelectorAll('.choix input:checked')].map((c) => c.value);
     if (!choisis.length) {
-      message.textContent = 'Garde au moins un thème.';
+      message.textContent = t('unTheme');
       return false;
     }
     etat = { ...etat, themes: choisis };
-    message.textContent = enregistrer() ? 'Enregistré ✓' : 'Non enregistré.';
+    message.textContent = enregistrer() ? t('enregistre') : t('nonEnregistre');
     return true;
   };
   // Dans les réglages, chaque case est enregistrée dès qu'on la touche.
@@ -228,38 +236,61 @@ function appliquerStyle() {
   $('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--fond').trim();
 }
 
-function choixStyle() {
+// Les textes fixes de la page : onglets, date et phrase de fin.
+function appliquerLangue() {
+  document.documentElement.lang = etat.langue;
+  for (const b of document.querySelectorAll('#onglets button')) b.textContent = t(b.dataset.vue);
+  $('#fin').textContent = t('fin');
+  if (edition) $('#date').textContent = jour(edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+// Un bloc de boutons radio pour un réglage à choix unique.
+function choixUnique(titre, classe, nom, options, actuel, choisir) {
   const bloc = el('section', 'bloc');
-  const liste = el('div', 'styles');
-  for (const { id, nom } of STYLES) {
+  const liste = el('div', classe);
+  for (const option of options) {
     const etiquette = el('label');
     const rond = el('input');
     rond.type = 'radio';
-    rond.name = 'style';
-    rond.checked = etat.style === id;
-    rond.addEventListener('change', () => {
-      etat = { ...etat, style: id };
-      enregistrer();
-      appliquerStyle();
-    });
-    const pastille = el('span', 'pastille');
-    if (id !== 'auto') pastille.dataset.style = id;
-    etiquette.append(rond, pastille, nom);
+    rond.name = nom;
+    rond.checked = actuel === option.id;
+    rond.addEventListener('change', () => choisir(option.id));
+    etiquette.append(rond);
+    if (option.pastille) etiquette.append(option.pastille);
+    etiquette.append(option.nom);
     liste.append(etiquette);
   }
-  bloc.append(el('h2', '', 'Couleur de la page'), liste);
+  bloc.append(el('h2', '', titre), liste);
   return bloc;
+}
+
+const choixLangue = () =>
+  choixUnique(t('langue'), 'styles', 'langue', LANGUES, etat.langue, (langue) => {
+    etat = { ...etat, langue };
+    enregistrer();
+    appliquerLangue();
+    afficherReglages();
+  });
+
+function choixStyle() {
+  const options = STYLES.map(({ id, nom }) => {
+    const pastille = el('span', 'pastille');
+    if (id !== 'auto') pastille.dataset.style = id;
+    return { id, nom: etat.langue === 'en' ? STYLES_EN[id] : nom, pastille };
+  });
+  return choixUnique(t('couleur'), 'styles', 'style', options, etat.style, (style) => {
+    etat = { ...etat, style };
+    enregistrer();
+    appliquerStyle();
+  });
 }
 
 function afficherReglages() {
   const page = $('#reglages');
-  page.replaceChildren(choixStyle(), choixThemes(false));
+  page.replaceChildren(choixLangue(), choixStyle(), choixThemes(false));
 
   const gouts = el('section', 'bloc');
-  gouts.append(
-    el('h2', '', 'Mes goûts'),
-    el('p', '', 'Copie ce résumé et donne-le à Claude. Il sera public, comme le site.'),
-  );
+  gouts.append(el('h2', '', t('gouts')), el('p', '', t('goutsAide')));
   const texte = resumeGouts(etat.likes);
   if (texte) {
     const zone = el('textarea');
@@ -270,19 +301,19 @@ function afficherReglages() {
     message.setAttribute('role', 'status');
     gouts.append(
       zone,
-      bouton('principal', 'Copier', async () => {
+      bouton('principal', t('copier'), async () => {
         try {
           await navigator.clipboard.writeText(texte);
-          message.textContent = 'Copié.';
+          message.textContent = t('copie');
         } catch {
           zone.select();
-          message.textContent = 'Sélectionne le texte et copie-le.';
+          message.textContent = t('selectionne');
         }
       }),
       message,
     );
   } else {
-    gouts.append(el('p', 'vide', 'Aime quelques infos pour obtenir un résumé.'));
+    gouts.append(el('p', 'vide', t('aimeQuelques')));
   }
   page.append(gouts);
 }
@@ -304,11 +335,13 @@ function montrer(nom) {
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
 
 appliquerStyle();
+appliquerLangue();
 // Un autre onglet ouvert sur la page ne doit pas écraser ce qui vient d'être enregistré.
 window.addEventListener('storage', (e) => {
   if (e.key !== CLE) return;
   etat = lireEtat(e.newValue);
   appliquerStyle();
+  appliquerLangue();
   montrer(vue);
 });
 
@@ -316,9 +349,9 @@ try {
   const reponse = await fetch('./edition.json', { cache: 'no-cache' });
   if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
   edition = await reponse.json();
-  $('#date').textContent = jour(edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  appliquerLangue();
   montrer(vue);
 } catch (erreur) {
   console.error(erreur);
-  $('#page').textContent = "L'édition du jour n'a pas pu être chargée. Réessaie plus tard.";
+  $('#page').textContent = t('erreur');
 }

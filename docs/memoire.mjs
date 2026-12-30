@@ -48,7 +48,8 @@ export function lireEtat(brut) {
     : [];
   const themes = Array.isArray(d?.themes) ? d.themes.filter((t) => connus.has(t)) : [];
   const style = STYLES.some((s) => s.id === d?.style) ? d.style : 'auto';
-  return { likes, themes: themes.length ? themes : null, style };
+  const langue = d?.langue === 'en' ? 'en' : 'fr';
+  return { likes, themes: themes.length ? themes : null, style, langue };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
@@ -59,8 +60,8 @@ export const estAime = (likes, date, section) => likes.some((l) => l.cle === cle
 export function basculerLike(likes, date, section, aujourdHui) {
   const k = cle(date, section);
   if (likes.some((l) => l.cle === k)) return likes.filter((l) => l.cle !== k);
-  const { id, titre, texte, source } = section;
-  return [...likes, { cle: k, rubrique: id, titre, texte, source, date, ajoute: aujourdHui }];
+  const { id, titre, texte, source, en } = section;
+  return [...likes, { cle: k, rubrique: id, titre, texte, source, ...(en && { en }), date, ajoute: aujourdHui }];
 }
 
 // Favoris regroupés dans l'ordre des rubriques, les plus récents d'abord.

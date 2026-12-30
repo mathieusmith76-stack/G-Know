@@ -1,0 +1,71 @@
+// Textes de l'interface et noms des thèmes en français et en anglais.
+export const LANGUES = [
+  { id: 'fr', nom: 'Français' },
+  { id: 'en', nom: 'English' },
+];
+
+export const TEXTES = {
+  fr: {
+    locale: 'fr-FR',
+    jour: "Aujourd'hui", favoris: 'Favoris', reglages: 'Réglages',
+    fin: "C'est tout pour aujourd'hui. Laquelle vas-tu raconter ?",
+    erreur: "L'édition du jour n'a pas pu être chargée. Réessaie plus tard.",
+    stockage: 'Ce navigateur ne permet pas d’enregistrer tes choix.',
+    source: 'Source :', garder: 'Garder', retirer: 'Retirer des favoris',
+    question: '🤔 Question', bonus: '🎁 Bonus',
+    rien: 'Rien aujourd’hui pour tes thèmes. Ajoutes-en dans Réglages.',
+    souviens: 'Tu t’en souviens ?', aimeLe: 'Aimé le',
+    aucunFavori: 'Rien ici pour l’instant. Touche ♡ sous une info que tu veux raconter.',
+    choisis: 'Choisis tes thèmes', mesThemes: 'Mes thèmes', plusTard: 'Tu pourras les changer dans les réglages.',
+    partir: 'C’est parti', aide: 'Coche une famille, ou ouvre-la (▸). Chaque matin : un sujet par famille et trois bonus.',
+    unTheme: 'Garde au moins un thème.', enregistre: 'Enregistré ✓', nonEnregistre: 'Non enregistré.',
+    detail: 'Détail', couleur: 'Couleur de la page', langue: 'Langue',
+    gouts: 'Mes goûts', goutsAide: 'Copie ce résumé et donne-le à Claude. Il sera public, comme le site.',
+    copier: 'Copier', copie: 'Copié.', selectionne: 'Sélectionne le texte et copie-le.',
+    aimeQuelques: 'Aime quelques infos pour obtenir un résumé.',
+  },
+  en: {
+    locale: 'en-GB',
+    jour: 'Today', favoris: 'Favourites', reglages: 'Settings',
+    fin: "That's all for today. Which one will you tell someone?",
+    erreur: "Today's edition could not be loaded. Please try again later.",
+    stockage: 'This browser cannot save your choices.',
+    source: 'Source:', garder: 'Save', retirer: 'Remove from favourites',
+    question: '🤔 Question', bonus: '🎁 Bonus',
+    rien: 'Nothing for your topics today. Add some in Settings.',
+    souviens: 'Do you remember?', aimeLe: 'Liked on',
+    aucunFavori: 'Nothing here yet. Tap ♡ on a story you want to tell.',
+    choisis: 'Choose your topics', mesThemes: 'My topics', plusTard: 'You can change them in Settings.',
+    partir: "Let's go", aide: 'Tick a family, or open it (▸). Every morning: one story per family plus three bonuses.',
+    unTheme: 'Keep at least one topic.', enregistre: 'Saved ✓', nonEnregistre: 'Not saved.',
+    detail: 'Details', couleur: 'Page colour', langue: 'Language',
+    gouts: 'My tastes', goutsAide: 'Copy this summary and give it to Claude. It will be public, like the site.',
+    copier: 'Copy', copie: 'Copied.', selectionne: 'Select the text and copy it.',
+    aimeQuelques: 'Like a few stories to get a summary.',
+  },
+};
+
+export const THEMES_EN = {
+  monde: 'World', politique: 'Politics', tech: 'IT & AI', crypto: 'Crypto', histoire: 'History', citation: 'Quote',
+  livre: 'Books', sport: 'Sport', 'faits-divers': 'Odd news', societe: 'Society', economie: 'Economy',
+  entreprises: 'Business', bourse: 'Markets', immobilier: 'Property', sciences: 'Science', astronomie: 'Space',
+  sante: 'Health', inventions: 'Inventions', climat: 'Climate', nature: 'Nature & animals', geographie: 'Geography',
+  archeologie: 'Archaeology', mythologie: 'Myths & religions', art: 'Art & heritage', cinema: 'Cinema',
+  series: 'TV series', musique: 'Music', 'jeux-video': 'Video games', mot: 'French words', philosophie: 'Philosophy',
+  psychologie: 'Psychology', nourriture: 'Food', mode: 'Fashion', voyage: 'Travel', automobile: 'Cars',
+  'bien-etre': 'Wellbeing', question: 'A question for you',
+};
+
+export const FAMILLES_EN = {
+  Actualité: 'News', 'Art de vivre': 'Lifestyle', 'Culture & arts': 'Culture & arts', 'Économie & argent': 'Economy & money',
+  'Histoire & géographie': 'History & geography', Réflexion: 'Reflection', 'Sciences & tech': 'Science & tech',
+};
+
+export const STYLES_EN = { auto: 'Auto', creme: 'Cream', blanc: 'White', rose: 'Pink', menthe: 'Mint', ciel: 'Sky', sombre: 'Dark' };
+
+export const nomTheme = (rubrique, langue) => (langue === 'en' ? THEMES_EN[rubrique.id] : rubrique.nom);
+export const nomFamille = (groupe, langue) => (langue === 'en' ? FAMILLES_EN[groupe] : groupe);
+
+// La version anglaise d'une info quand elle existe, sinon le français.
+export const traduire = (section, langue) =>
+  langue === 'en' && section.en ? { ...section, titre: section.en.titre, texte: section.en.texte } : section;

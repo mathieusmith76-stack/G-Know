@@ -5,62 +5,102 @@
       "id": "sport",
       "titre": "Shiffrin : et de 111 !",
       "texte": "L'Américaine Mikaela Shiffrin a remporté mardi le slalom de Gosau, en Autriche : sa 111e victoire en Coupe du monde de ski, un record. Sa compatriote Paula Moltzan finit 2e. La première Française, Caitlin McFarlane, est 9e.",
-      "source": { "nom": "Sud Radio", "url": "https://www.sudradio.fr/sport-rugby/sport/ski-mikaela-shiffrin-retrouve-la-victoire-a-gosau" }
+      "source": { "nom": "Sud Radio", "url": "https://www.sudradio.fr/sport-rugby/sport/ski-mikaela-shiffrin-retrouve-la-victoire-a-gosau" },
+      "en": {
+        "titre": "Shiffrin makes it 111!",
+        "texte": "American skier Mikaela Shiffrin won Tuesday's slalom in Gosau, Austria: her 111th World Cup win, a record. Her teammate Paula Moltzan came 2nd. The best French skier, Caitlin McFarlane, finished 9th."
+      }
     },
     {
       "id": "nature",
       "titre": "Une musaraigne poids plume",
       "texte": "Une nouvelle espèce a été identifiée dans les Rocheuses du Colorado : une musaraigne de 1 à 3 grammes. Les premiers spécimens ont été capturés en 2012, mais il a fallu étudier crâne, dents et génome pour confirmer. Son nom vient du mot « minuscule » en langue ute.",
-      "source": { "nom": "Paris Match Belgique", "url": "https://www.parismatch.be/actualites/environnement/2026/12/18/une-premiere-depuis-plus-de-80-ans-une-nouvelle-espece-de-mammifere-decouverte-aux-etats-unis-QC2ZXP5H5ZE27M7DD2X33PTA54/" }
+      "source": { "nom": "Paris Match Belgique", "url": "https://www.parismatch.be/actualites/environnement/2026/12/18/une-premiere-depuis-plus-de-80-ans-une-nouvelle-espece-de-mammifere-decouverte-aux-etats-unis-QC2ZXP5H5ZE27M7DD2X33PTA54/" },
+      "en": {
+        "titre": "A featherweight shrew",
+        "texte": "A new species has been identified in the Colorado Rockies: a shrew weighing 1 to 3 grams. The first specimens were caught in 2012, but skulls, teeth and genome had to be studied to confirm it. Its name comes from the Ute word for \"tiny\"."
+      }
     },
     {
       "id": "entreprises",
       "titre": "Ardian s'offre du réseau belge",
       "texte": "Le fonds d'investissement français Ardian va racheter 56,8 % de Wyre, un réseau internet à haut débit en Belgique. Le vendeur, le groupe Liberty Global, doit en tirer 711 millions d'euros.",
-      "source": { "nom": "Boursorama (Reuters)", "url": "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-9e1cfac414248d6bef533eaf71c1c062" }
+      "source": { "nom": "Boursorama (Reuters)", "url": "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-9e1cfac414248d6bef533eaf71c1c062" },
+      "en": {
+        "titre": "Ardian buys into a Belgian network",
+        "texte": "French investment fund Ardian is to buy 56.8% of Wyre, a high-speed internet network in Belgium. The seller, Liberty Global, is set to receive 711 million euros."
+      }
     },
     {
       "id": "histoire",
       "titre": "1922 : naissance de l'URSS",
       "texte": "Le 30 décembre 1922 naît officiellement l'Union des républiques socialistes soviétiques. Cet immense État, né de la révolution russe, pèsera sur tout le XXe siècle avant de disparaître en 1991.",
-      "source": { "nom": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/30_d%C3%A9cembre" }
+      "source": { "nom": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/30_d%C3%A9cembre" },
+      "en": {
+        "titre": "1922: the USSR is born",
+        "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991."
+      }
     },
     {
       "id": "citation",
       "titre": "Montaigne et l'amitié",
       "texte": "« Parce que c'était lui, parce que c'était moi. » Dans ses Essais, Montaigne explique ainsi son amitié avec La Boétie : quand on lui demande pourquoi il l'aimait, il ne trouve pas d'autre réponse.",
-      "source": { "nom": "Wikiquote", "url": "https://fr.wikiquote.org/wiki/Michel_de_Montaigne" }
+      "source": { "nom": "Wikiquote", "url": "https://fr.wikiquote.org/wiki/Michel_de_Montaigne" },
+      "en": {
+        "titre": "Montaigne on friendship",
+        "texte": "\"Because it was he, because it was I.\" That is how Montaigne, in his Essays, explains his friendship with La Boétie: asked why he loved him, he finds no other answer."
+      }
     },
     {
       "id": "mot",
       "titre": "Réveillon",
       "texte": "Le réveillon est ce repas de fête pris en famille ou entre amis, qui mène jusqu'à minuit, à Noël ou au Nouvel An. Le mot vient de « réveil » : c'est le repas pour lequel on reste éveillé. À ressortir demain soir !",
-      "source": { "nom": "Wiktionnaire", "url": "https://fr.wiktionary.org/wiki/r%C3%A9veillon" }
+      "source": { "nom": "Wiktionnaire", "url": "https://fr.wiktionary.org/wiki/r%C3%A9veillon" },
+      "en": {
+        "titre": "Réveillon",
+        "texte": "In French, a \"réveillon\" is the festive meal with family or friends that runs up to midnight at Christmas or New Year. The word comes from \"réveil\", waking: it is the meal you stay awake for."
+      }
     },
     {
       "id": "automobile",
       "titre": "Volkswagen ressuscite la Up",
       "texte": "La future petite électrique de Volkswagen s'appellera ID. Up, a confirmé la marque mardi. Elle reprend le nom d'une citadine arrêtée en 2023 et doit sortir en 2027. Ni prix ni autonomie n'ont encore été annoncés.",
-      "source": { "nom": "Le Nouvel Automobiliste", "url": "https://lenouvelautomobiliste.fr/actualites/volkswagen-id-up-nom-officiel-2027" }
+      "source": { "nom": "Le Nouvel Automobiliste", "url": "https://lenouvelautomobiliste.fr/actualites/volkswagen-id-up-nom-officiel-2027" },
+      "en": {
+        "titre": "Volkswagen brings back the Up",
+        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of a city car dropped in 2023 and is due in 2027. No price or range has been announced yet."
+      }
     },
     {
       "id": "monde",
       "bonus": true,
       "titre": "Cuba devant le Conseil de sécurité",
       "texte": "Au lendemain des frappes américaines sur La Havane, le Conseil de sécurité de l'ONU s'est réuni en urgence mardi. Washington défend son opération, la Russie et la Chine la condamnent, et la France juge qu'elle viole le droit international.",
-      "source": { "nom": "ONU Info", "url": "https://news.un.org/fr/story/2026/12/1160078" }
+      "source": { "nom": "ONU Info", "url": "https://news.un.org/fr/story/2026/12/1160078" },
+      "en": {
+        "titre": "Cuba before the Security Council",
+        "texte": "The day after US strikes on Havana, the UN Security Council held an emergency meeting on Tuesday. Washington defends its operation, Russia and China condemn it, and France says it breaks international law."
+      }
     },
     {
       "id": "politique",
       "bonus": true,
       "titre": "Budgets 2027 : le verdict des Sages",
       "texte": "Le Conseil constitutionnel doit dire ce mercredi si les budgets 2027 sont conformes. Onze recours visent notamment un impôt rétroactif sur des indemnités de licenciement et la « taxe lapin », qui permettrait de pénaliser les patients qui manquent un rendez-vous.",
-      "source": { "nom": "LCP", "url": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil" }
+      "source": { "nom": "LCP", "url": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil" },
+      "en": {
+        "titre": "2027 budgets: the ruling is due",
+        "texte": "France's Constitutional Council is to say on Wednesday whether the 2027 budgets are lawful. Eleven challenges target, among others, a retroactive tax on severance pay and a fee for patients who miss appointments."
+      }
     },
     {
       "id": "question",
       "titre": "Qui t'aime pour toi ?",
-      "texte": "Si demain tu perdais ton métier, tes talents et ton humour, qui resterait près de toi ? Et toi, qu'est-ce qui te retient auprès de tes proches : ce qu'ils t'apportent, ou ce qu'ils sont ?"
+      "texte": "Si demain tu perdais ton métier, tes talents et ton humour, qui resterait près de toi ? Et toi, qu'est-ce qui te retient auprès de tes proches : ce qu'ils t'apportent, ou ce qu'ils sont ?",
+      "en": {
+        "titre": "Who loves you for you?",
+        "texte": "If you lost your job, your talents and your sense of humour tomorrow, who would stay by you? And what keeps you close to your own people: what they give you, or who they are?"
+      }
     }
   ]
 }

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
+import { FAMILLES_EN, TEXTES, THEMES_EN } from '../docs/langue.mjs';
 import { aRevoir, basculerLike, estAime, lireEtat, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
@@ -39,14 +40,20 @@ test('un rappel attend deux jours, et il y en a deux au plus', () => {
 
 test('des données abîmées donnent un état vide', () => {
   for (const brut of [null, '', 'pas du json', '{"likes":[null,{"cle":1}],"themes":["inconnu"]}']) {
-    assert.deepEqual(lireEtat(brut), { likes: [], themes: null, style: 'auto' });
+    assert.deepEqual(lireEtat(brut), { likes: [], themes: null, style: 'auto', langue: 'fr' });
   }
 });
 
 test('les réglages enregistrés sont relus, un style inconnu revient à « auto »', () => {
   const lu = lireEtat(JSON.stringify({ themes: ['tech'], style: 'rose' }));
-  assert.deepEqual(lu, { likes: [], themes: ['tech'], style: 'rose' });
+  assert.deepEqual(lu, { likes: [], themes: ['tech'], style: 'rose', langue: 'fr' });
   assert.equal(lireEtat('{"style":"arc-en-ciel"}').style, 'auto');
+  assert.equal(lireEtat('{"langue":"en"}').langue, 'en');
+});
+
+test('chaque thème et chaque famille a son nom anglais, et les deux langues ont les mêmes textes', () => {
+  for (const r of RUBRIQUES) assert.ok(THEMES_EN[r.id] && FAMILLES_EN[r.groupe], r.id);
+  assert.deepEqual(Object.keys(TEXTES.en), Object.keys(TEXTES.fr));
 });
 
 test('par défaut, tout est coché', () => {
