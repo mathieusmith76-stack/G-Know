@@ -522,6 +522,43 @@ window.addEventListener(
 
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
 
+// Balayer vers la gauche ou la droite passe à l'onglet voisin.
+const ONGLETS = [...document.querySelectorAll('#onglets button')].map((b) => b.dataset.vue);
+let depart = null;
+document.addEventListener(
+  'touchstart',
+  (e) => {
+    const { clientX: x, clientY: y } = e.touches[0];
+    // La rangée des rubriques et les zones de texte gardent leur geste ; les bords servent au « retour » du téléphone.
+    const reserve = e.touches.length > 1 || e.target.closest('#sommaire, textarea') || x < 24 || x > window.innerWidth - 24;
+    depart = reserve ? null : { x, y, heure: e.timeStamp };
+  },
+  { passive: true },
+);
+document.addEventListener('touchcancel', () => (depart = null));
+document.addEventListener('touchend', (e) => {
+  if (!depart) return;
+  const dx = e.changedTouches[0].clientX - depart.x;
+  const dy = e.changedTouches[0].clientY - depart.y;
+  const vif = e.timeStamp - depart.heure < 600;
+  depart = null;
+  // Un geste court, lent ou penché est un défilement, pas un balayage.
+  if (!vif || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || String(getSelection())) return;
+  const suivant = ONGLETS[ONGLETS.indexOf(vue) + (dx < 0 ? 1 : -1)];
+  if (!suivant) return;
+  montrer(suivant);
+  glisser(dx < 0 ? 'de-droite' : 'de-gauche');
+});
+
+// La nouvelle vue arrive du côté d'où le doigt l'a tirée.
+function glisser(sens) {
+  const zone = $('main');
+  zone.classList.remove('de-droite', 'de-gauche');
+  void zone.offsetWidth; // relance l'animation si on balaie deux fois de suite
+  zone.classList.add(sens);
+  zone.addEventListener('animationend', () => zone.classList.remove(sens), { once: true });
+}
+
 if (!accueil) enregistrer();
 appliquerStyle();
 appliquerLangue();

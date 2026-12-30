@@ -17,7 +17,8 @@
 [data-style="ciel"] { color-scheme: light; --reflet: rgb(255 255 255 / .8); --fond: #e4effa; --carte: #ffffff; --texte: #152538; --doux: #516378; --accent: #1f5bb5; }
 [data-style="sombre"] { color-scheme: dark; --reflet: rgb(255 255 255 / .16); --fond: #0f1421; --carte: #1a2233; --texte: #edf0f7; --doux: #a5aec2; --accent: #8fb0ff; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Sans cela, balayer d'un onglet à l'autre ferait aussi « page précédente » dans le navigateur. */
+html { scroll-behavior: smooth; overscroll-behavior-x: none; }
 body {
   margin: 0 auto;
   max-width: 38rem;
@@ -147,6 +148,13 @@ button { font: inherit; cursor: pointer; }
 #onglets.reduite span { max-height: 0; margin-top: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #onglets, #onglets span { transition: none; } }
 #avis:empty { display: none; }
+/* Passage d'un onglet à l'autre par balayage. */
+main { overflow-x: clip; }
+main.de-droite > * { animation: de-droite .22s ease-out; }
+main.de-gauche > * { animation: de-gauche .22s ease-out; }
+@keyframes de-droite { from { transform: translateX(3rem); opacity: .2; } }
+@keyframes de-gauche { from { transform: translateX(-3rem); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
 #favoris, #reglages { padding-top: .5rem; }
 .entete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 /* La zone tactile reste large ; les marges négatives évitent qu'elle agrandisse la carte. */
