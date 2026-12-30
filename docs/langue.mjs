@@ -23,6 +23,8 @@ export const TEXTES = {
     gouts: 'Mes goûts', goutsAide: 'Copie ce résumé et donne-le à Claude. Il sera public, comme le site.',
     copier: 'Copier', copie: 'Copié.', selectionne: 'Sélectionne le texte et copie-le.',
     aimeQuelques: 'Aime quelques infos pour obtenir un résumé.',
+    partager: 'Partager', partageImpossible: 'Partage impossible', partageeAvecToi: 'Partagé avec toi',
+    partagePerime: 'L’info qu’on t’a envoyée n’est plus en ligne. Voici celles du jour.',
   },
   en: {
     locale: 'en-GB',
@@ -42,6 +44,8 @@ export const TEXTES = {
     gouts: 'My tastes', goutsAide: 'Copy this summary and give it to Claude. It will be public, like the site.',
     copier: 'Copy', copie: 'Copied.', selectionne: 'Select the text and copy it.',
     aimeQuelques: 'Like a few stories to get a summary.',
+    partager: 'Share', partageImpossible: 'Could not share', partageeAvecToi: 'Shared with you',
+    partagePerime: 'The story you were sent is no longer online. Here are today’s.',
   },
 };
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
 import { FAMILLES_EN, TEXTES, THEMES_EN } from '../docs/langue.mjs';
-import { aRevoir, basculerLike, estAime, lireEtat, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+import { aRevoir, basculerLike, estAime, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
 
@@ -56,6 +56,12 @@ test('les réglages enregistrés sont relus, un style inconnu revient à « auto
 test('chaque thème et chaque famille a son nom anglais, et les deux langues ont les mêmes textes', () => {
   for (const r of RUBRIQUES) assert.ok(THEMES_EN[r.id] && FAMILLES_EN[r.groupe], r.id);
   assert.deepEqual(Object.keys(TEXTES.en), Object.keys(TEXTES.fr));
+});
+
+test('un lien partagé désigne une info, un lien abîmé est ignoré', () => {
+  const lien = new URL(lienPartage('https://exemple.fr/G-Know/', '2026-12-30', 'faits-divers'));
+  assert.deepEqual(lirePartage(lien.search), { date: '2026-12-30', id: 'faits-divers' });
+  for (const recherche of ['', '?info=', '?info=2026-12-30.inconnu', '?info=<b>.sport']) assert.equal(lirePartage(recherche), null);
 });
 
 test('par défaut, tout est coché', () => {

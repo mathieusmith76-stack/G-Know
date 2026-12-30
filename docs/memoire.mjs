@@ -72,6 +72,14 @@ export function parTheme(likes) {
   })).filter((g) => g.likes.length);
 }
 
+// Lien vers une info précise de l'édition du jour. Il ne dit rien de la personne qui partage.
+export const lienPartage = (page, date, id) => `${page}?info=${date}.${id}`;
+
+export function lirePartage(recherche) {
+  const [, date, id] = /^(\d{4}-\d{2}-\d{2})\.([a-z-]+)$/.exec(new URLSearchParams(recherche).get('info') ?? '') ?? [];
+  return connus.has(id) ? { date, id } : null;
+}
+
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
 
 // Quelques likes assez anciens, qui tournent d'un jour à l'autre.

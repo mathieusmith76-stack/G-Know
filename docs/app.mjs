@@ -1,6 +1,6 @@
 import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
-import { STYLES, aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, estAime, lienPartage, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -33,6 +33,8 @@ let accueil = lireStockage() === null;
 const avecGraine = (e) => (e.graine ? e : { ...e, graine: crypto.randomUUID() });
 let etat = avecGraine(lireEtat(lireStockage()));
 let edition = null;
+// L'info désignée par un lien partagé, s'il y en a une.
+const partage = lirePartage(location.search);
 let vue = 'jour';
 
 const t = (nom) => TEXTES[etat.langue][nom];
@@ -57,6 +59,37 @@ const jour = (date, options) => new Date(`${date}T12:00:00`).toLocaleDateString(
 const rubriqueDe = (id) => RUBRIQUES.find((r) => r.id === id);
 const themes = () => etat.themes ?? themesParDefaut();
 
+const ICONE_PARTAGE =
+  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
+
+// Ouvre le menu de partage du téléphone ; ailleurs, copie le message.
+function boutonPartager(section, date, titre, texte) {
+  const libelle = el('span', '', t('partager'));
+  const b = bouton('partager', '', async () => {
+    const page = new URL('./', location.href).href;
+    // Une info d'un autre jour n'est plus en ligne : le lien mène alors à la page du jour.
+    const url = date === edition?.date ? lienPartage(page, date, section.id) : page;
+    const message = `${rubriqueDe(section.id).emoji} ${titre}\n${texte}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'G-Know', text: message, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${message}\n${url}`);
+      libelle.textContent = t('copie');
+    } catch (erreur) {
+      if (erreur.name === 'AbortError') return; // menu refermé sans partager
+      console.warn('Partage impossible', erreur);
+      libelle.textContent = t('partageImpossible');
+    }
+    setTimeout(() => (libelle.textContent = t('partager')), 2000);
+  });
+  b.innerHTML = ICONE_PARTAGE;
+  b.append(libelle);
+  b.setAttribute('aria-label', `${t('partager')} : ${titre}`);
+  return b;
+}
+
 function carte(section, date, etiquette) {
   const rubrique = rubriqueDe(section.id);
   const { titre, texte } = traduire(section, etat.langue);
@@ -76,17 +109,19 @@ function carte(section, date, etiquette) {
     coeur.setAttribute('aria-label', `${aime ? t('retirer') : t('garder')} : ${titre}`);
   };
   majCoeur();
-  // Le cœur partage la première ligne avec la rubrique ; la source ferme la carte.
+  // Le cœur partage la première ligne avec la rubrique ; la source et le partage ferment la carte.
   const tete = el('div', 'entete');
   tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${theme(rubrique)}`), coeur);
-  article.append(tete, el('h2', '', titre), el('p', '', texte));
+  const pied = el('div', 'pied');
+  article.append(tete, el('h2', '', titre), el('p', '', texte), pied);
   if (section.source && lienSur(section.source.url)) {
     const source = el('a', 'source', `${t('source')} ${section.source.nom}`);
     source.href = section.source.url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    article.append(source);
+    pied.append(source);
   }
+  pied.append(boutonPartager(section, date, titre, texte));
   return article;
 }
 
@@ -99,6 +134,15 @@ function afficherJour() {
   sommaire.replaceChildren();
   if (!edition) return;
 
+  // L'info reçue par un lien passe en tête, même si ses thèmes ne sont pas cochés.
+  const recue = partage?.date === edition.date ? edition.sections.find((s) => s.id === partage.id) : undefined;
+  if (recue) {
+    const rubrique = rubriqueDe(recue.id);
+    page.append(carte(recue, edition.date, `${t('partageeAvecToi')} · ${rubrique.emoji} ${theme(rubrique)}`));
+  } else if (partage) {
+    page.append(el('p', 'vide', t('partagePerime')));
+  }
+
   if (accueil) {
     page.append(choixThemes(true));
     // Enregistré dès l'affichage : à la prochaine visite, on ne redemande pas.
@@ -109,7 +153,7 @@ function afficherJour() {
   const { principaux, bonus, question } = tirageDuJour(edition, themes(), etat.graine);
   const ordre = parGroupes().flatMap((g) => g.rubriques.map((r) => r.id));
   principaux.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
-  const visibles = [...principaux, ...bonus, ...question];
+  const visibles = [...principaux, ...bonus, ...question].filter((s) => s !== recue);
   for (const s of visibles) {
     const rubrique = rubriqueDe(s.id);
     const enBonus = bonus.includes(s);
@@ -125,7 +169,7 @@ function afficherJour() {
     article.id = rubrique.id;
     page.append(article);
   }
-  if (!visibles.length) page.append(el('p', 'vide', t('rien')));
+  if (!visibles.length && !recue) page.append(el('p', 'vide', t('rien')));
 
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
   const duJour = new Set(edition.sections.map((s) => cle(edition.date, s)));
