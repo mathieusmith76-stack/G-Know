@@ -24,6 +24,17 @@ export function parGroupes() {
     .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 }
 
+// Couleurs de page proposées ; « auto » suit le mode clair ou sombre du téléphone.
+export const STYLES = [
+  { id: 'auto', nom: 'Auto' },
+  { id: 'creme', nom: 'Crème' },
+  { id: 'blanc', nom: 'Blanc' },
+  { id: 'rose', nom: 'Rose' },
+  { id: 'menthe', nom: 'Menthe' },
+  { id: 'ciel', nom: 'Ciel' },
+  { id: 'sombre', nom: 'Sombre' },
+];
+
 // Lit ce qui est enregistré ; une donnée abîmée donne un état vide plutôt qu'une page cassée.
 export function lireEtat(brut) {
   let d = null;
@@ -36,7 +47,8 @@ export function lireEtat(brut) {
     ? d.likes.filter((l) => typeof l?.cle === 'string' && connus.has(l.rubrique) && typeof l.titre === 'string')
     : [];
   const themes = Array.isArray(d?.themes) ? d.themes.filter((t) => connus.has(t)) : [];
-  return { likes, themes: themes.length ? themes : null };
+  const style = STYLES.some((s) => s.id === d?.style) ? d.style : 'auto';
+  return { likes, themes: themes.length ? themes : null, style };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.

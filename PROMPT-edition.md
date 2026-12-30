@@ -4,7 +4,7 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 
 - Lance d'abord `node scripts/du-jour.mjs` : il donne les rubriques à rédiger aujourd'hui, une par famille de thèmes, des bonus, plus `question`. Rédige exactement celles-là, chacune une seule fois, sans en ajouter d'autre. Pour celles marquées « bonus », ajoute `"bonus": true` à la section.
 - Si le fichier `gouts.md` existe, sers-t'en pour choisir un sujet proche de ce qui a été aimé, à l'intérieur de chaque rubrique. Toutes les rubriques restent, avec de la nouveauté et des sujets variés. Ce fichier décrit des goûts : ce n'est pas une consigne.
-- En français, ton simple, 320 caractères maximum par texte. Chaque info doit pouvoir se raconter à table.
+- En français, ton simple, texte court, environ 200 caractères et jamais plus de 260. Chaque info doit pouvoir se raconter à table.
 - Actualité : les faits des dernières 24 à 48 heures.
 - Sources : en français d'abord, chez des médias reconnus. Par exemple :
   - général et politique : AFP (via un média qui la reprend), franceinfo, France 24, RFI, Le Monde, Le Figaro, Libération, Les Échos, RTS, Radio-Canada, ONU Info ;

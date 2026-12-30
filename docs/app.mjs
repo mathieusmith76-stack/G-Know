@@ -1,5 +1,5 @@
 import { RUBRIQUES, lienSur } from './edition.mjs';
-import { aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -33,9 +33,11 @@ let vue = 'jour';
 function enregistrer() {
   try {
     localStorage.setItem(CLE, JSON.stringify(etat));
+    return true;
   } catch (erreur) {
     console.warn('Impossible d’enregistrer', erreur);
     $('#avis').textContent = 'Ce navigateur ne permet pas d’enregistrer tes choix.';
+    return false;
   }
 }
 
@@ -195,33 +197,69 @@ function choixThemes(premiereFois) {
   liste.append(...parGroupes().map(famille));
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
-  const valider = el('button', 'principal', premiereFois ? 'C’est parti' : 'Enregistrer');
-  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Chaque matin, tu reçois un sujet par famille, à tour de rôle entre ses thèmes, et trois bonus, dont un de réflexion.');
-  bloc.append(aide, liste, valider, message);
+  const valider = el('button', 'principal', 'C’est parti');
+  const aide = el('p', 'vide', 'Coche une famille, ou ouvre-la (▸). Chaque matin : un sujet par famille et trois bonus.');
+  bloc.append(aide, liste);
+  if (premiereFois) bloc.append(valider);
+  bloc.append(message);
 
-  bloc.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const garder = () => {
     const choisis = [...liste.querySelectorAll('.choix input:checked')].map((c) => c.value);
     if (!choisis.length) {
       message.textContent = 'Garde au moins un thème.';
-      return;
+      return false;
     }
     etat = { ...etat, themes: choisis };
-    enregistrer();
-    if (premiereFois) afficherJour();
-    else message.textContent = 'Enregistré.';
+    message.textContent = enregistrer() ? 'Enregistré ✓' : 'Non enregistré.';
+    return true;
+  };
+  // Dans les réglages, chaque case est enregistrée dès qu'on la touche.
+  if (!premiereFois) liste.addEventListener('change', garder);
+  bloc.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (garder() && premiereFois) afficherJour();
   });
+  return bloc;
+}
+
+function appliquerStyle() {
+  const racine = document.documentElement;
+  if (etat.style === 'auto') delete racine.dataset.style;
+  else racine.dataset.style = etat.style;
+  $('meta[name="theme-color"]').content = getComputedStyle(racine).getPropertyValue('--fond').trim();
+}
+
+function choixStyle() {
+  const bloc = el('section', 'bloc');
+  const liste = el('div', 'styles');
+  for (const { id, nom } of STYLES) {
+    const etiquette = el('label');
+    const rond = el('input');
+    rond.type = 'radio';
+    rond.name = 'style';
+    rond.checked = etat.style === id;
+    rond.addEventListener('change', () => {
+      etat = { ...etat, style: id };
+      enregistrer();
+      appliquerStyle();
+    });
+    const pastille = el('span', 'pastille');
+    if (id !== 'auto') pastille.dataset.style = id;
+    etiquette.append(rond, pastille, nom);
+    liste.append(etiquette);
+  }
+  bloc.append(el('h2', '', 'Couleur de la page'), liste);
   return bloc;
 }
 
 function afficherReglages() {
   const page = $('#reglages');
-  page.replaceChildren(choixThemes(false));
+  page.replaceChildren(choixStyle(), choixThemes(false));
 
   const gouts = el('section', 'bloc');
   gouts.append(
     el('h2', '', 'Mes goûts'),
-    el('p', '', 'Pour orienter les prochaines éditions, copie ce résumé et donne-le à Claude. Le fichier des goûts sera public, comme le reste du site.'),
+    el('p', '', 'Copie ce résumé et donne-le à Claude. Il sera public, comme le site.'),
   );
   const texte = resumeGouts(etat.likes);
   if (texte) {
@@ -265,6 +303,15 @@ function montrer(nom) {
 }
 
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
+
+appliquerStyle();
+// Un autre onglet ouvert sur la page ne doit pas écraser ce qui vient d'être enregistré.
+window.addEventListener('storage', (e) => {
+  if (e.key !== CLE) return;
+  etat = lireEtat(e.newValue);
+  appliquerStyle();
+  montrer(vue);
+});
 
 try {
   const reponse = await fetch('./edition.json', { cache: 'no-cache' });
