@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { RUBRIQUES, TEXTE_MAX, lienSur, lireSuivis, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
+import { PLUS_MAX, RUBRIQUES, TEXTE_MAX, lienSur, lireSuivis, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
 
@@ -18,6 +18,10 @@ test('la question est obligatoire', () => {
 test('une édition doit suivre les rubriques du jour, sans rien en trop', () => {
   const e = lire();
   const presentes = e.sections.map((s) => s.id);
+  for (const s of e.sections.filter((x) => x.id !== 'question')) {
+    s.plus = 'Contexte';
+    s.en.plus = 'Context';
+  }
   assert.deepEqual(verifierEdition(e, presentes), []);
   assert.deepEqual(verifierEdition(e, [...presentes, 'absente']), ['rubrique manquante : absente']);
   assert.deepEqual(verifierEdition(e, presentes.slice(1)), [`rubrique en trop : ${presentes[0]}`]);
@@ -83,6 +87,19 @@ test('un texte trop long est signalé', () => {
   const e = lire();
   e.sections[0].texte = 'a'.repeat(TEXTE_MAX + 1);
   assert.equal(verifierEdition(e).length, 1);
+});
+
+test('« en savoir plus » est exigé pour l’édition du jour, dans les deux langues, et pas trop long', () => {
+  const section = (plus, plusEn) => ({
+    id: 'sport', titre: 'T', texte: 'x', plus, source: { nom: 'S', url: 'https://exemple.fr' },
+    en: { titre: 'T', texte: 'x', plus: plusEn },
+  });
+  const erreurs = (s, attendues) => verifierEdition({ date: '2027-01-04', sections: [s] }, attendues).filter((m) => m.includes('savoir plus'));
+  assert.equal(erreurs(section(undefined, undefined), ['sport']).length, 2);
+  assert.equal(erreurs(section(undefined, undefined)).length, 0); // les anciennes éditions restent lisibles
+  assert.equal(erreurs(section('Suite', undefined)).length, 1);
+  assert.equal(erreurs(section('a'.repeat(PLUS_MAX + 1), 'More')).length, 1);
+  assert.equal(erreurs(section('Suite', 'More'), ['sport']).length, 0);
 });
 
 test('une actu sans source est refusée, la question ouverte est acceptée', () => {

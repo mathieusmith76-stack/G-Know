@@ -46,6 +46,7 @@ export const RUBRIQUES = [
 ];
 
 export const TEXTE_MAX = 320;
+export const PLUS_MAX = 600;
 const SANS_SOURCE = new Set(['question']);
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
@@ -124,6 +125,13 @@ export function verifierEdition(edition, attendues) {
     else if (s.texte.length > TEXTE_MAX) erreurs.push(`${id} : texte trop long (${s.texte.length}/${TEXTE_MAX})`);
     if (!SANS_SOURCE.has(id) && !(rempli(s?.source?.nom) && lienSur(s?.source?.url))) {
       erreurs.push(`${id} : source https manquante`);
+    }
+    // « En savoir plus » : exigé pour l'édition du jour (sauf la question), vérifié dès qu'il est là.
+    if (!SANS_SOURCE.has(id) && (attendues || s?.plus !== undefined || s?.en?.plus !== undefined)) {
+      for (const [langue, plus] of [['', s?.plus], [' anglais', s?.en?.plus]]) {
+        if (!rempli(plus)) erreurs.push(`${id} : « en savoir plus »${langue} manquant`);
+        else if (plus.length > PLUS_MAX) erreurs.push(`${id} : « en savoir plus »${langue} trop long (${plus.length}/${PLUS_MAX})`);
+      }
     }
     // La traduction est exigée pour l'édition du jour, et vérifiée dès qu'elle est là.
     if (attendues || s?.en) {

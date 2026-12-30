@@ -60,8 +60,8 @@ export const estAime = (likes, date, section) => likes.some((l) => l.cle === cle
 export function basculerLike(likes, date, section, aujourdHui) {
   const k = cle(date, section);
   if (likes.some((l) => l.cle === k)) return likes.filter((l) => l.cle !== k);
-  const { id, titre, texte, source, en } = section;
-  return [...likes, { cle: k, rubrique: id, titre, texte, source, ...(en && { en }), date, ajoute: aujourdHui }];
+  const { id, titre, texte, plus, source, en } = section;
+  return [...likes, { cle: k, rubrique: id, titre, texte, ...(plus && { plus }), source, ...(en && { en }), date, ajoute: aujourdHui }];
 }
 
 // Favoris regroupés dans l'ordre des rubriques, les plus récents d'abord.

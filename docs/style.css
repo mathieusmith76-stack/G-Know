@@ -76,6 +76,12 @@ nav a {
 .pastille:not([data-style]) { background: linear-gradient(90deg, #f6f2ea 50%, #0f1421 50%); }
 .bloc .vide, .bloc > p { font-size: .9rem; }
 .rubrique { color: var(--doux); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+/* « En savoir plus » : replié par défaut, la carte reste courte. */
+.suite { margin: 0; }
+.suite summary { min-height: 2.5rem; margin: -.25rem 0; font-size: .8rem; }
+.suite summary::after { content: '▸'; margin-left: .3rem; }
+.suite[open] summary::after { content: '▾'; }
+.carte .suite p { margin: .15rem 0 .5rem; }
 .pied { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
 /* Comme le cœur : zone tactile large, sans agrandir la carte. */
 .partager { display: flex; align-items: center; gap: .3rem; flex: none; min-height: 2.5rem; margin: -.6rem -.5rem -.6rem auto; padding: 0 .5rem; border: 0; background: transparent; color: var(--doux); font-size: .74rem; }

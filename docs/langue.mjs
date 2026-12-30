@@ -32,6 +32,7 @@ export const TEXTES = {
     codeCopier: 'Copier mon code', codeColler: 'Colle ici le code de l’autre appareil :', codeImporter: 'Importer',
     codeInvalide: 'Ce code n’est pas valide ou il est incomplet.', codeImporte: 'Transfert réussi ✓', codeImpossible: 'Ce navigateur ne peut pas créer de code.',
     codeDeja: 'J’ai déjà un code de transfert',
+    savoirPlus: 'En savoir plus',
     partager: 'Partager', partageImpossible: 'Partage impossible', partageeAvecToi: 'Partagé avec toi',
     partagePerime: 'L’info qu’on t’a envoyée n’est plus en ligne. Voici celles du jour.',
   },
@@ -62,6 +63,7 @@ export const TEXTES = {
     codeCopier: 'Copy my code', codeColler: 'Paste the code from the other device here:', codeImporter: 'Import',
     codeInvalide: 'This code is not valid or is incomplete.', codeImporte: 'Transfer done ✓', codeImpossible: 'This browser cannot create a code.',
     codeDeja: 'I already have a transfer code',
+    savoirPlus: 'Read more',
     partager: 'Share', partageImpossible: 'Could not share', partageeAvecToi: 'Shared with you',
     partagePerime: 'The story you were sent is no longer online. Here are today’s.',
   },
@@ -90,4 +92,4 @@ export const nomFamille = (groupe, langue) => (langue === 'en' ? FAMILLES_EN[gro
 
 // La version anglaise d'une info quand elle existe, sinon le français.
 export const traduire = (section, langue) =>
-  langue === 'en' && section.en ? { ...section, titre: section.en.titre, texte: section.en.texte } : section;
+  langue === 'en' && section.en ? { ...section, titre: section.en.titre, texte: section.en.texte, plus: section.en.plus } : section;

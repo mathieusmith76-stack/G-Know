@@ -92,7 +92,7 @@ function boutonPartager(section, date, titre, texte) {
 
 function carte(section, date, etiquette) {
   const rubrique = rubriqueDe(section.id);
-  const { titre, texte } = traduire(section, etat.langue);
+  const { titre, texte, plus } = traduire(section, etat.langue);
   const article = el('article', `carte ${rubrique.id}`);
   const coeur = bouton('coeur', '', () => {
     // Le like garde le texte français et sa traduction : il suit la langue choisie.
@@ -113,8 +113,13 @@ function carte(section, date, etiquette) {
   const tete = el('div', 'entete');
   tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${theme(rubrique)}`), coeur);
   const pied = el('div', 'pied');
-  article.append(tete, el('h2', '', titre), el('p', '', texte), pied);
-  if (section.source && lienSur(section.source.url)) {
+  article.append(tete, el('h2', '', titre), el('p', '', texte));
+  if (plus) {
+    const suite = el('details', 'suite');
+    suite.append(el('summary', '', t('savoirPlus')), el('p', '', plus));
+    article.append(suite);
+  }
+  article.append(pied);  if (section.source && lienSur(section.source.url)) {
     const source = el('a', 'source', `${t('source')} ${section.source.nom}`);
     source.href = section.source.url;
     source.target = '_blank';
@@ -125,7 +130,7 @@ function carte(section, date, etiquette) {
   return article;
 }
 
-const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, source: like.source, en: like.en });
+const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, plus: like.plus, source: like.source, en: like.en });
 
 function afficherJour() {
   const page = $('#page');

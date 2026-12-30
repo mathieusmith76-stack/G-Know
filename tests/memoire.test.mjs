@@ -85,6 +85,11 @@ test('l’import remplace les réglages sans perdre de favori ni en doubler', ()
   assert.deepEqual(fusionner(ici, recu), { ...recu, likes: [a, b, c] });
 });
 
+test('un favori garde « en savoir plus »', () => {
+  const [like] = basculerLike([], '2026-12-30', { ...section('tech'), plus: 'La suite' }, '2026-12-30');
+  assert.equal(like.plus, 'La suite');
+});
+
 test('par défaut, tout est coché', () => {
   assert.equal(themesParDefaut().length, RUBRIQUES.length);
 });
