@@ -58,16 +58,30 @@ export function lienSur(url) {
   }
 }
 
-// Un sujet par famille et par jour, en tournant entre les thèmes suivis ; la question revient chaque jour.
-export function themesDuJour(suivis, date) {
+export const BONUS_PAR_JOUR = 2;
+
+// Un sujet par famille, à tour de rôle entre les thèmes suivis, puis quelques bonus pris parmi les autres.
+export function planDuJour(suivis, date) {
   const jour = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+  const rubriques = RUBRIQUES.filter((r) => r.id !== 'question' && suivis.includes(r.id));
   const familles = new Map();
-  for (const r of RUBRIQUES) {
-    if (r.id === 'question' || !suivis.includes(r.id)) continue;
+  for (const r of rubriques) {
     if (!familles.has(r.groupe)) familles.set(r.groupe, []);
     familles.get(r.groupe).push(r.id);
   }
-  return [...[...familles.values()].map((ids) => ids[jour % ids.length]), 'question'];
+  const principaux = [...familles.values()].map((ids) => ids[jour % ids.length]);
+  const restants = rubriques.map((r) => r.id).filter((id) => !principaux.includes(id));
+  const bonus = Array.from(
+    { length: Math.min(BONUS_PAR_JOUR, restants.length) },
+    (_, i) => restants[(jour * BONUS_PAR_JOUR + i) % restants.length],
+  );
+  return { principaux, bonus };
+}
+
+// Toutes les rubriques à rédiger ; la question revient chaque jour.
+export function themesDuJour(suivis, date) {
+  const { principaux, bonus } = planDuJour(suivis, date);
+  return [...principaux, ...bonus, 'question'];
 }
 
 // Les identifiants listés dans themes-suivis.md, un par ligne commençant par « - ».

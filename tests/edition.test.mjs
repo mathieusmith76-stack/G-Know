@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TEXTE_MAX, lienSur, lireSuivis, themesDuJour, verifierEdition } from '../docs/edition.mjs';
+import { TEXTE_MAX, lienSur, lireSuivis, planDuJour, themesDuJour, verifierEdition } from '../docs/edition.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
 
@@ -25,12 +25,20 @@ test('une édition doit suivre les rubriques du jour, sans rien en trop', () => 
 
 test('un thème par famille, à tour de rôle, et la question chaque jour', () => {
   const suivis = ['monde', 'sport', 'tech', 'question'];
-  const lundi = themesDuJour(suivis, '2027-01-04');
-  const mardi = themesDuJour(suivis, '2027-01-05');
-  assert.equal(lundi.length, 3);
-  assert.equal(lundi.at(-1), 'question');
-  assert.deepEqual([lundi[0], mardi[0]].sort(), ['monde', 'sport']);
+  const lundi = planDuJour(suivis, '2027-01-04');
+  const mardi = planDuJour(suivis, '2027-01-05');
+  assert.equal(lundi.principaux.length, 2);
+  assert.equal(themesDuJour(suivis, '2027-01-04').at(-1), 'question');
+  assert.deepEqual([lundi.principaux[0], mardi.principaux[0]].sort(), ['monde', 'sport']);
   assert.deepEqual(lireSuivis('# titre\n- monde\r\n- sport\n'), ['monde', 'sport']);
+});
+
+test('deux bonus au plus, jamais un sujet déjà prévu', () => {
+  const suivis = ['monde', 'politique', 'societe', 'sport', 'tech', 'sciences'];
+  const { principaux, bonus } = planDuJour(suivis, '2027-01-04');
+  assert.equal(bonus.length, 2);
+  assert.equal(new Set([...principaux, ...bonus]).size, principaux.length + bonus.length);
+  assert.deepEqual(planDuJour(['monde'], '2027-01-04').bonus, []);
 });
 
 test('un texte trop long est signalé', () => {
