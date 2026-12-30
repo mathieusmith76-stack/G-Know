@@ -1,0 +1,52 @@
+// Le texte de la notification du matin. Sans rien à dire, rend null : pas de notification vide.
+const TEXTES = {
+  fr: {
+    titre: 'Ton Wisdaily du matin',
+    infos: '📰 Ton édition du jour est prête.',
+    rang: (r, n, pts) => `n° ${r} sur ${n} (${pts} pts)`,
+    groupe: 'Groupe',
+    hier: '👥 Hier :',
+    toi: 'toi',
+    bienvenue: 'C’est activé ✓ À demain matin !',
+  },
+  en: {
+    titre: 'Your morning Wisdaily',
+    infos: '📰 Today’s edition is ready.',
+    rang: (r, n, pts) => `#${r} of ${n} (${pts} pts)`,
+    groupe: 'Group',
+    hier: '👥 Yesterday:',
+    toi: 'you',
+    bienvenue: 'All set ✓ See you tomorrow morning!',
+  },
+};
+const GROUPES_MAX = 2;
+const NOMS_MAX = 5;
+
+export const bienvenue = (langue) => ({ titre: 'Wisdaily', corps: TEXTES[langue].bienvenue });
+
+export function composer({ types, langue, groupes, prete }) {
+  const t = TEXTES[langue];
+  const lignes = [];
+  if (types.includes('infos') && prete) lignes.push(t.infos);
+  // Seul dans son groupe, il n'y a pas de classement à raconter.
+  const aPlusieurs = groupes.filter((g) => g.membres.length > 1);
+  if (types.includes('classement')) {
+    for (const { code, membres } of aPlusieurs.slice(0, GROUPES_MAX)) {
+      const { total } = membres.find((m) => m.moi);
+      const rang = 1 + membres.filter((m) => m.total > total).length;
+      lignes.push(`🏆 ${aPlusieurs.length > 1 ? `${t.groupe} ${code}` : 'Quiz'} : ${t.rang(rang, membres.length, total)}`);
+    }
+  }
+  if (types.includes('recap')) {
+    // Un pote présent dans deux groupes n'est cité qu'une fois.
+    const joueurs = [...new Map(aPlusieurs.flatMap((g) => g.membres).map((m) => [m.id, m])).values()]
+      .filter((m) => m.hier !== null)
+      .sort((a, b) => b.hier - a.hier);
+    if (joueurs.length) {
+      const noms = joueurs.slice(0, NOMS_MAX).map((m) => `${m.moi ? t.toi : m.nom} ${m.hier}/${m.sur}`);
+      if (joueurs.length > NOMS_MAX) noms.push(`+${joueurs.length - NOMS_MAX}`);
+      lignes.push(`${t.hier} ${noms.join(', ')}`);
+    }
+  }
+  return lignes.length ? { titre: t.titre, corps: lignes.join('\n') } : null;
+}

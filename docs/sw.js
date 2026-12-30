@@ -8,6 +8,7 @@ const FICHIERS = [
   './edition.mjs',
   './langue.mjs',
   './memoire.mjs',
+  './notifs.mjs',
   './quiz.mjs',
   './edition.json',
   './manifest.webmanifest',
@@ -57,6 +58,24 @@ async function repondre(e, cle) {
     return horsLigne(copie);
   }
 }
+
+// La notification du matin, préparée par supabase/functions/notifications.
+self.addEventListener('push', (e) => {
+  let message = {};
+  try {
+    message = e.data.json();
+  } catch {
+    /* message vide ou illisible : on affiche quand même quelque chose, le navigateur l'exige */
+  }
+  e.waitUntil(self.registration.showNotification(message.titre ?? 'Wisdaily', { body: message.corps ?? '', icon: './icone-192.png', tag: 'matin' }));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(([ouverte]) => (ouverte ? ouverte.focus() : self.clients.openWindow('./'))),
+  );
+});
 
 // La page lit cet en-tête pour prévenir que l'édition vient de la copie.
 function horsLigne(copie) {

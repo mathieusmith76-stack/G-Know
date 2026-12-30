@@ -1,6 +1,7 @@
 // Likes, rappels et thèmes suivis. Tout reste sur l'appareil, sauf pendant un transfert ; ces fonctions ne touchent pas à la page.
 import { profilValide } from './base.mjs';
 import { RUBRIQUES } from './edition.mjs';
+import { lireNotifs } from './notifs.mjs';
 import { lireScores, partieValide } from './quiz.mjs';
 
 export const DELAI_RAPPEL = 2; // jours avant qu'un like revienne
@@ -59,7 +60,9 @@ export function lireEtat(brut) {
   const profil = profilValide(p)
     ? { jeton: p.jeton, prenom: p.prenom, nom: p.nom, inscrit: p.inscrit === true, ...(typeof p.envoye === 'string' && { envoye: p.envoye }) }
     : null;
-  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }) };
+  // Les notifications ne concernent que cet appareil : elles ne suivent pas dans un transfert.
+  const notifs = lireNotifs(d?.notifs);
+  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }) };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
@@ -130,7 +133,7 @@ export function fusionner(actuel, recu) {
   likes.sort((a, b) => String(a.ajoute).localeCompare(String(b.ajoute)));
   // Pour un même jour, les points de cet appareil l'emportent : on ne rejoue pas en important.
   const scores = { ...recu.scores, ...actuel.scores };
-  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
+  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(actuel.notifs && { notifs: actuel.notifs }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
 }
 
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);

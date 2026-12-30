@@ -2,6 +2,7 @@ import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
+import { HEURES, PAR_DEFAUT, TYPES, activer, couper, possibles } from './notifs.mjs';
 import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 // Ancien nom de l'appli, gardé exprès : le changer effacerait les réglages déjà enregistrés.
@@ -94,7 +95,8 @@ function synchro() {
 }
 
 function oublierProfil() {
-  const { profil, ...reste } = etat;
+  const { profil, notifs, ...reste } = etat;
+  if (notifs) couper().catch((erreur) => console.warn('Désabonnement impossible', erreur));
   etat = reste;
   groupes = null;
   enregistrer();
@@ -574,7 +576,7 @@ function saisieCode() {
     appliquerLangue();
     montrer('jour');
     annoncer(t('codeImporte'));
-    synchro();
+    synchro().then(reprendreNotifs);
   });
   bloc.append(el('p', '', t('codeColler')), zone, importer, message);
   return bloc;
@@ -724,6 +726,7 @@ const choixLangue = () =>
   choixUnique(t('langue'), 'langues', 'langue', LANGUES, etat.langue, (langue) => {
     etat = { ...etat, langue };
     enregistrer();
+    reprendreNotifs();
     appliquerLangue();
     afficherReglages();
   });
@@ -788,12 +791,106 @@ function choixInstallation() {
   return bloc;
 }
 
+// Rappelle à la base les choix de cet appareil : l'abonnement, la langue ou le joueur ont pu changer.
+async function reprendreNotifs() {
+  if (!etat.notifs || !etat.profil?.inscrit) return;
+  try {
+    if (possibles() && Notification.permission === 'granted') await activer(etat.profil.jeton, etat.notifs, etat.langue);
+    else {
+      const { notifs, ...reste } = etat; // autorisation retirée dans le téléphone
+      etat = reste;
+      enregistrer();
+    }
+  } catch (erreur) {
+    console.warn('Notifications non mises à jour', erreur);
+  }
+}
+
+// Une ligne pour activer et choisir l'heure, une ligne pour choisir quoi recevoir.
+function choixNotifs() {
+  if (surIphone() && !dejaInstallee()) return volet(t('notifs'), el('p', 'vide', t('notifsInstaller')));
+  if (!possibles()) return volet(t('notifs'), el('p', 'vide', t('notifsImpossible')));
+
+  const choix = etat.notifs ?? PAR_DEFAUT;
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const caseACocher = (libelle, cochee) => {
+    const etiquette = el('label');
+    const c = el('input');
+    c.type = 'checkbox';
+    c.checked = cochee;
+    etiquette.append(c, libelle);
+    return { etiquette, c };
+  };
+
+  const actif = caseACocher(t('notifsMatin'), Boolean(etat.notifs));
+  const heure = el('select');
+  heure.setAttribute('aria-label', t('notifsHeure'));
+  for (const h of HEURES) {
+    const option = el('option', '', new Date(`2026-01-01T${h}`).toLocaleTimeString(t('locale'), { hour: 'numeric', minute: '2-digit' }));
+    option.value = h;
+    heure.append(option);
+  }
+  heure.value = choix.heure;
+  const ligne = el('div', 'tete');
+  ligne.append(actif.etiquette, heure);
+
+  const types = TYPES.map((id) => ({ id, ...caseACocher(t(`notifs_${id}`), choix.types.includes(id)) }));
+  const liste = el('div', 'types');
+  liste.append(...types.map((x) => x.etiquette));
+
+  const bloc = volet(t('notifs'), ligne, liste, message);
+  const appliquer = async (source) => {
+    const voulu = { heure: heure.value, types: types.filter((x) => x.c.checked).map((x) => x.id) };
+    if (!voulu.types.length) {
+      source.checked = true; // au moins une sorte ; pour tout couper, il y a la première case
+      message.textContent = t('notifsUne');
+      return;
+    }
+    // Rien n'est encore activé : changer l'heure ou les sortes ne demande pas l'autorisation.
+    if (!actif.c.checked && source !== actif.c) return;
+    message.textContent = '';
+    bloc.inert = true;
+    try {
+      if (actif.c.checked) {
+        if ((await Notification.requestPermission()) !== 'granted') {
+          actif.c.checked = false;
+          message.textContent = t('notifsRefus');
+          return;
+        }
+        if (!(await synchro())) throw new Error('base injoignable');
+        await activer(etat.profil.jeton, voulu, etat.langue);
+        etat = { ...etat, notifs: voulu };
+        message.textContent = t('enregistre');
+      } else {
+        await couper(etat.profil.jeton);
+        const { notifs, ...reste } = etat;
+        etat = reste;
+        message.textContent = t('notifsCoupees');
+      }
+      enregistrer();
+    } catch (erreur) {
+      console.warn('Notifications impossibles', erreur);
+      actif.c.checked = Boolean(etat.notifs);
+      message.textContent = t('reseau');
+    } finally {
+      bloc.inert = false;
+    }
+  };
+  bloc.addEventListener('change', (e) => {
+    e.stopPropagation();
+    appliquer(e.target);
+  });
+  return bloc;
+}
+
 function afficherReglages() {
   const page = $('#reglages');
   const duo = el('div', 'duo');
   duo.append(choixLangue(), choixStyle());
   const volets = el('div', 'bloc volets');
   page.replaceChildren(choixThemes(false), duo, volets);
+  volets.append(choixNotifs());
   if (!dejaInstallee()) volets.append(choixInstallation());
   volets.append(choixTransfert(page));
 
@@ -822,7 +919,69 @@ function afficherReglages() {
   } else {
     gouts.append(el('p', 'vide', t('aimeQuelques')));
   }
-  volets.append(gouts, choixDonnees());
+  volets.append(gouts, donnerAvis(), choixDonnees());
+}
+
+const SUJETS_AVIS = ['infos', 'quiz', 'groupes', 'presentation', 'bug', 'autre'];
+
+// Cinq étoiles, un sujet et quelques mots, lus par le créateur dans la base.
+function donnerAvis() {
+  let note = 0;
+  const etoiles = el('div', 'etoiles');
+  etoiles.setAttribute('role', 'group');
+  etoiles.setAttribute('aria-label', t('avisNote'));
+  const noter = (n) => {
+    note = n;
+    [...etoiles.children].forEach((b, i) => {
+      b.textContent = i < n ? '★' : '☆';
+      b.setAttribute('aria-pressed', String(i + 1 === n));
+    });
+    envoyer.disabled = !n;
+  };
+  for (let n = 1; n <= 5; n++) {
+    const b = bouton('etoile', '', () => noter(n));
+    b.setAttribute('aria-label', `${n}/5`);
+    etoiles.append(b);
+  }
+
+  const sujet = el('select');
+  sujet.setAttribute('aria-label', t('avisSujet'));
+  for (const id of SUJETS_AVIS) {
+    const option = el('option', '', t(`avis_${id}`));
+    option.value = id;
+    sujet.append(option);
+  }
+  const ligne = el('div', 'tete');
+  ligne.append(etoiles, sujet);
+
+  const texte = el('textarea', 'saisie');
+  texte.rows = 2;
+  texte.maxLength = 1000;
+  texte.placeholder = t('avisTexte');
+  texte.setAttribute('aria-label', t('avisTexte'));
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const envoyer = bouton('principal', t('avisEnvoyer'), async () => {
+    message.textContent = '';
+    envoyer.disabled = true;
+    try {
+      if (!(await synchro())) throw new Error('base injoignable');
+      const recu = await appeler('donner_avis', { p_jeton: etat.profil.jeton, p_note: note, p_sujet: sujet.value, p_texte: texte.value });
+      message.textContent = t(recu ? 'avisMerci' : 'avisTrop');
+      if (recu) {
+        texte.value = '';
+        noter(0);
+      }
+    } catch (erreur) {
+      console.warn('Avis non envoyé', erreur);
+      message.textContent = t('reseau');
+    }
+    envoyer.disabled = !note;
+  });
+  noter(0);
+  const bloc = volet(t('avis'), ligne, texte, envoyer, message);
+  bloc.addEventListener('change', (e) => e.stopPropagation()); // ne touche pas au code de transfert
+  return bloc;
 }
 
 function choixDonnees() {
@@ -952,7 +1111,7 @@ async function chargerEdition() {
 }
 
 await chargerEdition();
-synchro();
+synchro().then(reprendreNotifs);
 
 // Installée, l'appli reste ouverte des jours : au retour, on va chercher l'édition du matin.
 document.addEventListener('visibilitychange', () => {

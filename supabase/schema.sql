@@ -1,7 +1,8 @@
 -- Base de G-Know (projet Supabase « g-know ») : inscriptions, activité, scores et groupes.
 -- Aucune table n'est lisible ni modifiable avec la clé publique de l'application : tout passe par
 -- les fonctions ci-dessous, et chaque appareil ne peut agir que pour lui, grâce à son secret.
--- Pour suivre l'activité : Table Editor > « activite » dans le tableau de bord Supabase.
+-- Les notifications du matin sont à part, dans notifications.sql.
+-- Pour suivre l'activité : Table Editor > « activite » ; pour lire les avis : « avis_recus », dans le tableau de bord Supabase.
 
 create table public.joueurs (
   id uuid primary key default gen_random_uuid(),
@@ -219,6 +220,36 @@ begin
   delete from public.groupes g where not exists (select 1 from public.membres m where m.code = g.code);
 end $$;
 
+-- Les avis envoyés depuis Réglages ; ils partent avec le joueur s'il supprime ses données.
+create table public.avis (
+  id bigint generated always as identity primary key,
+  joueur_id uuid not null references public.joueurs on delete cascade,
+  note smallint not null check (note between 1 and 5),
+  sujet text not null check (sujet in ('infos', 'quiz', 'groupes', 'presentation', 'bug', 'autre')),
+  texte text not null default '' check (length(texte) <= 1000),
+  envoye_le timestamptz not null default now()
+);
+create index on public.avis (joueur_id);
+alter table public.avis enable row level security;
+revoke all on public.avis from anon, authenticated;
+
+create view public.avis_recus with (security_invoker = true) as
+  select a.envoye_le, a.note, a.sujet, a.texte, j.prenom, j.nom
+  from public.avis a join public.joueurs j on j.id = a.joueur_id
+  order by a.envoye_le desc;
+revoke all on public.avis_recus from anon, authenticated;
+
+-- Dix avis par jour au plus ; rend faux au-delà.
+create function public.donner_avis(p_jeton text, p_note int, p_sujet text, p_texte text) returns boolean
+language plpgsql security definer set search_path = '' as $$
+declare v_id uuid := interne.moi(p_jeton);
+begin
+  if v_id is null then raise exception 'inconnu'; end if;
+  if (select count(*) from public.avis where joueur_id = v_id and envoye_le > now() - interval '1 day') >= 10 then return false; end if;
+  insert into public.avis (joueur_id, note, sujet, texte) values (v_id, p_note, p_sujet, btrim(p_texte));
+  return true;
+end $$;
+
 revoke execute on all functions in schema public from public, anon, authenticated;
 grant execute on function
   public.inscrire(text, text, text),
@@ -230,5 +261,6 @@ grant execute on function
   public.mes_groupes(text, date),
   public.supprimer_moi(text),
   public.deposer_transfert(text, text),
-  public.recuperer_transfert(text)
+  public.recuperer_transfert(text),
+  public.donner_avis(text, int, text, text)
 to anon;
