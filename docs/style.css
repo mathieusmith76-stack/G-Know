@@ -133,6 +133,11 @@ button { font: inherit; cursor: pointer; }
 .choix input { flex: none; margin-top: .2rem; }
 .principal { padding: .55rem 1.1rem; border: 0; border-radius: .7rem; background: var(--accent); color: var(--fond); }
 textarea { width: 100%; margin: .5rem 0; padding: .5rem; font: .9rem/1.4 system-ui, sans-serif; background: var(--fond); color: var(--texte); }
+/* 16 px au moins : en dessous, l'iPhone agrandit la page quand on touche la zone. */
+textarea.saisie { font-size: 1rem; }
+.coller > p:first-child { margin-bottom: 0; font-size: .9rem; }
+details { margin: .6rem 0; font-size: .9rem; }
+summary { min-height: 2.5rem; display: flex; align-items: center; color: var(--accent); cursor: pointer; }
 .mode { --teinte: #d65db1; }
 .nourriture { --teinte: #c9a227; }
 .entreprises { --teinte: #56789a; }

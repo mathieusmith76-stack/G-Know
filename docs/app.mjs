@@ -1,6 +1,6 @@
 import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
-import { STYLES, aRevoir, basculerLike, cle, estAime, lienPartage, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -247,10 +247,88 @@ function famille({ nom, rubriques }) {
   return bloc;
 }
 
+// Zone où coller un code reçu d'un autre appareil.
+function saisieCode() {
+  const bloc = el('div', 'coller');
+  const zone = el('textarea', 'saisie');
+  zone.rows = 3;
+  zone.spellcheck = false;
+  zone.autocapitalize = 'off';
+  zone.placeholder = 'GK1.…';
+  zone.setAttribute('aria-label', t('codeColler'));
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const importer = bouton('principal', t('codeImporter'), async () => {
+    const recu = await lireCode(zone.value);
+    if (!recu) {
+      message.textContent = t('codeInvalide');
+      return;
+    }
+    etat = fusionner(etat, recu);
+    accueil = false;
+    if (!enregistrer()) return;
+    appliquerStyle();
+    appliquerLangue();
+    montrer('jour');
+    annoncer(t('codeImporte'));
+  });
+  bloc.append(el('p', '', t('codeColler')), zone, importer, message);
+  return bloc;
+}
+
+function annoncer(texte) {
+  $('#avis').textContent = texte;
+  setTimeout(() => {
+    if ($('#avis').textContent === texte) $('#avis').textContent = '';
+  }, 6000);
+}
+
+function choixTransfert(page) {
+  const bloc = el('section', 'bloc');
+  // Le code est prêt avant le clic : Safari refuse de copier après une attente.
+  let code = '';
+  const preparer = () =>
+    ecrireCode(etat).then(
+      (c) => (code = c),
+      (erreur) => console.warn('Code impossible', erreur),
+    );
+  preparer();
+  page.onchange = preparer; // un réglage changé ici doit se retrouver dans le code
+
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const zone = el('textarea');
+  zone.readOnly = true;
+  zone.rows = 4;
+  zone.hidden = true;
+  zone.setAttribute('aria-label', t('codeCopier'));
+  const copier = bouton('principal', t('codeCopier'), async () => {
+    if (!code) {
+      message.textContent = t('codeImpossible');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(code);
+      message.textContent = t('copie');
+    } catch {
+      zone.value = code;
+      zone.hidden = false;
+      zone.select();
+      message.textContent = t('selectionne');
+    }
+  });
+  bloc.append(el('h2', '', t('transfert')), el('p', '', t('transfertAide')), copier, zone, message, saisieCode());
+  return bloc;
+}
+
 function choixThemes(premiereFois) {
   const bloc = el('form', 'bloc');
   bloc.append(el('h2', '', premiereFois ? t('choisis') : t('mesThemes')));
-  if (premiereFois) bloc.append(el('p', '', t('plusTard')));
+  if (premiereFois) {
+    const dejaUnCode = el('details');
+    dejaUnCode.append(el('summary', '', t('codeDeja')), saisieCode());
+    bloc.append(el('p', '', t('plusTard')), dejaUnCode);
+  }
 
   const liste = el('div', 'familles');
   liste.append(...parGroupes().sort(alphabetique((g) => groupe(g.nom))).map(famille));
@@ -374,6 +452,7 @@ function afficherReglages() {
   duo.append(choixLangue(), choixStyle());
   page.replaceChildren(choixThemes(false), duo);
   if (!dejaInstallee()) page.append(choixInstallation());
+  page.append(choixTransfert(page));
 
   const gouts = el('section', 'bloc');
   gouts.append(el('h2', '', t('gouts')), el('p', '', t('goutsAide')));

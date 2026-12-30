@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
 import { FAMILLES_EN, TEXTES, THEMES_EN } from '../docs/langue.mjs';
-import { aRevoir, basculerLike, estAime, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+import { aRevoir, basculerLike, ecrireCode, estAime, fusionner, lireCode, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
 
@@ -62,6 +62,27 @@ test('un lien partagé désigne une info, un lien abîmé est ignoré', () => {
   const lien = new URL(lienPartage('https://exemple.fr/G-Know/', '2026-12-30', 'faits-divers'));
   assert.deepEqual(lirePartage(lien.search), { date: '2026-12-30', id: 'faits-divers' });
   for (const recherche of ['', '?info=', '?info=2026-12-30.inconnu', '?info=<b>.sport']) assert.equal(lirePartage(recherche), null);
+});
+
+test('un code de transfert redonne réglages et favoris, même coupé en plusieurs lignes', async () => {
+  const likes = basculerLike([], '2026-12-30', section('tech', 'Éléphant « rose » 🐘'), '2026-12-30');
+  const etat = { likes, themes: ['tech', 'sport'], style: 'rose', langue: 'en', graine: 'abc' };
+  const code = await ecrireCode(etat);
+  assert.match(code, /^GK1\.[A-Za-z0-9_-]+$/);
+  assert.deepEqual(await lireCode(` ${code.slice(0, 20)}\n${code.slice(20)} `), etat);
+});
+
+test('un code abîmé ou incomplet est refusé', async () => {
+  const code = await ecrireCode({ likes: [], themes: null, style: 'auto', langue: 'fr', graine: 'abc' });
+  for (const faux of ['', 'bonjour', 'GK1.', 'GK1.abc', code.slice(0, -8), `${code} merci`]) assert.equal(await lireCode(faux), null, faux);
+});
+
+test('l’import remplace les réglages sans perdre de favori ni en doubler', () => {
+  const like = (titre, ajoute) => basculerLike([], '2026-12-30', section('tech', titre), ajoute)[0];
+  const [a, b, c] = [like('A', '2026-12-28'), like('B', '2026-12-29'), like('C', '2026-12-30')];
+  const ici = { likes: [a, c], themes: null, style: 'auto', langue: 'fr', graine: 'ici' };
+  const recu = { likes: [a, b], themes: ['tech'], style: 'ciel', langue: 'en', graine: 'ailleurs' };
+  assert.deepEqual(fusionner(ici, recu), { ...recu, likes: [a, b, c] });
 });
 
 test('par défaut, tout est coché', () => {

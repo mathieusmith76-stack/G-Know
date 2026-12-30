@@ -80,6 +80,39 @@ export function lirePartage(recherche) {
   return connus.has(id) ? { date, id } : null;
 }
 
+// Code de transfert : réglages et favoris compressés en un texte à copier d'un appareil à l'autre.
+const passer = async (octets, flux) =>
+  new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(flux)).arrayBuffer());
+
+export async function ecrireCode({ likes, themes, style, langue, graine }) {
+  const donnees = new TextEncoder().encode(JSON.stringify({ likes, themes, style, langue, graine }));
+  let binaire = '';
+  for (const o of await passer(donnees, new CompressionStream('deflate-raw'))) binaire += String.fromCharCode(o);
+  return `GK1.${btoa(binaire).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')}`;
+}
+
+// Rend null pour un code abîmé ou incomplet. Les messageries coupent parfois les lignes : on les recolle.
+export async function lireCode(saisie) {
+  const [, corps] = /^GK1\.([A-Za-z0-9_-]+)$/.exec(saisie.replace(/\s/g, '')) ?? [];
+  if (!corps) return null;
+  try {
+    const binaire = atob(corps.replaceAll('-', '+').replaceAll('_', '/'));
+    const octets = Uint8Array.from(binaire, (c) => c.charCodeAt(0));
+    const texte = new TextDecoder().decode(await passer(octets, new DecompressionStream('deflate-raw')));
+    return Array.isArray(JSON.parse(texte)?.likes) ? lireEtat(texte) : null;
+  } catch {
+    return null;
+  }
+}
+
+// Les réglages reçus remplacent ceux de l'appareil ; les favoris s'ajoutent, aucun n'est perdu.
+export function fusionner(actuel, recu) {
+  const deja = new Set(actuel.likes.map((l) => l.cle));
+  const likes = [...actuel.likes, ...recu.likes.filter((l) => !deja.has(l.cle))];
+  likes.sort((a, b) => String(a.ajoute).localeCompare(String(b.ajoute)));
+  return { ...recu, likes, graine: recu.graine || actuel.graine };
+}
+
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
 
 // Quelques likes assez anciens, qui tournent d'un jour à l'autre.
