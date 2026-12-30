@@ -1,5 +1,5 @@
 import { RUBRIQUES, lienSur } from './edition.mjs';
-import { aRevoir, basculerLike, cle, estAime, lireEtat, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -105,7 +105,9 @@ function afficherJour() {
     (r) => themes().includes(r.id) && !edition.sections.some((s) => s.id === r.id),
   );
   if (sansContenu.length) {
-    page.append(el('p', 'vide', `Pas encore de contenu pour : ${sansContenu.map((r) => r.nom).join(', ')}.`));
+    const noms = sansContenu.map((r) => r.nom);
+    const reste = noms.length > 5 ? ` et ${noms.length - 5} autres` : '';
+    page.append(el('p', 'vide', `Pas encore de contenu pour : ${noms.slice(0, 5).join(', ')}${reste}.`));
   }
 
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
@@ -136,30 +138,68 @@ function afficherFavoris() {
   }
 }
 
+// Une famille : sa case coche tout, le bouton montre le détail.
+function famille({ nom, rubriques }) {
+  const bloc = el('div', 'famille');
+  const tete = el('div', 'tete');
+  const etiquette = el('label');
+  const tout = el('input');
+  tout.type = 'checkbox';
+  etiquette.append(tout, nom);
+
+  const liste = el('div', 'choix');
+  liste.hidden = true;
+  const cases = rubriques.map((rubrique) => {
+    const choix = el('label');
+    const caseACocher = el('input');
+    caseACocher.type = 'checkbox';
+    caseACocher.value = rubrique.id;
+    caseACocher.checked = themes().includes(rubrique.id);
+    choix.append(caseACocher, `${rubrique.emoji} ${rubrique.nom}`);
+    liste.append(choix);
+    return caseACocher;
+  });
+
+  const deplier = bouton('deplier', '', () => {
+    liste.hidden = !liste.hidden;
+    maj();
+  });
+  const maj = () => {
+    const n = cases.filter((c) => c.checked).length;
+    tout.checked = n === cases.length;
+    tout.indeterminate = n > 0 && n < cases.length;
+    deplier.textContent = `${n}/${cases.length} ${liste.hidden ? '▸' : '▾'}`;
+    deplier.setAttribute('aria-expanded', String(!liste.hidden));
+    deplier.setAttribute('aria-label', `Détail de ${nom} : ${n} sur ${cases.length} cochés`);
+  };
+  tout.addEventListener('change', () => {
+    for (const c of cases) c.checked = tout.checked;
+    maj();
+  });
+  liste.addEventListener('change', maj);
+  maj();
+
+  tete.append(etiquette, deplier);
+  bloc.append(tete, liste);
+  return bloc;
+}
+
 function choixThemes(premiereFois) {
   const bloc = el('form', 'bloc');
   bloc.append(el('h2', '', premiereFois ? 'Choisis tes thèmes' : 'Mes thèmes'));
   if (premiereFois) bloc.append(el('p', '', 'Tu pourras les changer dans les réglages.'));
 
-  const liste = el('div', 'choix');
-  for (const rubrique of parOrdreAlphabetique()) {
-    const etiquette = el('label');
-    const caseACocher = el('input');
-    caseACocher.type = 'checkbox';
-    caseACocher.value = rubrique.id;
-    caseACocher.checked = themes().includes(rubrique.id);
-    etiquette.append(caseACocher, ` ${rubrique.emoji} ${rubrique.nom}`);
-    liste.append(etiquette);
-  }
+  const liste = el('div', 'familles');
+  liste.append(...parGroupes().map(famille));
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
   const valider = el('button', 'principal', premiereFois ? 'C’est parti' : 'Enregistrer');
-  const aide = el('p', 'vide', 'Tous les thèmes ne sont pas encore rédigés chaque matin. S’il manque du contenu pour l’un d’eux, demande à Claude de l’ajouter.');
+  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Tous les thèmes ne sont pas encore rédigés chaque matin : demande à Claude d’ajouter ceux qui te manquent.');
   bloc.append(aide, liste, valider, message);
 
   bloc.addEventListener('submit', (e) => {
     e.preventDefault();
-    const choisis = [...liste.querySelectorAll('input:checked')].map((c) => c.value);
+    const choisis = [...liste.querySelectorAll('.choix input:checked')].map((c) => c.value);
     if (!choisis.length) {
       message.textContent = 'Garde au moins un thème.';
       return;

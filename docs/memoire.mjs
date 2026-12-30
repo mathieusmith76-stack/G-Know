@@ -11,6 +11,18 @@ export const themesParDefaut = () => RUBRIQUES.filter((r) => !r.facultative).map
 // Pour les listes à cocher : « Économie » se range à E, pas après Z.
 export const parOrdreAlphabetique = () => [...RUBRIQUES].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
 
+// Familles de thèmes, elles aussi par ordre alphabétique.
+export function parGroupes() {
+  const groupes = new Map();
+  for (const rubrique of parOrdreAlphabetique()) {
+    if (!groupes.has(rubrique.groupe)) groupes.set(rubrique.groupe, []);
+    groupes.get(rubrique.groupe).push(rubrique);
+  }
+  return [...groupes]
+    .map(([nom, rubriques]) => ({ nom, rubriques }))
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+}
+
 // Lit ce qui est enregistré ; une donnée abîmée donne un état vide plutôt qu'une page cassée.
 export function lireEtat(brut) {
   let d = null;

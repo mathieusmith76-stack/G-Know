@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
-import { aRevoir, basculerLike, estAime, lireEtat, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+import { aRevoir, basculerLike, estAime, lireEtat, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
 
@@ -51,8 +51,14 @@ test('par défaut, les rubriques facultatives ne sont pas cochées', () => {
 test('les thèmes sont proposés par ordre alphabétique, accents compris', () => {
   const noms = parOrdreAlphabetique().map((r) => r.nom);
   assert.ok(noms.indexOf('Économie') < noms.indexOf('Histoire'));
-  assert.ok(noms.indexOf('Danse') < noms.indexOf('Économie'));
+  assert.ok(noms.indexOf('Crypto') < noms.indexOf('Économie'));
   assert.equal(noms.at(-1), 'Voyage');
+});
+
+test('chaque thème est dans une seule famille', () => {
+  const groupes = parGroupes();
+  assert.equal(groupes.flatMap((g) => g.rubriques).length, RUBRIQUES.length);
+  assert.ok(groupes.every((g) => g.nom && g.rubriques.length > 1));
 });
 
 test('chaque rubrique a un identifiant unique, et les rubriques suivies existent', () => {
