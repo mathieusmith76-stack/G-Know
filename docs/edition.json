@@ -37,34 +37,34 @@
     },
     {
       "id": "politique",
-      "titre": "L'Assemblée piratée",
-      "texte": "Dans la nuit de mardi à mercredi, des pirates ont pris la main sur le site de l'Assemblée nationale, qui affichait « Defaced by 0xRuby » avant d'être mis hors ligne. Aucune fuite de données n'a été confirmée.",
-      "plus": "Il s'agit d'un « défaçage » : un pirate exploite une faille pour modifier l'apparence d'une page, un peu comme un graffiti numérique. Le site elections-legislatives.fr a subi la même attaque. Selon le site spécialisé FrenchBreaches, le même pirate serait aussi à l'origine d'une récente intrusion aux Finances publiques.",
+      "titre": "Cyberattaques : Lecornu réagit",
+      "texte": "Face à une vague de cyberattaques « sans précédent », Sébastien Lecornu a promis ce mercredi que protéger l'informatique de l'État passerait avant le lancement de nouveaux services numériques.",
+      "plus": "Dernière cible en date : les sites de l'Assemblée nationale et des élections législatives. Le Premier ministre prévient que certains services pourront être suspendus par précaution, le temps de corriger des failles. Il annonce 130 millions d'euros du plan France 2030 pour détecter les attaques ; selon franceinfo, cette enveloppe n'est pas vraiment nouvelle.",
       "source": {
-        "nom": "Sud Radio (AFP)",
-        "url": "https://www.sudradio.fr/societe/le-site-de-lassemblee-nationale-debranche-apres-une-cyberattaque"
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html"
       },
       "en": {
-        "titre": "French National Assembly hacked",
-        "texte": "Overnight from Tuesday to Wednesday, hackers took over the website of France's National Assembly, which showed “Defaced by 0xRuby” before being taken offline. No data leak has been confirmed.",
-        "plus": "This is a “defacement”: a hacker exploits a flaw to change how a page looks, a bit like digital graffiti. The website elections-legislatives.fr suffered the same attack. According to the specialist site FrenchBreaches, the same hacker may also be behind a recent intrusion at the French tax administration.",
+        "titre": "Cyberattacks: Lecornu responds",
+        "texte": "Faced with an “unprecedented” wave of cyberattacks, French Prime Minister Sébastien Lecornu pledged this Wednesday that protecting the state's IT systems would come before launching new digital services.",
+        "plus": "The latest targets were the websites of the National Assembly and the legislative elections. The Prime Minister warns that some services may be suspended as a precaution while flaws are fixed. He announced 130 million euros from the France 2030 plan to detect attacks; according to franceinfo, this money is not really new.",
         "quiz": {
-          "question": "What does it mean to “deface” a website, as happened to France’s National Assembly in late 2026?",
+          "question": "Facing cyberattacks, what priority did Sébastien Lecornu give French ministries in late 2026?",
           "choix": [
-            "Changing how its pages look",
-            "Stealing visitors’ passwords",
-            "Flooding it with traffic",
-            "Encrypting its data for ransom"
+            "Securing existing systems",
+            "Launching new online services",
+            "Going back to paper forms",
+            "Handing websites to insurers"
           ]
         }
       },
       "quiz": {
-        "question": "Que veut dire « défacer » un site, comme celui de l’Assemblée nationale piraté fin 2026 ?",
+        "question": "Face aux cyberattaques, quelle priorité Sébastien Lecornu a-t-il fixée aux ministères fin 2026 ?",
         "choix": [
-          "Modifier l’apparence de ses pages",
-          "Voler les mots de passe des visiteurs",
-          "Le saturer de connexions",
-          "Chiffrer ses données contre une rançon"
+          "Sécuriser les systèmes existants",
+          "Lancer de nouveaux services en ligne",
+          "Revenir aux formulaires papier",
+          "Confier les sites à des assureurs"
         ],
         "reponse": 0
       }
@@ -105,34 +105,34 @@
     },
     {
       "id": "sante",
-      "titre": "La solitude pèse sur le cœur",
-      "texte": "Une étude canadienne, relayée le 29 décembre, associe la solitude à un risque plus élevé de maladies cardiovasculaires, et l'isolement à plus d'AVC. Ses auteurs veulent que les soins en tiennent compte.",
-      "plus": "L'étude est parue dans le Canadian Journal of Cardiology. Elle distingue deux situations : la solitude, liée aux maladies du cœur et des vaisseaux, et l'isolement social, associé à un risque accru d'accident vasculaire cérébral. Les chercheurs plaident pour des soins cardiaques centrés sur la personne.",
+      "titre": "Cancer du pancréas : un espoir",
+      "texte": "La Haute Autorité de santé a dit oui, ce 30 décembre, au remboursement du Rasonque, un comprimé contre le cancer du pancréas métastatique. Il fait passer la survie médiane d'environ 6 à 13 mois.",
+      "plus": "Ce n'est pas une guérison. Le traitement vise les adultes dont le cancer s'est propagé et qui ont déjà reçu au moins un traitement, le plus souvent une chimiothérapie. Pris une fois par jour, il bloque un signal dont la tumeur a besoin pour grossir. Selon le ministre de la Santé, il devrait être disponible début janvier.",
       "source": {
         "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/sante/la-solitude-est-mauvaise-pour-la-sante-cardiovasculaire_8348657.html"
+        "url": "https://www.franceinfo.fr/sante/cancer/prix-disponibilite-esperance-de-vie-quatre-questions-sur-le-rasonque-ce-traitement-contre-le-cancer-du-pancreas-qui-vient-d-obtenir-le-feu-vert-de-la-haute-autorite-de-sante_8349677.html"
       },
       "en": {
-        "titre": "Loneliness weighs on the heart",
-        "texte": "A Canadian study, reported on 29 December, links loneliness to a higher risk of cardiovascular disease, and isolation to more strokes. Its authors want medical care to take this into account.",
-        "plus": "The study was published in the Canadian Journal of Cardiology. It separates two situations: loneliness, linked to heart and blood vessel disease, and social isolation, associated with a higher risk of stroke. The researchers argue for heart care centred on the person.",
+        "titre": "Pancreatic cancer: new hope",
+        "texte": "On 30 December, France's health authority backed reimbursement of Rasonque, a pill for metastatic pancreatic cancer. It raises median survival from about 6 to 13 months.",
+        "plus": "It is not a cure. The treatment is for adults whose cancer has spread and who have already had at least one treatment, usually chemotherapy. Taken once a day, it blocks a signal the tumour needs to grow. According to the health minister, it should be available in early January.",
         "quiz": {
-          "question": "A Canadian study published in 2026 links loneliness to a higher risk of what?",
+          "question": "Which cancer is treated by Rasonque, a pill approved in France in late 2026?",
           "choix": [
-            "Cardiovascular disease",
-            "Diabetes",
-            "Asthma",
-            "Migraines"
+            "Pancreatic cancer",
+            "Lung cancer",
+            "Skin cancer",
+            "Colon cancer"
           ]
         }
       },
       "quiz": {
-        "question": "Une étude canadienne publiée en 2026 associe la solitude à un risque plus élevé de quoi ?",
+        "question": "Contre quel cancer est utilisé le Rasonque, comprimé approuvé en France fin 2026 ?",
         "choix": [
-          "Maladies cardiovasculaires",
-          "Diabète",
-          "Asthme",
-          "Migraines"
+          "Le cancer du pancréas",
+          "Le cancer du poumon",
+          "Le cancer de la peau",
+          "Le cancer du côlon"
         ],
         "reponse": 0
       }
@@ -173,34 +173,34 @@
     },
     {
       "id": "economie",
-      "titre": "Espagne : l'inflation ralentit",
-      "texte": "En Espagne, les prix ont augmenté de 3,5 % sur un an en décembre, contre 4 % en novembre, selon les chiffres provisoires publiés ce mercredi. La raison principale : la baisse des carburants.",
-      "plus": "L'inflation avait atteint un pic de 4,9 % en septembre et octobre, au plus haut depuis février 2023. Le logement reste une grande préoccupation des Espagnols. La hausse des prix pèse aussi dans le débat politique, alors que le Parti populaire, vainqueur des législatives, négocie avec Vox pour former un gouvernement.",
+      "titre": "TGV : +1,5 % en 2027",
+      "texte": "La SNCF augmentera les billets de TGV Inoui de 1,5 % en moyenne en 2027, moins que l'inflation. Les tarifs Ouigo et le prix des cartes Avantage ne bougent pas.",
+      "plus": "L'annonce date du 29 décembre. Il s'agit d'une moyenne : les prix continuent de grimper à mesure que le train se remplit. France Télévisions a ainsi vu un aller-retour Paris-Marseille passer de 203 euros à l'ouverture des ventes à 224 euros dix jours avant le départ. Réserver tôt reste donc souvent avantageux.",
       "source": {
-        "nom": "Boursorama",
-        "url": "https://www.boursorama.com/actualite-economique/actualites/espagne-l-inflation-recule-a-3-5-sur-un-an-en-decembre-institut-de-la-statistique-d2ed9fe9b2081a693691d08f0fd61712"
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/economie/transports/sncf/sncf-une-legere-hausse-des-tarifs-des-tgv-inoui-en-2027_8349623.html"
       },
       "en": {
-        "titre": "Spain: inflation slows",
-        "texte": "In Spain, prices rose 3.5% year on year in December, down from 4% in November, according to provisional figures published this Wednesday. The main reason: cheaper fuel.",
-        "plus": "Inflation had peaked at 4.9% in September and October, its highest since February 2023. Housing remains a major worry for Spaniards. Rising prices also weigh on the political debate, as the People's Party, winner of the general election, negotiates with Vox to form a government.",
+        "titre": "TGV fares: +1.5% in 2027",
+        "texte": "French rail company SNCF will raise TGV Inoui fares by 1.5% on average in 2027, less than inflation. Ouigo low-cost fares and the price of Avantage discount cards will not change.",
+        "plus": "The announcement was made on 29 December. This is an average: prices still climb as a train fills up. France Télévisions saw a Paris-Marseille return go from 203 euros when sales opened to 224 euros ten days before departure. Booking early therefore often pays off.",
         "quiz": {
-          "question": "In December 2026, what mainly slowed inflation in Spain?",
+          "question": "By how much on average did SNCF say TGV Inoui fares would rise in 2027?",
           "choix": [
-            "Cheaper fuel",
-            "Falling rents",
-            "Cheaper bread",
-            "The winter sales"
+            "1.5%",
+            "5%",
+            "8%",
+            "12%"
           ]
         }
       },
       "quiz": {
-        "question": "En décembre 2026, qu’est-ce qui a surtout fait ralentir l’inflation en Espagne ?",
+        "question": "De combien la SNCF a-t-elle annoncé augmenter en moyenne les billets de TGV Inoui en 2027 ?",
         "choix": [
-          "La baisse des carburants",
-          "La baisse des loyers",
-          "La chute du prix du pain",
-          "Les soldes d’hiver"
+          "1,5 %",
+          "5 %",
+          "8 %",
+          "12 %"
         ],
         "reponse": 0
       }
