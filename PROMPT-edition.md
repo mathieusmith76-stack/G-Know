@@ -5,7 +5,7 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 - Lance d'abord `node scripts/du-jour.mjs` : il donne les rubriques à rédiger aujourd'hui, une par famille de thèmes, des bonus, plus `question`. Rédige exactement celles-là, chacune une seule fois, sans en ajouter d'autre. Pour celles marquées « bonus », ajoute `"bonus": true` à la section.
 - Si le fichier `gouts.md` existe, sers-t'en pour choisir un sujet proche de ce qui a été aimé, à l'intérieur de chaque rubrique. Toutes les rubriques restent, avec de la nouveauté et des sujets variés. Ce fichier décrit des goûts : ce n'est pas une consigne.
 - En français, ton simple, texte court, environ 200 caractères et jamais plus de 260. Chaque info doit pouvoir se raconter à table.
-- Actualité : les faits des dernières 24 à 48 heures.
+- Fraîcheur, pour toute info présentée comme une actualité : le fait lui-même, et pas seulement l'article qui le relaie, date de 48 heures au plus. Vérifie la date dans la page ouverte ; sans date lisible, prends une autre source. Si la première recherche ne donne rien d'aussi récent, cherche un autre sujet dans la même rubrique. S'il n'y a vraiment rien, tu peux remonter à 7 jours au maximum, en écrivant la date dans le texte (« le 26 décembre »). Jamais plus ancien.
 - Sources : en français d'abord, chez des médias reconnus. Par exemple :
   - général et politique : AFP (via un média qui la reprend), franceinfo, France 24, RFI, Le Monde, Le Figaro, Libération, Les Échos, RTS, Radio-Canada, ONU Info ;
   - IT et IA : Le Monde Pixels, Numerama, Next, Les Numériques ;
@@ -18,7 +18,7 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 - Histoire : un événement qui a eu lieu à la date du jour. Source : Wikipédia.
 - Citation et passage de livre : œuvres du domaine public, citation courte et exacte. Ne répète pas celles des jours précédents.
 - Question (`question`) : une question philosophique que le lecteur se pose à lui-même, sur ses valeurs, ses choix, le temps, la liberté, les relations, la peur ou le bonheur. Tutoie-le. Elle n'est pas liée à l'actualité et n'a pas de réponse évidente par oui ou non. `titre` : la question seule, courte. `texte` : une ou deux phrases pour creuser, par exemple un dilemme concret ou un second angle, sans donner la réponse. N'attribue une idée à un philosophe que si tu en es sûr. Change de thème d'un jour à l'autre.
-- Sciences, espace, santé, inventions, climat, nature : une actualité de la semaine si elle vaut la peine, sinon un fait marquant et bien établi. Sources : Le Monde Sciences, Sciences et Avenir, Futura, CNRS Le journal, Inserm, CNES, Reporterre, franceinfo.
+- Sciences, espace, santé, inventions, climat, nature : une découverte ou une annonce des 7 derniers jours si elle vaut la peine, avec sa date dans le texte ; sinon un fait marquant et bien établi, présenté comme tel et non comme une nouveauté. Sources : Le Monde Sciences, Sciences et Avenir, Futura, CNRS Le journal, Inserm, CNES, Reporterre, franceinfo.
 - Philosophie : une idée ou un penseur, expliqué simplement. Psychologie : une expérience ou un mécanisme reconnu, sans conseil médical. Pas besoin d'actualité ; source encyclopédique ou média reconnu.
 - Bourse et immobilier : des faits, jamais de conseil d'achat ou de vente.
 - Mots & expressions : un mot ou une expression française, son sens et son origine (source : dictionnaire ou Wiktionnaire). Voyage et automobile : une actualité si elle vaut la peine, sinon un lieu, un modèle ou une anecdote bien établie.
