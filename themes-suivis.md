@@ -1,6 +1,6 @@
 # Thèmes suivis
 
-Chaque matin, un thème par famille est rédigé, à tour de rôle, plus un bonus Réflexion et deux autres bonus. La « question à te poser » revient tous les jours.
+Chaque matin, deux thèmes par famille sont rédigés : un pris à tour de rôle dans cette liste, l'autre parmi les autres thèmes de la famille. La page en montre ensuite un par famille à chaque personne, selon ses réglages, plus trois bonus. La « question à te poser » revient tous les jours.
 
 - monde
 - politique

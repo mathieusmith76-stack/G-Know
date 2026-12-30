@@ -1,4 +1,4 @@
-import { RUBRIQUES, lienSur } from './edition.mjs';
+import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { STYLES, aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
@@ -29,7 +29,9 @@ const lireStockage = () => {
 
 // Le choix des thèmes n'est proposé qu'à la toute première visite, quand rien n'est encore enregistré.
 let accueil = lireStockage() === null;
-let etat = lireEtat(lireStockage());
+// La graine rend le tirage propre à cet appareil ; elle n'en sort jamais.
+const avecGraine = (e) => (e.graine ? e : { ...e, graine: crypto.randomUUID() });
+let etat = avecGraine(lireEtat(lireStockage()));
 let edition = null;
 let vue = 'jour';
 
@@ -104,22 +106,21 @@ function afficherJour() {
   }
 
   // Rangé par famille, puis les bonus ; la question ferme la page.
-  const rang = ({ rubrique, s }) => (rubrique.id === 'question' ? 2 : s.bonus ? 1 : 0);
-  const visibles = parGroupes()
-    .flatMap((g) => g.rubriques)
-    .filter((rubrique) => themes().includes(rubrique.id))
-    .map((rubrique) => ({ rubrique, s: edition.sections.find((x) => x.id === rubrique.id) }))
-    .filter(({ s }) => s)
-    .sort((a, b) => rang(a) - rang(b));
-  for (const { rubrique, s } of visibles) {
+  const { principaux, bonus, question } = tirageDuJour(edition, themes(), etat.graine);
+  const ordre = parGroupes().flatMap((g) => g.rubriques.map((r) => r.id));
+  principaux.sort((a, b) => ordre.indexOf(a.id) - ordre.indexOf(b.id));
+  const visibles = [...principaux, ...bonus, ...question];
+  for (const s of visibles) {
+    const rubrique = rubriqueDe(s.id);
+    const enBonus = bonus.includes(s);
     // Un seul raccourci par famille, même si une édition en contient plusieurs sujets.
-    const raccourci = rubrique.id === 'question' ? t('question') : s.bonus ? t('bonus') : groupe(rubrique.groupe);
+    const raccourci = rubrique.id === 'question' ? t('question') : enBonus ? t('bonus') : groupe(rubrique.groupe);
     if (![...sommaire.children].some((a) => a.textContent === raccourci)) {
       const lien = el('a', '', raccourci);
       lien.href = `#${rubrique.id}`;
       sommaire.append(lien);
     }
-    const famille = s.bonus ? t('bonus') : groupe(rubrique.groupe);
+    const famille = enBonus ? t('bonus') : groupe(rubrique.groupe);
     const article = carte(s, edition.date, `${famille} · ${rubrique.emoji} ${theme(rubrique)}`);
     article.id = rubrique.id;
     page.append(article);
@@ -274,7 +275,7 @@ function choixUnique(titre, classe, nom, options, actuel, choisir) {
 }
 
 const choixLangue = () =>
-  choixUnique(t('langue'), 'styles', 'langue', LANGUES, etat.langue, (langue) => {
+  choixUnique(t('langue'), 'langues', 'langue', LANGUES, etat.langue, (langue) => {
     etat = { ...etat, langue };
     enregistrer();
     appliquerLangue();
@@ -296,7 +297,9 @@ function choixStyle() {
 
 function afficherReglages() {
   const page = $('#reglages');
-  page.replaceChildren(choixLangue(), choixStyle(), choixThemes(false));
+  const duo = el('div', 'duo');
+  duo.append(choixLangue(), choixStyle());
+  page.replaceChildren(choixThemes(false), duo);
 
   const gouts = el('section', 'bloc');
   gouts.append(el('h2', '', t('gouts')), el('p', '', t('goutsAide')));
@@ -343,12 +346,13 @@ function montrer(nom) {
 
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
 
+if (!accueil) enregistrer();
 appliquerStyle();
 appliquerLangue();
 // Un autre onglet ouvert sur la page ne doit pas écraser ce qui vient d'être enregistré.
 window.addEventListener('storage', (e) => {
   if (e.key !== CLE) return;
-  etat = lireEtat(e.newValue);
+  etat = avecGraine(lireEtat(e.newValue));
   appliquerStyle();
   appliquerLangue();
   montrer(vue);

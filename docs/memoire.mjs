@@ -6,7 +6,7 @@ export const RAPPELS_MAX = 2;
 
 const connus = new Set(RUBRIQUES.map((r) => r.id));
 
-// Tout est coché au départ : avec un seul thème par famille et par jour, en cacher viderait des familles.
+// Tout est coché au départ : avec deux thèmes par famille et par jour, en cacher viderait des familles.
 export const themesParDefaut = () => RUBRIQUES.map((r) => r.id);
 
 // Pour les listes à cocher : « Économie » se range à E, pas après Z.
@@ -28,7 +28,6 @@ export function parGroupes() {
 export const STYLES = [
   { id: 'auto', nom: 'Auto' },
   { id: 'creme', nom: 'Crème' },
-  { id: 'blanc', nom: 'Blanc' },
   { id: 'rose', nom: 'Rose' },
   { id: 'menthe', nom: 'Menthe' },
   { id: 'ciel', nom: 'Ciel' },
@@ -49,7 +48,8 @@ export function lireEtat(brut) {
   const themes = Array.isArray(d?.themes) ? d.themes.filter((t) => connus.has(t)) : [];
   const style = STYLES.some((s) => s.id === d?.style) ? d.style : 'auto';
   const langue = d?.langue === 'en' ? 'en' : 'fr';
-  return { likes, themes: themes.length ? themes : null, style, langue };
+  const graine = typeof d?.graine === 'string' ? d.graine : '';
+  return { likes, themes: themes.length ? themes : null, style, langue, graine };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.

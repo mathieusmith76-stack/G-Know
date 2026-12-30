@@ -40,15 +40,17 @@ test('un rappel attend deux jours, et il y en a deux au plus', () => {
 
 test('des données abîmées donnent un état vide', () => {
   for (const brut of [null, '', 'pas du json', '{"likes":[null,{"cle":1}],"themes":["inconnu"]}']) {
-    assert.deepEqual(lireEtat(brut), { likes: [], themes: null, style: 'auto', langue: 'fr' });
+    assert.deepEqual(lireEtat(brut), { likes: [], themes: null, style: 'auto', langue: 'fr', graine: '' });
   }
 });
 
 test('les réglages enregistrés sont relus, un style inconnu revient à « auto »', () => {
   const lu = lireEtat(JSON.stringify({ themes: ['tech'], style: 'rose' }));
-  assert.deepEqual(lu, { likes: [], themes: ['tech'], style: 'rose', langue: 'fr' });
+  assert.deepEqual(lu, { likes: [], themes: ['tech'], style: 'rose', langue: 'fr', graine: '' });
   assert.equal(lireEtat('{"style":"arc-en-ciel"}').style, 'auto');
-  assert.equal(lireEtat('{"langue":"en"}').langue, 'en');
+  assert.equal(lireEtat('{"style":"blanc"}').style, 'auto');
+  assert.equal(lireEtat('{"langue":"en","graine":"x"}').langue, 'en');
+  assert.equal(lireEtat('{"graine":"x"}').graine, 'x');
 });
 
 test('chaque thème et chaque famille a son nom anglais, et les deux langues ont les mêmes textes', () => {

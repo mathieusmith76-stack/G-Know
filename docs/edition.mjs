@@ -58,35 +58,51 @@ export function lienSur(url) {
   }
 }
 
-export const BONUS_PAR_JOUR = 2;
+export const BONUS_PAR_JOUR = 3;
 export const FAMILLE_TOUJOURS_EN_BONUS = 'Réflexion';
 
-// Un sujet par famille, à tour de rôle entre les thèmes suivis, puis les bonus :
-// toujours un de réflexion, et quelques autres pris dans le reste.
-export function planDuJour(suivis, date) {
+// Les rubriques à rédiger : deux par famille, plus la question.
+// La première tourne entre les thèmes suivis, la seconde entre les autres thèmes de la famille :
+// les thèmes suivis ont toujours leur sujet, et tous les thèmes finissent par passer.
+export function themesDuJour(suivis, date) {
   const jour = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
-  const rubriques = RUBRIQUES.filter((r) => r.id !== 'question' && suivis.includes(r.id));
-  const familles = new Map();
-  for (const r of rubriques) {
-    if (!familles.has(r.groupe)) familles.set(r.groupe, []);
-    familles.get(r.groupe).push(r.id);
-  }
-  const principaux = [...familles.values()].map((ids) => ids[jour % ids.length]);
-  const restants = rubriques.filter((r) => !principaux.includes(r.id));
-  const favoris = restants.filter((r) => r.groupe === FAMILLE_TOUJOURS_EN_BONUS).map((r) => r.id);
-  const autres = restants.filter((r) => r.groupe !== FAMILLE_TOUJOURS_EN_BONUS).map((r) => r.id);
-  const bonus = Array.from(
-    { length: Math.min(BONUS_PAR_JOUR, autres.length) },
-    (_, i) => autres[(jour * BONUS_PAR_JOUR + i) % autres.length],
-  );
-  if (favoris.length) bonus.unshift(favoris[jour % favoris.length]);
-  return { principaux, bonus };
+  const rubriques = RUBRIQUES.filter((r) => r.id !== 'question');
+  const paires = [...new Set(rubriques.map((r) => r.groupe))].flatMap((famille) => {
+    const ids = rubriques.filter((r) => r.groupe === famille).map((r) => r.id);
+    const suivisIci = ids.filter((id) => suivis.includes(id));
+    const candidats = suivisIci.length ? suivisIci : ids;
+    const premier = candidats[jour % candidats.length];
+    const nonSuivis = ids.filter((id) => id !== premier && !suivis.includes(id));
+    const reste = nonSuivis.length ? nonSuivis : ids.filter((id) => id !== premier);
+    return [premier, reste[jour % reste.length]];
+  });
+  return [...paires, 'question'];
 }
 
-// Toutes les rubriques à rédiger ; la question revient chaque jour.
-export function themesDuJour(suivis, date) {
-  const { principaux, bonus } = planDuJour(suivis, date);
-  return [...principaux, ...bonus, 'question'];
+// Un nombre qui paraît aléatoire mais reste le même pour un même texte.
+function melange(texte) {
+  let h = 2166136261;
+  for (const c of texte) h = Math.imul(h ^ c.codePointAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+// Le tirage d'une personne : un sujet par famille parmi ses thèmes, puis des bonus dans ce qui reste.
+// « graine » est propre à chaque appareil : le tirage diffère d'une personne à l'autre,
+// mais ne bouge pas quand on recharge la page dans la journée.
+export function tirageDuJour(edition, themes, graine) {
+  const familleDe = (s) => RUBRIQUES.find((r) => r.id === s.id).groupe;
+  const rang = (s) => melange(`${graine}|${edition.date}|${s.id}`);
+  const possibles = edition.sections
+    .filter((s) => s.id !== 'question' && themes.includes(s.id))
+    .sort((a, b) => rang(a) - rang(b));
+  const principaux = possibles.filter((s, i) => possibles.findIndex((x) => familleDe(x) === familleDe(s)) === i);
+  const restants = possibles.filter((s) => !principaux.includes(s));
+  const reflexion = restants.find((s) => familleDe(s) === FAMILLE_TOUJOURS_EN_BONUS);
+  const bonus = [...(reflexion ? [reflexion] : []), ...restants.filter((s) => s !== reflexion)].slice(0, BONUS_PAR_JOUR);
+  const question = themes.includes('question') ? edition.sections.filter((s) => s.id === 'question') : [];
+  return { principaux, bonus, question };
 }
 
 // Les identifiants listés dans themes-suivis.md, un par ligne commençant par « - ».

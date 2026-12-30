@@ -17,9 +17,9 @@ export const TEXTES = {
     souviens: 'Tu t’en souviens ?', aimeLe: 'Aimé le',
     aucunFavori: 'Rien ici pour l’instant. Touche ♡ sous une info que tu veux raconter.',
     choisis: 'Choisis tes thèmes', mesThemes: 'Mes thèmes', plusTard: 'Tu pourras les changer dans les réglages.',
-    partir: 'C’est parti', aide: 'Coche une famille, ou ouvre-la (▸). Chaque matin : un sujet par famille et trois bonus.',
+    partir: 'C’est parti', aide: 'Coche une famille, ou ouvre-la (▸). Chaque matin : un sujet par famille, tiré au sort dans tes thèmes, et trois bonus.',
     unTheme: 'Garde au moins un thème.', enregistre: 'Enregistré ✓', nonEnregistre: 'Non enregistré.', enregistrer: 'Enregistrer',
-    detail: 'Détail', couleur: 'Couleur de la page', langue: 'Langue',
+    detail: 'Détail', couleur: 'Couleur', langue: 'Langue',
     gouts: 'Mes goûts', goutsAide: 'Copie ce résumé et donne-le à Claude. Il sera public, comme le site.',
     copier: 'Copier', copie: 'Copié.', selectionne: 'Sélectionne le texte et copie-le.',
     aimeQuelques: 'Aime quelques infos pour obtenir un résumé.',
@@ -36,9 +36,9 @@ export const TEXTES = {
     souviens: 'Do you remember?', aimeLe: 'Liked on',
     aucunFavori: 'Nothing here yet. Tap ♡ on a story you want to tell.',
     choisis: 'Choose your topics', mesThemes: 'My topics', plusTard: 'You can change them in Settings.',
-    partir: "Let's go", aide: 'Tick a family, or open it (▸). Every morning: one story per family plus three bonuses.',
+    partir: "Let's go", aide: 'Tick a family, or open it (▸). Every morning: one story per family, drawn from your topics, plus three bonuses.',
     unTheme: 'Keep at least one topic.', enregistre: 'Saved ✓', nonEnregistre: 'Not saved.', enregistrer: 'Save',
-    detail: 'Details', couleur: 'Page colour', langue: 'Language',
+    detail: 'Details', couleur: 'Colour', langue: 'Language',
     gouts: 'My tastes', goutsAide: 'Copy this summary and give it to Claude. It will be public, like the site.',
     copier: 'Copy', copie: 'Copied.', selectionne: 'Select the text and copy it.',
     aimeQuelques: 'Like a few stories to get a summary.',
@@ -61,7 +61,7 @@ export const FAMILLES_EN = {
   'Histoire & géographie': 'History & geography', Réflexion: 'Reflection', 'Sciences & tech': 'Science & tech',
 };
 
-export const STYLES_EN = { auto: 'Auto', creme: 'Cream', blanc: 'White', rose: 'Pink', menthe: 'Mint', ciel: 'Sky', sombre: 'Dark' };
+export const STYLES_EN = { auto: 'Auto', creme: 'Cream', rose: 'Pink', menthe: 'Mint', ciel: 'Sky', sombre: 'Dark' };
 
 export const nomTheme = (rubrique, langue) => (langue === 'en' ? THEMES_EN[rubrique.id] : rubrique.nom);
 export const nomFamille = (groupe, langue) => (langue === 'en' ? FAMILLES_EN[groupe] : groupe);

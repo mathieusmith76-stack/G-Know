@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TEXTE_MAX, lienSur, lireSuivis, planDuJour, themesDuJour, verifierEdition } from '../docs/edition.mjs';
+import { RUBRIQUES, TEXTE_MAX, lienSur, lireSuivis, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
 
@@ -23,32 +23,60 @@ test('une édition doit suivre les rubriques du jour, sans rien en trop', () => 
   assert.deepEqual(verifierEdition(e, presentes.slice(1)), [`rubrique en trop : ${presentes[0]}`]);
 });
 
-test('un thème par famille, à tour de rôle, et la question chaque jour', () => {
-  const suivis = ['monde', 'sport', 'tech', 'question'];
-  const lundi = planDuJour(suivis, '2027-01-04');
-  const mardi = planDuJour(suivis, '2027-01-05');
-  assert.equal(lundi.principaux.length, 2);
-  assert.equal(themesDuJour(suivis, '2027-01-04').at(-1), 'question');
-  assert.deepEqual([lundi.principaux[0], mardi.principaux[0]].sort(), ['monde', 'sport']);
+const familleDe = (id) => RUBRIQUES.find((r) => r.id === id).groupe;
+const FAMILLES = new Set(RUBRIQUES.map((r) => r.groupe));
+const jours = (n) => Array.from({ length: n }, (_, i) => new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10));
+
+test('deux thèmes différents par famille et la question, chaque jour', () => {
+  for (const suivis of [[], ['monde', 'livre', 'histoire'], RUBRIQUES.map((r) => r.id)]) {
+    for (const date of jours(30)) {
+      const ids = themesDuJour(suivis, date);
+      assert.equal(new Set(ids).size, FAMILLES.size * 2 + 1);
+      assert.equal(ids.at(-1), 'question');
+      for (const f of FAMILLES) assert.equal(ids.slice(0, -1).filter((id) => familleDe(id) === f).length, 2);
+    }
+  }
   assert.deepEqual(lireSuivis('# titre\n- monde\r\n- sport\n'), ['monde', 'sport']);
 });
 
-test('un bonus de réflexion chaque jour, en plus des deux autres', () => {
-  const suivis = ['monde', 'politique', 'societe', 'sport', 'citation', 'philosophie', 'psychologie'];
-  for (const date of ['2027-01-04', '2027-01-05', '2027-01-06']) {
-    const { principaux, bonus } = planDuJour(suivis, date);
-    assert.equal(bonus.length, 3);
-    assert.ok(['citation', 'philosophie', 'psychologie'].includes(bonus[0]));
-    assert.ok(!principaux.includes(bonus[0]));
+test('un thème suivi par famille chaque jour, et tous les thèmes passent en un mois', () => {
+  const suivis = lireSuivis(readFileSync(new URL('../themes-suivis.md', import.meta.url), 'utf8'));
+  const vus = new Set();
+  for (const date of jours(30)) {
+    const ids = themesDuJour(suivis, date);
+    ids.forEach((id) => vus.add(id));
+    for (const f of FAMILLES) assert.ok(ids.some((id) => familleDe(id) === f && suivis.includes(id)), `${date} ${f}`);
+  }
+  assert.deepEqual(RUBRIQUES.filter((r) => !vus.has(r.id)), []);
+});
+
+const editionDu = (date) => ({ date, sections: themesDuJour([], date).map((id) => ({ id })) });
+const TOUS = RUBRIQUES.map((r) => r.id);
+const idsDe = ({ principaux, bonus, question }) => [...principaux, ...bonus, ...question].map((s) => s.id);
+
+test('chaque personne a un sujet par famille, trois bonus dont un de réflexion, et la question', () => {
+  for (const date of jours(20)) {
+    const tirage = tirageDuJour(editionDu(date), TOUS, 'a');
+    assert.equal(new Set(tirage.principaux.map((s) => familleDe(s.id))).size, FAMILLES.size);
+    assert.equal(tirage.principaux.length, FAMILLES.size);
+    assert.equal(tirage.bonus.length, 3);
+    assert.equal(familleDe(tirage.bonus[0].id), 'Réflexion');
+    assert.equal(new Set(idsDe(tirage)).size, 11);
   }
 });
 
-test('deux bonus au plus hors réflexion, jamais un sujet déjà prévu', () => {
-  const suivis = ['monde', 'politique', 'societe', 'sport', 'tech', 'sciences'];
-  const { principaux, bonus } = planDuJour(suivis, '2027-01-04');
-  assert.equal(bonus.length, 2);
-  assert.equal(new Set([...principaux, ...bonus]).size, principaux.length + bonus.length);
-  assert.deepEqual(planDuJour(['monde'], '2027-01-04').bonus, []);
+test('le tirage est stable pour une personne et varie de l’une à l’autre', () => {
+  const e = editionDu('2027-01-04');
+  assert.deepEqual(tirageDuJour(e, TOUS, 'a'), tirageDuJour(e, TOUS, 'a'));
+  const differents = new Set(Array.from({ length: 20 }, (_, i) => idsDe(tirageDuJour(e, TOUS, `p${i}`)).sort().join()));
+  assert.ok(differents.size > 10, `${differents.size} tirages différents`);
+});
+
+test('un thème décoché n’est jamais montré', () => {
+  const themes = ['monde', 'sport', 'cinema'];
+  for (const date of jours(20)) {
+    for (const id of idsDe(tirageDuJour(editionDu(date), themes, 'a'))) assert.ok(themes.includes(id));
+  }
 });
 
 test('un texte trop long est signalé', () => {
