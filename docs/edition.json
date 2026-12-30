@@ -15,6 +15,19 @@
       }
     },
     {
+      "id": "politique",
+      "titre": "L'Assemblée piratée",
+      "texte": "Dans la nuit de mardi à mercredi, des pirates ont pris la main sur le site de l'Assemblée nationale, qui affichait « Defaced by 0xRuby » avant d'être mis hors ligne. Aucune fuite de données n'a été confirmée.",
+      "source": {
+        "nom": "Sud Radio (AFP)",
+        "url": "https://www.sudradio.fr/societe/le-site-de-lassemblee-nationale-debranche-apres-une-cyberattaque"
+      },
+      "en": {
+        "titre": "French National Assembly hacked",
+        "texte": "Overnight from Tuesday to Wednesday, hackers took over the website of France's National Assembly, which showed “Defaced by 0xRuby” before being taken offline. No data leak has been confirmed."
+      }
+    },
+    {
       "id": "sciences",
       "titre": "Un géant plus vieux que l’Himalaya",
       "texte": "Des géologues ont reconstitué une chaîne de montagnes disparue, formée il y a environ 600 millions d’années : plus de 6 000 km de long, des sommets proches de ceux de l’Himalaya. Ce serait peut-être la plus imposante de l’histoire de la Terre.",
@@ -25,6 +38,19 @@
       "en": {
         "titre": "A giant older than the Himalayas",
         "texte": "Geologists have pieced together a vanished mountain range formed about 600 million years ago: over 6,000 km long, with peaks close to Himalayan heights. It may have been the mightiest in Earth’s history."
+      }
+    },
+    {
+      "id": "sante",
+      "titre": "La solitude pèse sur le cœur",
+      "texte": "Une étude canadienne, relayée le 29 décembre, associe la solitude à un risque plus élevé de maladies cardiovasculaires, et l'isolement à plus d'AVC. Ses auteurs veulent que les soins en tiennent compte.",
+      "source": {
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/sante/la-solitude-est-mauvaise-pour-la-sante-cardiovasculaire_8348657.html"
+      },
+      "en": {
+        "titre": "Loneliness weighs on the heart",
+        "texte": "A Canadian study, reported on 29 December, links loneliness to a higher risk of cardiovascular disease, and isolation to more strokes. Its authors want medical care to take this into account."
       }
     },
     {
@@ -41,6 +67,19 @@
       }
     },
     {
+      "id": "economie",
+      "titre": "Espagne : l'inflation ralentit",
+      "texte": "En Espagne, les prix ont augmenté de 3,5 % sur un an en décembre, contre 4 % en novembre, selon les chiffres provisoires publiés ce mercredi. La raison principale : la baisse des carburants.",
+      "source": {
+        "nom": "Boursorama",
+        "url": "https://www.boursorama.com/actualite-economique/actualites/espagne-l-inflation-recule-a-3-5-sur-un-an-en-decembre-institut-de-la-statistique-d2ed9fe9b2081a693691d08f0fd61712"
+      },
+      "en": {
+        "titre": "Spain: inflation slows",
+        "texte": "In Spain, prices rose 3.5% year on year in December, down from 4% in November, according to provisional figures published this Wednesday. The main reason: cheaper fuel."
+      }
+    },
+    {
       "id": "histoire",
       "titre": "1922 : naissance de l'URSS",
       "texte": "Le 30 décembre 1922 naît officiellement l'Union des républiques socialistes soviétiques. Cet immense État, né de la révolution russe, pèsera sur tout le XXe siècle avant de disparaître en 1991.",
@@ -51,6 +90,19 @@
       "en": {
         "titre": "1922: the USSR is born",
         "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991."
+      }
+    },
+    {
+      "id": "geographie",
+      "titre": "Baïkal, le lac des records",
+      "texte": "En Sibérie, le lac Baïkal plonge jusqu'à 1 642 mètres. Vieux d'environ 25 millions d'années, c'est le plus ancien lac du monde, et il contient à lui seul près de 20 % de l'eau douce de surface de la planète.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Lac_Ba%C3%AFkal"
+      },
+      "en": {
+        "titre": "Baikal, the record-breaking lake",
+        "texte": "In Siberia, Lake Baikal plunges to 1,642 metres. About 25 million years old, it is the oldest lake in the world, and on its own it holds nearly 20% of the planet's surface fresh water."
       }
     },
     {
@@ -67,6 +119,19 @@
       }
     },
     {
+      "id": "psychologie",
+      "titre": "Plus on voit, plus on aime",
+      "texte": "C’est l’effet de simple exposition, décrit par Robert Zajonc en 1968 : revoir une chose suffit souvent à la rendre plus sympathique. Dans son expérience, les mots inventés vus le plus souvent étaient jugés les plus positifs.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Effet_de_simple_exposition"
+      },
+      "en": {
+        "titre": "The more we see, the more we like",
+        "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive."
+      }
+    },
+    {
       "id": "mot",
       "titre": "Réveillon",
       "texte": "Le réveillon est ce repas de fête pris en famille ou entre amis, qui mène jusqu'à minuit, à Noël ou au Nouvel An. Le mot vient de « réveil » : c'est le repas pour lequel on reste éveillé. À ressortir demain soir !",
@@ -80,58 +145,42 @@
       }
     },
     {
+      "id": "series",
+      "titre": "Emily fait ses adieux en tête",
+      "texte": "La 6e et dernière saison d'« Emily in Paris » a pris la 1re place mondiale des séries en anglais sur Netflix : 12,7 millions de vues du 21 au 27 décembre. En France, elle n'est que 3e.",
+      "source": {
+        "nom": "Méditerranée",
+        "url": "https://www.mediaterranee.com/3032026-la-saison-6-d-emily-paris-cumule-127-millions-de-vues-sur-netflix.html"
+      },
+      "en": {
+        "titre": "Emily bows out on top",
+        "texte": "The 6th and final season of “Emily in Paris” topped Netflix's global chart for English-language series: 12.7 million views from 21 to 27 December. In France, it only ranks 3rd."
+      }
+    },
+    {
       "id": "automobile",
       "titre": "Volkswagen ressuscite la Up",
-      "texte": "La future petite électrique de Volkswagen s'appellera ID. Up, a confirmé la marque mardi. Elle reprend le nom d'une citadine arrêtée en 2023 et doit sortir en 2027. Ni prix ni autonomie n'ont encore été annoncés.",
+      "texte": "La future petite électrique de Volkswagen s'appellera ID. Up, a confirmé la marque mardi. Elle reprend le nom de sa petite citadine up! et doit sortir en 2027. Le prix n'a pas encore été annoncé.",
       "source": {
         "nom": "Le Nouvel Automobiliste",
         "url": "https://lenouvelautomobiliste.fr/actualites/volkswagen-id-up-nom-officiel-2027"
       },
       "en": {
         "titre": "Volkswagen brings back the Up",
-        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of a city car dropped in 2023 and is due in 2027. No price or range has been announced yet."
+        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of its little up! city car and is due in 2027. The price has not been announced yet."
       }
     },
     {
-      "id": "psychologie",
-      "bonus": true,
-      "titre": "Plus on voit, plus on aime",
-      "texte": "C’est l’effet de simple exposition, décrit par Robert Zajonc en 1968 : revoir une chose suffit souvent à la rendre plus sympathique. Dans son expérience, les mots inventés vus le plus souvent étaient jugés les plus positifs.",
+      "id": "nourriture",
+      "titre": "La Tatin, une erreur ?",
+      "texte": "La légende raconte qu'en 1898, à Lamotte-Beuvron, Stéphanie Tatin oublia la pâte et l'ajouta sur les pommes. Joli, mais douteux : une tourte retournée est déjà mentionnée en 1790.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Effet_de_simple_exposition"
+        "url": "https://fr.wikipedia.org/wiki/Tarte_Tatin"
       },
       "en": {
-        "titre": "The more we see, the more we like",
-        "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive."
-      }
-    },
-    {
-      "id": "bourse",
-      "bonus": true,
-      "titre": "CAC 40 : la série s’arrête à sept",
-      "texte": "Après sept séances de hausse d’affilée, la Bourse de Paris a marqué le pas mardi : le CAC 40 a fini en repli de 0,06 %, à 8 396 points, dans des échanges très calmes de fin d’année.",
-      "source": {
-        "nom": "Boursier.com (Fortuneo)",
-        "url": "https://bourse.fortuneo.fr/actualites/cloture-paris-le-cac-40-met-fin-a-sa-belle-serie-6328224"
-      },
-      "en": {
-        "titre": "CAC 40: the streak stops at seven",
-        "texte": "After seven straight sessions of gains, the Paris stock market paused on Tuesday: the CAC 40 closed down 0.06% at 8,396 points, in very quiet year-end trading."
-      }
-    },
-    {
-      "id": "immobilier",
-      "bonus": true,
-      "titre": "DPE : la règle change vendredi",
-      "texte": "Au 1er janvier, le calcul du diagnostic énergétique devient plus favorable au chauffage électrique. Environ 294 000 logements devraient ainsi perdre leur étiquette F ou G de « passoire thermique »… sans aucun travaux.",
-      "source": {
-        "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/economie/immobilier/reforme-du-logement/les-reformes-du-dpe-auront-permis-de-faire-sortir-1-15-million-de-logements-de-la-categorie-passoires-thermiques-d-ici-2027_8326707.html"
-      },
-      "en": {
-        "titre": "Energy ratings: the rule changes Friday",
-        "texte": "From 1 January, France’s home energy rating will be kinder to electric heating. About 294,000 homes should drop out of the F or G “energy sieve” classes… without any renovation work."
+        "titre": "Tarte Tatin, a mistake?",
+        "texte": "Legend has it that in 1898, in Lamotte-Beuvron, Stéphanie Tatin forgot the pastry and added it on top of the apples. Lovely, but doubtful: an upside-down pie was already mentioned in 1790."
       }
     },
     {
