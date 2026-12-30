@@ -6,6 +6,8 @@
   --doux: #5d6578;
   --accent: #2f5fd0;
   --reflet: rgb(255 255 255 / .8);
+  /* Barre du bas : au ras de l'écran, en empiétant sur la marge du trait de l'iPhone. */
+  --bas-barre: max(.25rem, calc(env(safe-area-inset-bottom) - 1.1rem));
 }
 @media (prefers-color-scheme: dark) {
   :root { --reflet: rgb(255 255 255 / .16); --fond: #0f1421; --carte: #1a2233; --texte: #edf0f7; --doux: #a5aec2; --accent: #8fb0ff; }
@@ -23,7 +25,7 @@ body {
   margin: 0 auto;
   max-width: 38rem;
   /* En bas, la place de la barre flottante. */
-  padding: .6rem .75rem calc(5.5rem + env(safe-area-inset-bottom));
+  padding: .6rem .75rem calc(4.5rem + var(--bas-barre));
   background: var(--fond);
   color: var(--texte);
   font: 1.05rem/1.55 system-ui, sans-serif;
@@ -75,7 +77,7 @@ nav a {
 .styles input:checked + .pastille { outline: 2px solid var(--accent); outline-offset: 2px; }
 .styles label:has(input:checked) { font-weight: 700; }
 .styles label:has(input:focus-visible) { outline: 2px solid var(--texte); border-radius: .4rem; }
-.barre { position: sticky; bottom: calc(4.9rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .75rem; padding: .6rem 0; background: var(--carte); }
+.barre { position: sticky; bottom: calc(3.6rem + var(--bas-barre)); display: flex; align-items: center; gap: .75rem; padding: .6rem 0; background: var(--carte); }
 .barre .message { margin: 0; font-weight: 600; }
 .pastille { width: 1.6rem; height: 1.6rem; border: 1px solid var(--doux, #888); border-radius: 50%; background: var(--fond); }
 .pastille:not([data-style]) { background: linear-gradient(90deg, #f6f2ea 50%, #0f1421 50%); }
@@ -108,14 +110,14 @@ button { font: inherit; cursor: pointer; }
   position: fixed;
   z-index: 10;
   left: 50%;
-  bottom: calc(.6rem + env(safe-area-inset-bottom));
+  bottom: var(--bas-barre);
   transform: translateX(-50%);
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: .2rem;
-  width: min(100% - 1.5rem, 24rem);
-  padding: .3rem;
+  gap: .15rem;
+  width: min(100% - 4rem, 17rem);
+  padding: .2rem;
   border: 1px solid color-mix(in srgb, var(--texte) 9%, transparent);
   border-radius: 99px;
   /* Verre : peu opaque, ce qui passe derrière se devine, avec un reflet sur les bords. */
@@ -130,21 +132,22 @@ button { font: inherit; cursor: pointer; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 3.2rem;
-  padding: .3rem;
+  min-height: 2.6rem;
+  padding: .15rem;
   border: 0;
   border-radius: 99px;
   background: transparent;
   color: var(--texte);
-  font-size: .72rem;
+  font-size: .64rem;
   font-weight: 600;
   line-height: 1.2;
 }
-#onglets svg { width: 1.45rem; height: 1.45rem; }
-#onglets span { max-height: 1rem; margin-top: .15rem; overflow: hidden; white-space: nowrap; transition: max-height .25s, margin .25s, opacity .2s; }
+#onglets svg { width: 1.2rem; height: 1.2rem; }
+#onglets span { max-height: 1rem; margin-top: .05rem; overflow: hidden; white-space: nowrap; transition: max-height .25s, margin .25s, opacity .2s; }
+#onglets.reduite svg { width: 1.05rem; height: 1.05rem; }
 #onglets button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 1px 1px var(--reflet); color: var(--accent); }
-#onglets.reduite { width: min(70%, 15rem); }
-#onglets.reduite button { min-height: 2.75rem; }
+#onglets.reduite { width: min(55%, 10rem); }
+#onglets.reduite button { min-height: 2rem; }
 #onglets.reduite span { max-height: 0; margin-top: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #onglets, #onglets span { transition: none; } }
 #avis:empty { display: none; }
