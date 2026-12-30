@@ -1,5 +1,6 @@
 import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
+import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
 import { STYLES, aRevoir, basculerLike, cle, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
@@ -130,7 +131,7 @@ function carte(section, date, etiquette) {
   return article;
 }
 
-const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, plus: like.plus, source: like.source, en: like.en });
+const commeSection = (like) => ({ id: like.rubrique, titre: like.titre, texte: like.texte, plus: like.plus, source: like.source, en: like.en, quiz: like.quiz });
 
 function afficherJour() {
   const page = $('#page');
@@ -186,6 +187,82 @@ function afficherJour() {
       page.append(carte(commeSection(like), like.date, `${rubrique.emoji} ${t('aimeLe')} ${jour(like.ajoute, { day: 'numeric', month: 'long' })}`));
     }
   }
+}
+
+// La question à laquelle on vient de répondre reste affichée jusqu'à « Question suivante ».
+let revelee = null;
+
+function afficherQuiz() {
+  const page = $('#quiz');
+  page.replaceChildren();
+  if (!edition) return;
+  const enCours = etat.quiz?.date === edition.date ? etat.quiz : null;
+  const partie = enCours ?? { date: edition.date, questions: preparerQuiz(edition, etat.likes, etat.graine), reponses: [] };
+  if (!partie.questions.length) {
+    page.append(el('p', 'vide', t('pasDeQuiz')));
+    return;
+  }
+  const points = etat.scores?.[edition.date];
+  const rang = revelee ?? partie.reponses.length;
+  // Des points sans partie : elle a été jouée sur un autre appareil.
+  if ((!enCours && points !== undefined) || rang >= partie.questions.length) {
+    page.append(bilan(points ?? bonnes(partie), partie.questions.length));
+    return;
+  }
+
+  const question = partie.questions[rang];
+  const vue_ = etat.langue === 'en' && question.en ? question.en : question;
+  const rubrique = rubriqueDe(question.id);
+  const donnee = partie.reponses[rang];
+  const article = el('article', `carte ${rubrique.id}`);
+  article.append(el('p', 'rubrique', `${rang + 1}/${partie.questions.length} · ${rubrique.emoji} ${theme(rubrique)}`), el('h2', '', vue_.question));
+  if (question.souvenir) article.append(el('p', 'vide', t('quizSouvenir')));
+
+  const reponses = el('div', 'reponses');
+  for (const i of question.ordre) {
+    const b = bouton('reponse', vue_.choix[i], () => {
+      etat = repondre(etat, partie, i);
+      revelee = rang;
+      enregistrer();
+      afficherQuiz();
+    });
+    if (donnee !== undefined) {
+      b.disabled = true;
+      if (i === question.reponse) {
+        b.classList.add('juste');
+        b.append(' ✓');
+      } else if (i === donnee) {
+        b.classList.add('faux');
+        b.append(' ✗');
+      }
+    }
+    reponses.append(b);
+  }
+  article.append(reponses);
+
+  if (donnee !== undefined) {
+    const verdict = el('p', 'verdict', t(donnee === question.reponse ? 'bonneReponse' : 'rate'));
+    verdict.setAttribute('role', 'status');
+    const suite = bouton('principal', t(rang + 1 < partie.questions.length ? 'suivante' : 'voirScore'), () => {
+      revelee = null;
+      afficherQuiz();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+    article.append(verdict, el('p', 'rappel', vue_.texte), suite);
+  }
+  page.append(article);
+}
+
+function bilan(points, sur) {
+  const bloc = el('section', 'bloc bilan');
+  const jours = Object.keys(etat.scores ?? {}).length;
+  bloc.append(
+    el('h2', '', t('tonScore')),
+    el('p', 'score', `${points}/${sur}`),
+    el('p', '', `${t('total')} : ${totalPoints(etat.scores)} · ${t('joursJoues')} : ${jours}`),
+    el('p', 'vide', t('reviens')),
+  );
+  return bloc;
 }
 
 function afficherFavoris() {
@@ -497,13 +574,16 @@ function afficherReglages() {
 
 function montrer(nom) {
   vue = nom;
+  if (nom !== 'quiz') revelee = null;
   for (const b of document.querySelectorAll('#onglets button')) b.setAttribute('aria-current', String(b.dataset.vue === nom));
   $('#sommaire').hidden = nom !== 'jour';
   $('#page').hidden = nom !== 'jour';
   $('#fin').hidden = nom !== 'jour' || !edition;
+  $('#quiz').hidden = nom !== 'quiz';
   $('#favoris').hidden = nom !== 'favoris';
   $('#reglages').hidden = nom !== 'reglages';
   if (nom === 'jour') afficherJour();
+  if (nom === 'quiz') afficherQuiz();
   if (nom === 'favoris') afficherFavoris();
   if (nom === 'reglages') afficherReglages();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -587,6 +667,7 @@ async function chargerEdition() {
     // Rien de neuf : on ne redessine pas, pour garder la position de lecture.
     if (JSON.stringify(recue) === JSON.stringify(edition)) return;
     edition = recue;
+    revelee = null;
     appliquerLangue();
     montrer(vue);
   } catch (erreur) {

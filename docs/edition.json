@@ -13,7 +13,26 @@
       "en": {
         "titre": "Shiffrin makes it 111!",
         "texte": "American skier Mikaela Shiffrin won Tuesday's slalom in Gosau, Austria: her 111th World Cup win, a record. Her teammate Paula Moltzan came 2nd. The best French skier, Caitlin McFarlane, finished 9th.",
-        "plus": "Already leading after the first run, she beat Moltzan by 0.66 seconds. It is her 74th slalom win and her first of the season, a day after a giant slalom she did not finish. Next stop: Flachau, Austria, on 4 and 5 January."
+        "plus": "Already leading after the first run, she beat Moltzan by 0.66 seconds. It is her 74th slalom win and her first of the season, a day after a giant slalom she did not finish. Next stop: Flachau, Austria, on 4 and 5 January.",
+        "quiz": {
+          "question": "How many World Cup ski wins had Mikaela Shiffrin reached by the end of 2026, a record?",
+          "choix": [
+            "111",
+            "86",
+            "97",
+            "132"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Combien de victoires en Coupe du monde de ski Mikaela Shiffrin a-t-elle atteint fin 2026, un record ?",
+        "choix": [
+          "111",
+          "86",
+          "97",
+          "132"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -28,7 +47,26 @@
       "en": {
         "titre": "French National Assembly hacked",
         "texte": "Overnight from Tuesday to Wednesday, hackers took over the website of France's National Assembly, which showed “Defaced by 0xRuby” before being taken offline. No data leak has been confirmed.",
-        "plus": "This is a “defacement”: a hacker exploits a flaw to change how a page looks, a bit like digital graffiti. The website elections-legislatives.fr suffered the same attack. According to the specialist site FrenchBreaches, the same hacker may also be behind a recent intrusion at the French tax administration."
+        "plus": "This is a “defacement”: a hacker exploits a flaw to change how a page looks, a bit like digital graffiti. The website elections-legislatives.fr suffered the same attack. According to the specialist site FrenchBreaches, the same hacker may also be behind a recent intrusion at the French tax administration.",
+        "quiz": {
+          "question": "What does it mean to “deface” a website, as happened to France’s National Assembly in late 2026?",
+          "choix": [
+            "Changing how its pages look",
+            "Stealing visitors’ passwords",
+            "Flooding it with traffic",
+            "Encrypting its data for ransom"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Que veut dire « défacer » un site, comme celui de l’Assemblée nationale piraté fin 2026 ?",
+        "choix": [
+          "Modifier l’apparence de ses pages",
+          "Voler les mots de passe des visiteurs",
+          "Le saturer de connexions",
+          "Chiffrer ses données contre une rançon"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -43,7 +81,26 @@
       "en": {
         "titre": "A giant older than the Himalayas",
         "texte": "Geologists have pieced together a vanished mountain range formed about 600 million years ago: over 6,000 km long, with peaks close to Himalayan heights. It may have been the mightiest in Earth’s history.",
-        "plus": "Known as the East African Orogen, it rose as the supercontinent Gondwana was coming together. To gauge its size, researchers analysed marine limestones: as mountains erode, they change the chemistry of the ocean. The nutrients released may have helped the first animals evolve."
+        "plus": "Known as the East African Orogen, it rose as the supercontinent Gondwana was coming together. To gauge its size, researchers analysed marine limestones: as mountains erode, they change the chemistry of the ocean. The nutrients released may have helped the first animals evolve.",
+        "quiz": {
+          "question": "How long was the vanished 600-million-year-old mountain range that geologists reconstructed?",
+          "choix": [
+            "Over 6,000 km",
+            "About 600 km",
+            "About 2,000 km",
+            "Over 20,000 km"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quelle longueur atteignait la chaîne de montagnes disparue, vieille de 600 millions d’années, reconstituée par des géologues ?",
+        "choix": [
+          "Plus de 6 000 km",
+          "Environ 600 km",
+          "Environ 2 000 km",
+          "Plus de 20 000 km"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -58,7 +115,26 @@
       "en": {
         "titre": "Loneliness weighs on the heart",
         "texte": "A Canadian study, reported on 29 December, links loneliness to a higher risk of cardiovascular disease, and isolation to more strokes. Its authors want medical care to take this into account.",
-        "plus": "The study was published in the Canadian Journal of Cardiology. It separates two situations: loneliness, linked to heart and blood vessel disease, and social isolation, associated with a higher risk of stroke. The researchers argue for heart care centred on the person."
+        "plus": "The study was published in the Canadian Journal of Cardiology. It separates two situations: loneliness, linked to heart and blood vessel disease, and social isolation, associated with a higher risk of stroke. The researchers argue for heart care centred on the person.",
+        "quiz": {
+          "question": "A Canadian study published in 2026 links loneliness to a higher risk of what?",
+          "choix": [
+            "Cardiovascular disease",
+            "Diabetes",
+            "Asthma",
+            "Migraines"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Une étude canadienne publiée en 2026 associe la solitude à un risque plus élevé de quoi ?",
+        "choix": [
+          "Maladies cardiovasculaires",
+          "Diabète",
+          "Asthme",
+          "Migraines"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -73,7 +149,26 @@
       "en": {
         "titre": "Ardian buys into a Belgian network",
         "texte": "French investment fund Ardian is to buy 56.8% of Wyre, a high-speed internet network in Belgium. The seller, Liberty Global, is set to receive 711 million euros.",
-        "plus": "The deal was announced on Tuesday 29 December. Wyre was a Belgian joint venture in which Liberty Global held the majority: that whole stake now goes to Ardian, a private equity firm, meaning one that specialises in companies not listed on the stock market."
+        "plus": "The deal was announced on Tuesday 29 December. Wyre was a Belgian joint venture in which Liberty Global held the majority: that whole stake now goes to Ardian, a private equity firm, meaning one that specialises in companies not listed on the stock market.",
+        "quiz": {
+          "question": "Which French investment fund announced in late 2026 that it would buy most of Wyre, a Belgian internet network?",
+          "choix": [
+            "Ardian",
+            "Eurazeo",
+            "PAI Partners",
+            "Antin"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel fonds d’investissement français a annoncé fin 2026 le rachat de la majorité de Wyre, un réseau internet belge ?",
+        "choix": [
+          "Ardian",
+          "Eurazeo",
+          "PAI Partners",
+          "Antin"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -88,7 +183,26 @@
       "en": {
         "titre": "Spain: inflation slows",
         "texte": "In Spain, prices rose 3.5% year on year in December, down from 4% in November, according to provisional figures published this Wednesday. The main reason: cheaper fuel.",
-        "plus": "Inflation had peaked at 4.9% in September and October, its highest since February 2023. Housing remains a major worry for Spaniards. Rising prices also weigh on the political debate, as the People's Party, winner of the general election, negotiates with Vox to form a government."
+        "plus": "Inflation had peaked at 4.9% in September and October, its highest since February 2023. Housing remains a major worry for Spaniards. Rising prices also weigh on the political debate, as the People's Party, winner of the general election, negotiates with Vox to form a government.",
+        "quiz": {
+          "question": "In December 2026, what mainly slowed inflation in Spain?",
+          "choix": [
+            "Cheaper fuel",
+            "Falling rents",
+            "Cheaper bread",
+            "The winter sales"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "En décembre 2026, qu’est-ce qui a surtout fait ralentir l’inflation en Espagne ?",
+        "choix": [
+          "La baisse des carburants",
+          "La baisse des loyers",
+          "La chute du prix du pain",
+          "Les soldes d’hiver"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -103,7 +217,26 @@
       "en": {
         "titre": "1922: the USSR is born",
         "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991.",
-        "plus": "At first, the Union brought together Russia, Ukraine, Byelorussia and Transcaucasia. It ended up with fifteen republics and became the largest state in the world, spanning eleven time zones. It disappeared in late December 1991; Russia then took over its seat on the UN Security Council."
+        "plus": "At first, the Union brought together Russia, Ukraine, Byelorussia and Transcaucasia. It ended up with fifteen republics and became the largest state in the world, spanning eleven time zones. It disappeared in late December 1991; Russia then took over its seat on the UN Security Council.",
+        "quiz": {
+          "question": "In which year was the USSR officially founded?",
+          "choix": [
+            "1922",
+            "1917",
+            "1905",
+            "1945"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "En quelle année l’URSS est-elle officiellement née ?",
+        "choix": [
+          "1922",
+          "1917",
+          "1905",
+          "1945"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -118,7 +251,26 @@
       "en": {
         "titre": "Baikal, the record-breaking lake",
         "texte": "In Siberia, Lake Baikal plunges to 1,642 metres. About 25 million years old, it is the oldest lake in the world, and on its own it holds nearly 20% of the planet's surface fresh water.",
-        "plus": "More than 300 rivers feed it, but only one flows out: the Angara. It is home to many species found nowhere else, such as the nerpa, a freshwater seal. The lake has been on UNESCO's World Heritage list since 1996."
+        "plus": "More than 300 rivers feed it, but only one flows out: the Angara. It is home to many species found nowhere else, such as the nerpa, a freshwater seal. The lake has been on UNESCO's World Heritage list since 1996.",
+        "quiz": {
+          "question": "Which lake alone holds nearly 20% of the world’s surface fresh water?",
+          "choix": [
+            "Lake Baikal",
+            "Lake Superior",
+            "Lake Tanganyika",
+            "Lake Victoria"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel lac contient à lui seul près de 20 % de l’eau douce de surface de la planète ?",
+        "choix": [
+          "Le lac Baïkal",
+          "Le lac Supérieur",
+          "Le lac Tanganyika",
+          "Le lac Victoria"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -133,7 +285,26 @@
       "en": {
         "titre": "Montaigne on friendship",
         "texte": "\"Because it was he, because it was I.\" That is how Montaigne, in his Essays, explains his friendship with La Boétie: asked why he loved him, he finds no other answer.",
-        "plus": "The line comes from the chapter “Of Friendship”, in Book I of the Essays. La Boétie, author of the Discourse on Voluntary Servitude, died in 1563, and it left a deep mark on Montaigne. The famous phrase did not come all at once: he added it later, in the margin of his own copy."
+        "plus": "The line comes from the chapter “Of Friendship”, in Book I of the Essays. La Boétie, author of the Discourse on Voluntary Servitude, died in 1563, and it left a deep mark on Montaigne. The famous phrase did not come all at once: he added it later, in the margin of his own copy.",
+        "quiz": {
+          "question": "“Because it was he, because it was I”: which friend was Montaigne writing about?",
+          "choix": [
+            "La Boétie",
+            "Rabelais",
+            "Ronsard",
+            "Du Bellay"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "« Parce que c’était lui, parce que c’était moi » : de quel ami Montaigne parle-t-il ?",
+        "choix": [
+          "La Boétie",
+          "Rabelais",
+          "Ronsard",
+          "Du Bellay"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -148,7 +319,26 @@
       "en": {
         "titre": "The more we see, the more we like",
         "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive.",
-        "plus": "The words, presented as Turkish, appeared up to 25 times. The effect occurs even when an image flashes by too quickly to be consciously seen. One explanation: the brain processes what it has already seen more easily, and that ease feels pleasant. Advertising plays on this by repeating its messages."
+        "plus": "The words, presented as Turkish, appeared up to 25 times. The effect occurs even when an image flashes by too quickly to be consciously seen. One explanation: the brain processes what it has already seen more easily, and that ease feels pleasant. Advertising plays on this by repeating its messages.",
+        "quiz": {
+          "question": "What do we call liking something more because we have seen it often?",
+          "choix": [
+            "The mere-exposure effect",
+            "The Pygmalion effect",
+            "The halo effect",
+            "The placebo effect"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Comment appelle-t-on le fait d’apprécier davantage une chose parce qu’on l’a souvent vue ?",
+        "choix": [
+          "L’effet de simple exposition",
+          "L’effet Pygmalion",
+          "L’effet de halo",
+          "L’effet placebo"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -163,7 +353,26 @@
       "en": {
         "titre": "Réveillon",
         "texte": "In French, a \"réveillon\" is the festive meal with family or friends that runs up to midnight at Christmas or New Year. The word comes from \"réveil\", waking: it is the meal you stay awake for.",
-        "plus": "The word gave rise to the French verb “réveillonner”, meaning to celebrate a réveillon, and even “réveillonneur”, for someone who takes part. It mainly refers to two evenings: Christmas Eve, on 24 December, and New Year's Eve, on the 31st."
+        "plus": "The word gave rise to the French verb “réveillonner”, meaning to celebrate a réveillon, and even “réveillonneur”, for someone who takes part. It mainly refers to two evenings: Christmas Eve, on 24 December, and New Year's Eve, on the 31st.",
+        "quiz": {
+          "question": "Where does the French word “réveillon” (a festive late dinner) come from?",
+          "choix": [
+            "From “réveil”: you stay awake",
+            "From the veal served at the meal",
+            "From an ancient Roman feast",
+            "From the name of a cook"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "D’où vient le mot « réveillon » ?",
+        "choix": [
+          "De « réveil » : on reste éveillé",
+          "Du veau servi à ce repas",
+          "D’une ancienne fête romaine",
+          "Du nom d’un cuisinier"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -178,7 +387,26 @@
       "en": {
         "titre": "Emily bows out on top",
         "texte": "The 6th and final season of “Emily in Paris” topped Netflix's global chart for English-language series: 12.7 million views from 21 to 27 December. In France, it only ranks 3rd.",
-        "plus": "The series is in the top 10 in 92 countries and ranks first in 51. Netflix gets the number of views by dividing hours watched, here 77.5 million, by the season's running time, just over six hours. In France, it trails François Damiens' hidden-camera show and season 2 of “La Cage”."
+        "plus": "The series is in the top 10 in 92 countries and ranks first in 51. Netflix gets the number of views by dividing hours watched, here 77.5 million, by the season's running time, just over six hours. In France, it trails François Damiens' hidden-camera show and season 2 of “La Cage”.",
+        "quiz": {
+          "question": "Which show topped Netflix’s global English-language chart in late 2026 with its sixth and final season?",
+          "choix": [
+            "Emily in Paris",
+            "Stranger Things",
+            "Lupin",
+            "The Crown"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quelle série a pris fin 2026 la 1re place mondiale sur Netflix (en anglais) avec sa 6e et dernière saison ?",
+        "choix": [
+          "Emily in Paris",
+          "Stranger Things",
+          "Lupin",
+          "The Crown"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -193,7 +421,26 @@
       "en": {
         "titre": "Volkswagen brings back the Up",
         "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of its little up! city car and is due in 2027. The price has not been announced yet.",
-        "plus": "The name had vanished when the up! ended in 2023. The concept previewing the car was 3.88 m long, had four seats and promised at least 250 km of range. A price of around 20,000 euros was mentioned in 2025 but has not been repeated. It should sit below the ID. Polo and take on the Renault Twingo."
+        "plus": "The name had vanished when the up! ended in 2023. The concept previewing the car was 3.88 m long, had four seats and promised at least 250 km of range. A price of around 20,000 euros was mentioned in 2025 but has not been repeated. It should sit below the ID. Polo and take on the Renault Twingo.",
+        "quiz": {
+          "question": "What will Volkswagen’s future small electric car be called, as confirmed in late 2026?",
+          "choix": [
+            "ID. Up",
+            "ID. Polo",
+            "ID. Lupo",
+            "ID. Fox"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Comment s’appellera la future petite électrique de Volkswagen, nom confirmé fin 2026 ?",
+        "choix": [
+          "ID. Up",
+          "ID. Polo",
+          "ID. Lupo",
+          "ID. Fox"
+        ],
+        "reponse": 0
       }
     },
     {
@@ -208,7 +455,26 @@
       "en": {
         "titre": "Tarte Tatin, a mistake?",
         "texte": "Legend has it that in 1898, in Lamotte-Beuvron, Stéphanie Tatin forgot the pastry and added it on top of the apples. Lovely, but doubtful: an upside-down pie was already mentioned in 1790.",
-        "plus": "Stéphanie and her sister Caroline ran a hotel in Lamotte-Beuvron, in the Sologne region, and their tart was well known locally. The recipe was in print by 1921. Since 1978, a brotherhood with a greedy name, the Lichonneux de Tarte Tatin, has championed the dessert."
+        "plus": "Stéphanie and her sister Caroline ran a hotel in Lamotte-Beuvron, in the Sologne region, and their tart was well known locally. The recipe was in print by 1921. Since 1978, a brotherhood with a greedy name, the Lichonneux de Tarte Tatin, has championed the dessert.",
+        "quiz": {
+          "question": "According to legend, how was the tarte Tatin born?",
+          "choix": [
+            "A slip: the pastry went on top of the apples",
+            "From a baking contest",
+            "As a royal order",
+            "From a sugar shortage"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Selon la légende, comment la tarte Tatin est-elle née ?",
+        "choix": [
+          "D’un oubli : la pâte ajoutée sur les pommes",
+          "D’un concours de pâtisserie",
+          "D’une commande royale",
+          "D’une pénurie de sucre"
+        ],
+        "reponse": 0
       }
     },
     {

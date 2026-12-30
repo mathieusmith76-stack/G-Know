@@ -147,7 +147,7 @@ button { font: inherit; cursor: pointer; }
 #onglets span { max-height: 1rem; margin-top: .05rem; overflow: hidden; white-space: nowrap; transition: max-height .25s, margin .25s, opacity .2s; }
 #onglets.reduite svg { width: 1.05rem; height: 1.05rem; }
 #onglets button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 1px 1px var(--reflet); color: var(--accent); }
-#onglets.reduite { width: min(55%, 10rem); }
+#onglets.reduite { width: min(65%, 12rem); }
 #onglets.reduite button { min-height: 2rem; }
 #onglets.reduite span { max-height: 0; margin-top: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #onglets, #onglets span { transition: none; } }
@@ -161,7 +161,18 @@ main.de-gauche > * { animation: de-gauche .22s ease-out; }
 @keyframes de-droite { from { transform: translateX(3rem); opacity: .2; } }
 @keyframes de-gauche { from { transform: translateX(-3rem); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
-#favoris, #reglages { padding-top: .5rem; }
+#quiz, #favoris, #reglages { padding-top: .5rem; }
+/* Quiz : quatre réponses larges, faciles à toucher. */
+.reponses { display: grid; gap: .5rem; margin: .7rem 0; }
+.reponse { min-height: 2.9rem; padding: .6rem .8rem; border: 1px solid color-mix(in srgb, var(--doux) 35%, transparent); border-radius: .7rem; background: var(--fond); color: var(--texte); text-align: left; }
+.reponse:disabled { cursor: default; opacity: .6; }
+.reponse.juste, .reponse.faux { opacity: 1; font-weight: 600; }
+.reponse.juste { border-color: #2e9e5b; background: color-mix(in srgb, #2e9e5b 22%, var(--carte)); }
+.reponse.faux { border-color: #d4483b; background: color-mix(in srgb, #d4483b 20%, var(--carte)); }
+.verdict { font-weight: 700; }
+.carte .rappel { margin-bottom: .7rem; }
+.bilan { text-align: center; }
+.bloc .score { margin: .2rem 0; font: 700 3.2rem/1.2 Georgia, serif; color: var(--accent); }
 .entete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 /* La zone tactile reste large ; les marges négatives évitent qu'elle agrandisse la carte. */
 .coeur {

@@ -47,6 +47,8 @@ export const RUBRIQUES = [
 
 export const TEXTE_MAX = 320;
 export const PLUS_MAX = 600;
+export const QUESTION_MAX = 160;
+export const CHOIX_MAX = 60;
 const SANS_SOURCE = new Set(['question']);
 
 const rempli = (v) => typeof v === 'string' && v.trim() !== '';
@@ -80,8 +82,22 @@ export function themesDuJour(suivis, date) {
   return [...paires, 'question'];
 }
 
+// Une question à choix multiple : quatre réponses différentes, « reponse » désigne la bonne.
+export const questionValide = (q) =>
+  typeof q?.question === 'string' &&
+  q.question.trim() !== '' &&
+  Array.isArray(q.choix) &&
+  q.choix.length === 4 &&
+  q.choix.every((c) => typeof c === 'string' && c.trim() !== '') &&
+  new Set(q.choix).size === 4 &&
+  Number.isInteger(q.reponse) &&
+  q.reponse >= 0 &&
+  q.reponse < 4;
+
+const quizTropLong = (q) => q.question.length > QUESTION_MAX || q.choix.some((c) => c.length > CHOIX_MAX);
+
 // Un nombre qui paraît aléatoire mais reste le même pour un même texte.
-function melange(texte) {
+export function melange(texte) {
   let h = 2166136261;
   for (const c of texte) h = Math.imul(h ^ c.codePointAt(0), 16777619);
   h = Math.imul(h ^ (h >>> 15), 2246822507);
@@ -131,6 +147,13 @@ export function verifierEdition(edition, attendues) {
       for (const [langue, plus] of [['', s?.plus], [' anglais', s?.en?.plus]]) {
         if (!rempli(plus)) erreurs.push(`${id} : « en savoir plus »${langue} manquant`);
         else if (plus.length > PLUS_MAX) erreurs.push(`${id} : « en savoir plus »${langue} trop long (${plus.length}/${PLUS_MAX})`);
+      }
+    }
+    // Le quiz suit la même règle ; la version anglaise garde les réponses dans le même ordre.
+    if (!SANS_SOURCE.has(id) && (attendues || s?.quiz !== undefined || s?.en?.quiz !== undefined)) {
+      for (const [langue, quiz] of [['', s?.quiz], [' anglais', { ...s?.en?.quiz, reponse: s?.quiz?.reponse }]]) {
+        if (!questionValide(quiz)) erreurs.push(`${id} : quiz${langue} manquant ou mal formé`);
+        else if (quizTropLong(quiz)) erreurs.push(`${id} : quiz${langue} trop long (question ${QUESTION_MAX}, réponse ${CHOIX_MAX})`);
       }
     }
     // La traduction est exigée pour l'édition du jour, et vérifiée dès qu'elle est là.

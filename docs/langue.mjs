@@ -35,6 +35,10 @@ export const TEXTES = {
     savoirPlus: 'En savoir plus',
     partager: 'Partager', partageImpossible: 'Partage impossible', partageeAvecToi: 'Partagé avec toi',
     partagePerime: 'L’info qu’on t’a envoyée n’est plus en ligne. Voici celles du jour.',
+    quiz: 'Quiz', pasDeQuiz: 'Pas encore de quiz pour cette édition. Reviens demain matin.',
+    bonneReponse: 'Bonne réponse ✓', rate: 'Raté.', suivante: 'Question suivante', voirScore: 'Voir mon score',
+    tonScore: 'Ton score du jour', total: 'Total de points', joursJoues: 'jours joués',
+    reviens: 'Cinq nouvelles questions demain.', quizSouvenir: '♥ Tu avais gardé cette info.',
   },
   en: {
     locale: 'en-GB',
@@ -66,6 +70,10 @@ export const TEXTES = {
     savoirPlus: 'Read more',
     partager: 'Share', partageImpossible: 'Could not share', partageeAvecToi: 'Shared with you',
     partagePerime: 'The story you were sent is no longer online. Here are today’s.',
+    quiz: 'Quiz', pasDeQuiz: 'No quiz for this edition yet. Come back tomorrow morning.',
+    bonneReponse: 'Correct ✓', rate: 'Missed.', suivante: 'Next question', voirScore: 'See my score',
+    tonScore: 'Your score today', total: 'Total points', joursJoues: 'days played',
+    reviens: 'Five new questions tomorrow.', quizSouvenir: '♥ You saved this story.',
   },
 };
 

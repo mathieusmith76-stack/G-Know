@@ -7,6 +7,7 @@ const FICHIERS = [
   './edition.mjs',
   './langue.mjs',
   './memoire.mjs',
+  './quiz.mjs',
   './edition.json',
   './manifest.webmanifest',
   './logo.svg',

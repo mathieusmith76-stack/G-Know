@@ -1,5 +1,6 @@
 // Likes, rappels et thèmes suivis. Tout reste sur l'appareil ; ces fonctions ne touchent pas à la page.
 import { RUBRIQUES } from './edition.mjs';
+import { lireScores, partieValide } from './quiz.mjs';
 
 export const DELAI_RAPPEL = 2; // jours avant qu'un like revienne
 export const RAPPELS_MAX = 2;
@@ -49,7 +50,10 @@ export function lireEtat(brut) {
   const style = STYLES.some((s) => s.id === d?.style) ? d.style : 'auto';
   const langue = d?.langue === 'en' ? 'en' : 'fr';
   const graine = typeof d?.graine === 'string' ? d.graine : '';
-  return { likes, themes: themes.length ? themes : null, style, langue, graine };
+  // La partie de quiz en cours et les points, quand il y en a.
+  const quiz = partieValide(d?.quiz) ? d.quiz : null;
+  const scores = lireScores(d?.scores);
+  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }) };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
@@ -60,8 +64,8 @@ export const estAime = (likes, date, section) => likes.some((l) => l.cle === cle
 export function basculerLike(likes, date, section, aujourdHui) {
   const k = cle(date, section);
   if (likes.some((l) => l.cle === k)) return likes.filter((l) => l.cle !== k);
-  const { id, titre, texte, plus, source, en } = section;
-  return [...likes, { cle: k, rubrique: id, titre, texte, ...(plus && { plus }), source, ...(en && { en }), date, ajoute: aujourdHui }];
+  const { id, titre, texte, plus, source, en, quiz } = section;
+  return [...likes, { cle: k, rubrique: id, titre, texte, ...(plus && { plus }), source, ...(en && { en }), ...(quiz && { quiz }), date, ajoute: aujourdHui }];
 }
 
 // Favoris regroupés dans l'ordre des rubriques, les plus récents d'abord.
@@ -84,8 +88,9 @@ export function lirePartage(recherche) {
 const passer = async (octets, flux) =>
   new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(flux)).arrayBuffer());
 
-export async function ecrireCode({ likes, themes, style, langue, graine }) {
-  const donnees = new TextEncoder().encode(JSON.stringify({ likes, themes, style, langue, graine }));
+export async function ecrireCode({ likes, themes, style, langue, graine, scores }) {
+  // Les points suivent ; la partie en cours, trop longue, reste sur l'appareil.
+  const donnees = new TextEncoder().encode(JSON.stringify({ likes, themes, style, langue, graine, scores }));
   let binaire = '';
   for (const o of await passer(donnees, new CompressionStream('deflate-raw'))) binaire += String.fromCharCode(o);
   return `GK1.${btoa(binaire).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')}`;
@@ -110,7 +115,9 @@ export function fusionner(actuel, recu) {
   const deja = new Set(actuel.likes.map((l) => l.cle));
   const likes = [...actuel.likes, ...recu.likes.filter((l) => !deja.has(l.cle))];
   likes.sort((a, b) => String(a.ajoute).localeCompare(String(b.ajoute)));
-  return { ...recu, likes, graine: recu.graine || actuel.graine };
+  // Pour un même jour, les points de cet appareil l'emportent : on ne rejoue pas en important.
+  const scores = { ...recu.scores, ...actuel.scores };
+  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(Object.keys(scores).length && { scores }) };
 }
 
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
