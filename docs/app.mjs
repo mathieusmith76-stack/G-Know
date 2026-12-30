@@ -1,6 +1,6 @@
 import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
-import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
+import { LANGUES, STYLES_EN, TEXTES, langueAppareil, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
 import { HEURES, PAR_DEFAUT, TYPES, activer, couper, possibles } from './notifs.mjs';
 import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
@@ -43,6 +43,7 @@ let accueil = lireStockage() === null;
 // La graine rend le tirage propre à cet appareil ; elle n'en sort jamais.
 const avecGraine = (e) => (e.graine ? e : { ...e, graine: crypto.randomUUID() });
 let etat = avecGraine(lireEtat(lireStockage()));
+if (accueil) etat = { ...etat, langue: langueAppareil(navigator.language) };
 let edition = null;
 // L'info désignée par un lien partagé, s'il y en a une.
 const partage = lirePartage(location.search);

@@ -16,6 +16,7 @@ const FICHIERS = [
   './icone-180.png',
   './icone-192.png',
   './icone-512.png',
+  './icone-notif-96.png',
 ];
 const DELAI = 2500; // au-delà, on n'attend plus le réseau
 const PAUSE = 10_000; // après une panne, tout vient de la copie : pas d'attente à chaque fichier ni de versions mêlées
@@ -67,7 +68,10 @@ self.addEventListener('push', (e) => {
   } catch {
     /* message vide ou illisible : on affiche quand même quelque chose, le navigateur l'exige */
   }
-  e.waitUntil(self.registration.showNotification(message.titre ?? 'Wisdaily', { body: message.corps ?? '', icon: './icone-192.png', tag: 'matin' }));
+  // Pour Android : « badge » est la petite icône blanche en haut de l'écran ; sans « renotify », le message
+  // du jour remplacerait en silence celui de la veille s'il est encore affiché.
+  const options = { body: message.corps ?? '', icon: './icone-192.png', badge: './icone-notif-96.png', tag: 'matin', renotify: true };
+  e.waitUntil(self.registration.showNotification(message.titre ?? 'Wisdaily', options));
 });
 
 self.addEventListener('notificationclick', (e) => {

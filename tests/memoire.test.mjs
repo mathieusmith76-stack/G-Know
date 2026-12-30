@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
-import { FAMILLES_EN, TEXTES, THEMES_EN } from '../docs/langue.mjs';
+import { FAMILLES_EN, TEXTES, THEMES_EN, langueAppareil } from '../docs/langue.mjs';
 import { aRevoir, basculerLike, codeCourt, ecrireCode, estAime, fusionner, lireCode, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
@@ -123,4 +123,9 @@ test('chaque rubrique a un identifiant unique, et les rubriques suivies existent
 test('le résumé des goûts est vide sans like', () => {
   assert.equal(resumeGouts([]), '');
   assert.match(resumeGouts(basculerLike([], '2026-12-30', section('tech', 'Nvidia'), '2026-12-30')), /IT & IA : Nvidia/);
+});
+
+test('la langue de départ suit celle de l’appareil', () => {
+  for (const code of ['fr', 'fr-FR', 'fr-CA', 'FR']) assert.equal(langueAppareil(code), 'fr', code);
+  for (const code of ['en-US', 'es', 'de-DE', 'fro', '', undefined]) assert.equal(langueAppareil(code), 'en', code);
 });

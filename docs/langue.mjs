@@ -4,6 +4,9 @@ export const LANGUES = [
   { id: 'en', nom: 'English' },
 ];
 
+// À la première ouverture : français si le téléphone ou le navigateur l'est, anglais pour toute autre langue.
+export const langueAppareil = (code) => (/^fr\b/i.test(code ?? '') ? 'fr' : 'en');
+
 export const TEXTES = {
   fr: {
     locale: 'fr-FR',

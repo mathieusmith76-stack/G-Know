@@ -36,7 +36,8 @@ Deno.serve(async (req) => {
     const { endpoint, method, headers, body } = webpush.generateRequestDetails(
       { endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } },
       JSON.stringify(message),
-      { TTL: 6 * 3600, urgency: 'normal', vapidDetails: { subject: SITE, publicKey: cles.publicKey, privateKey: cles.privateKey } },
+      // « high » : sinon un Android en veille attend d'être réveillé pour l'afficher.
+      { TTL: 6 * 3600, urgency: 'high', vapidDetails: { subject: SITE, publicKey: cles.publicKey, privateKey: cles.privateKey } },
     );
     delete headers['Content-Length'];
     const r = await fetch(endpoint, { method, headers, body, signal: AbortSignal.timeout(10_000) });
