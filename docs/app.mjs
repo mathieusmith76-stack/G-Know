@@ -2,7 +2,7 @@ import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
-import { STYLES, aRevoir, basculerLike, cle, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 // Ancien nom de l'appli, gardé exprès : le changer effacerait les réglages déjà enregistrés.
 const CLE = 'g-know';
@@ -516,15 +516,30 @@ function famille({ nom, rubriques }) {
 function saisieCode() {
   const bloc = el('div', 'coller');
   const zone = el('textarea', 'saisie');
-  zone.rows = 3;
+  zone.rows = 1;
   zone.spellcheck = false;
   zone.autocapitalize = 'off';
-  zone.placeholder = 'GK1.…';
+  zone.setAttribute('autocorrect', 'off');
+  zone.placeholder = 'WIS…';
   zone.setAttribute('aria-label', t('codeColler'));
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
   const importer = bouton('principal', t('codeImporter'), async () => {
-    const recu = await lireCode(zone.value);
+    message.textContent = '';
+    importer.disabled = true;
+    let recu = null;
+    try {
+      const court = codeCourt(zone.value);
+      // Les anciens codes, longs, contiennent tout : ils se lisent encore sans réseau.
+      const contenu = court ? await appeler('recuperer_transfert', { p_code: court }) : zone.value;
+      recu = contenu && (await lireCode(contenu));
+    } catch (erreur) {
+      console.warn('Transfert impossible', erreur);
+      message.textContent = t('reseau');
+      return;
+    } finally {
+      importer.disabled = false;
+    }
     if (!recu) {
       message.textContent = t('codeInvalide');
       return;
@@ -550,39 +565,62 @@ function annoncer(texte) {
 }
 
 function choixTransfert(page) {
-  // Le code est prêt avant le clic : Safari refuse de copier après une attente.
   let code = '';
-  const preparer = () =>
-    ecrireCode(etat).then(
-      (c) => (code = c),
-      (erreur) => console.warn('Code impossible', erreur),
-    );
-  preparer();
-  page.onchange = preparer; // un réglage changé ici doit se retrouver dans le code
-
+  const affiche = el('p', 'code');
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
-  const zone = el('textarea');
-  zone.readOnly = true;
-  zone.rows = 4;
-  zone.hidden = true;
-  zone.setAttribute('aria-label', t('codeCopier'));
-  const copier = bouton('principal', t('codeCopier'), async () => {
-    if (!code) {
+
+  const generer = async () => {
+    let contenu;
+    try {
+      contenu = await ecrireCode(etat);
+    } catch (erreur) {
+      console.warn('Code impossible', erreur);
       message.textContent = t('codeImpossible');
       return;
     }
     try {
-      await navigator.clipboard.writeText(code);
-      message.textContent = t('copie');
-    } catch {
-      zone.value = code;
-      zone.hidden = false;
-      zone.select();
-      message.textContent = t('selectionne');
+      if (!(await synchro())) throw new Error('base injoignable');
+      code = await appeler('deposer_transfert', { p_jeton: etat.profil.jeton, p_contenu: contenu });
+      affiche.textContent = code;
+      affiche.hidden = false;
+      action.textContent = t('codeCopier');
+      message.textContent = t('codeValable');
+    } catch (erreur) {
+      console.warn('Code impossible', erreur);
+      message.textContent = t('reseau');
     }
+  };
+  // Un premier appui génère le code, le suivant le copie : Safari refuse de copier après une attente.
+  const action = bouton('principal', t('codeGenerer'), async () => {
+    if (code) {
+      try {
+        await navigator.clipboard.writeText(code);
+        message.textContent = t('copie');
+      } catch {
+        message.textContent = t('selectionne');
+      }
+      return;
+    }
+    message.textContent = '';
+    action.disabled = true;
+    await generer();
+    action.disabled = false;
   });
-  return volet(t('transfert'), el('p', '', t('transfertAide')), copier, zone, message, saisieCode());
+  const effacer = () => {
+    code = '';
+    affiche.hidden = true;
+    action.textContent = t('codeGenerer');
+  };
+  effacer();
+  // Un réglage changé ici doit se retrouver dans le code : on en demande un nouveau.
+  page.onchange = (e) => {
+    if (!e.target.closest('.coller')) {
+      effacer();
+      message.textContent = '';
+    }
+  };
+  return volet(t('transfert'), el('p', '', t('transfertAide')), affiche, action, message, saisieCode());
 }
 
 function choixThemes(premiereFois) {

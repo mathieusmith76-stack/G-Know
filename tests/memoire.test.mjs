@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES } from '../docs/edition.mjs';
 import { FAMILLES_EN, TEXTES, THEMES_EN } from '../docs/langue.mjs';
-import { aRevoir, basculerLike, ecrireCode, estAime, fusionner, lireCode, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+import { aRevoir, basculerLike, codeCourt, ecrireCode, estAime, fusionner, lireCode, lienPartage, lireEtat, lirePartage, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
 
@@ -70,6 +70,12 @@ test('un code de transfert redonne réglages et favoris, même coupé en plusieu
   const code = await ecrireCode(etat);
   assert.match(code, /^GK1\.[A-Za-z0-9_-]+$/);
   assert.deepEqual(await lireCode(` ${code.slice(0, 20)}\n${code.slice(20)} `), etat);
+});
+
+test('un code court garde ses majuscules, avec « WIS » dans tous les sens', () => {
+  assert.equal(codeCourt(' WISaB3dE\n'), 'WISaB3dE');
+  assert.equal(codeCourt('Wis aB3dE'), 'WISaB3dE');
+  for (const faux of ['', 'WIS', 'WISaB3d', 'WISaB3dEf', 'WISaB-dE', 'GK1.abcd']) assert.equal(codeCourt(faux), null, faux);
 });
 
 test('un code abîmé ou incomplet est refusé', async () => {

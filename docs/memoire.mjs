@@ -1,4 +1,4 @@
-// Likes, rappels et thèmes suivis. Tout reste sur l'appareil ; ces fonctions ne touchent pas à la page.
+// Likes, rappels et thèmes suivis. Tout reste sur l'appareil, sauf pendant un transfert ; ces fonctions ne touchent pas à la page.
 import { profilValide } from './base.mjs';
 import { RUBRIQUES } from './edition.mjs';
 import { lireScores, partieValide } from './quiz.mjs';
@@ -90,7 +90,14 @@ export function lirePartage(recherche) {
   return connus.has(id) ? { date, id } : null;
 }
 
-// Code de transfert : réglages et favoris compressés en un texte à copier d'un appareil à l'autre.
+// Le code court à taper (WIS et 5 caractères), remis en forme ; null si ce n'en est pas un.
+// Les majuscules comptent, sauf dans « WIS » que les claviers changent parfois.
+export function codeCourt(saisie) {
+  const [, fin] = /^WIS([A-Za-z0-9]{5})$/i.exec(saisie.replace(/\s/g, '')) ?? [];
+  return fin ? `WIS${fin}` : null;
+}
+
+// Contenu d'un transfert : réglages et favoris compressés. La base le garde 24 h derrière un code court.
 const passer = async (octets, flux) =>
   new Uint8Array(await new Response(new Blob([octets]).stream().pipeThrough(flux)).arrayBuffer());
 

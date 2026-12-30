@@ -13,7 +13,7 @@ test('tout ce que la copie hors ligne demande existe', () => {
 
 test('la copie hors ligne contient tout ce que la page charge', () => {
   const modules = readdirSync(docs).filter((f) => f.endsWith('.mjs'));
-  const lies = [...lire('index.html').matchAll(/(?:href|src)="\.\/([^"]+)"/g)].map((m) => m[1]);
+  const lies = [...lire('index.html').matchAll(/(?:href|src)="\.\/([^"?]+)[^"]*"/g)].map((m) => m[1]);
   for (const f of [...modules, ...lies, 'edition.json']) assert.ok(gardes.includes(f), f);
 });
 

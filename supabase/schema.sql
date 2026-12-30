@@ -39,11 +39,20 @@ create table public.membres (
 create index on public.membres (joueur_id);
 create index on public.groupes (createur_id);
 
+-- Un transfert entre deux appareils : le contenu attend 24 h derrière un code court. Un seul par joueur.
+create table public.transferts (
+  joueur_id uuid primary key references public.joueurs on delete cascade,
+  code text not null unique,
+  contenu text not null check (contenu like 'GK1.%' and length(contenu) <= 300000),
+  cree_le timestamptz not null default now()
+);
+
 alter table public.joueurs enable row level security;
 alter table public.scores enable row level security;
 alter table public.groupes enable row level security;
 alter table public.membres enable row level security;
-revoke all on public.joueurs, public.scores, public.groupes, public.membres from anon, authenticated;
+alter table public.transferts enable row level security;
+revoke all on public.joueurs, public.scores, public.groupes, public.membres, public.transferts from anon, authenticated;
 
 create view public.activite with (security_invoker = true) as
   select j.prenom, j.nom, j.inscrit_le, j.derniere_visite, j.jours_ouverts,
@@ -64,6 +73,10 @@ $$;
 create function interne.aujourdhui() returns date
 language sql stable set search_path = '' as $$ select (now() at time zone 'Europe/Paris')::date $$;
 
+-- Codes de transfert refusés, par heure : au-delà de 100, plus personne ne peut deviner.
+create table interne.essais (heure timestamptz primary key, nb int not null);
+alter table interne.essais enable row level security;
+
 create function public.inscrire(p_jeton text, p_prenom text, p_nom text) returns void
 language plpgsql security definer set search_path = '' as $$
 declare v_hache text := encode(sha256(convert_to(p_jeton, 'UTF8')), 'hex');
@@ -79,6 +92,7 @@ end $$;
 create function public.visite(p_jeton text) returns boolean
 language plpgsql security definer set search_path = '' as $$
 begin
+  delete from public.transferts where cree_le < now() - interval '24 hours';
   update public.joueurs
   set derniere_visite = now(),
       jours_ouverts = jours_ouverts + case when dernier_jour < interne.aujourdhui() then 1 else 0 end,
@@ -162,6 +176,41 @@ language sql stable security definer set search_path = '' as $$
   where m.joueur_id = interne.moi(p_jeton)
 $$;
 
+-- Garde le contenu à transférer et rend son code : WIS et 5 caractères, sans ceux qu'on confond (I, l, O, 0, 1).
+create function public.deposer_transfert(p_jeton text, p_contenu text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_id uuid := interne.moi(p_jeton);
+  v_code text;
+begin
+  if v_id is null then raise exception 'inconnu'; end if;
+  delete from public.transferts where joueur_id = v_id or cree_le < now() - interval '24 hours';
+  loop
+    select 'WIS' || string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', 1 + get_byte(u.o, i) % 57, 1), '' order by i)
+    into v_code
+    from (select uuid_send(gen_random_uuid()) as o) u, generate_series(0, 4) i;
+    insert into public.transferts (joueur_id, code, contenu) values (v_id, v_code, p_contenu) on conflict (code) do nothing;
+    exit when found;
+  end loop;
+  return v_code;
+end $$;
+
+-- Rend null pour un code inconnu ou expiré, et compte l'essai.
+create function public.recuperer_transfert(p_code text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_heure timestamptz := date_trunc('hour', now());
+  v_contenu text;
+begin
+  if coalesce((select nb from interne.essais where heure = v_heure), 0) >= 100 then raise exception 'trop d''essais'; end if;
+  select contenu into v_contenu from public.transferts where code = p_code and cree_le > now() - interval '24 hours';
+  if v_contenu is null then
+    delete from interne.essais where heure < v_heure;
+    insert into interne.essais as e (heure, nb) values (v_heure, 1) on conflict (heure) do update set nb = e.nb + 1;
+  end if;
+  return v_contenu;
+end $$;
+
 -- Efface tout ce qui concerne l'appareil : identité, scores et places dans les groupes.
 create function public.supprimer_moi(p_jeton text) returns void
 language plpgsql security definer set search_path = '' as $$
@@ -179,5 +228,7 @@ grant execute on function
   public.rejoindre_groupe(text, text),
   public.quitter_groupe(text, text),
   public.mes_groupes(text, date),
-  public.supprimer_moi(text)
+  public.supprimer_moi(text),
+  public.deposer_transfert(text, text),
+  public.recuperer_transfert(text)
 to anon;
