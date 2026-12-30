@@ -8,6 +8,7 @@ const TEXTES = {
     hier: '👥 Hier :',
     toi: 'toi',
     bienvenue: 'C’est activé ✓ À demain matin !',
+    alerte: '⚠️ L’édition de ce matin n’est pas encore sortie. Ouvre Claude pour relancer la tâche du matin.',
   },
   en: {
     titre: 'Your morning Wisdaily',
@@ -17,12 +18,16 @@ const TEXTES = {
     hier: '👥 Yesterday:',
     toi: 'you',
     bienvenue: 'All set ✓ See you tomorrow morning!',
+    alerte: '⚠️ This morning’s edition is not out yet. Open Claude to run the morning task again.',
   },
 };
 const GROUPES_MAX = 2;
 const NOMS_MAX = 5;
 
 export const bienvenue = (langue) => ({ titre: 'Wisdaily', corps: TEXTES[langue].bienvenue });
+
+// Pour le créateur seulement. Son étiquette à part évite que la notification du matin la remplace.
+export const alerte = (langue) => ({ titre: 'Wisdaily', corps: TEXTES[langue].alerte, tag: 'alerte' });
 
 export function composer({ types, langue, groupes, prete }) {
   const t = TEXTES[langue];

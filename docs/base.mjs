@@ -31,6 +31,13 @@ export async function appeler(fonction, parametres, envoyer = fetch) {
   return texte ? JSON.parse(texte) : null;
 }
 
+// Corrige le prénom et le nom : pour un appareil déjà inscrit, « inscrire » les remplace, sans toucher aux scores.
+export async function renommer(profil, prenom, nom, envoyer) {
+  const { prenom: p_prenom, nom: p_nom } = nouveauProfil(prenom, nom);
+  await appeler('inscrire', { p_jeton: profil.jeton, p_prenom, p_nom }, envoyer);
+  return { prenom: p_prenom, nom: p_nom };
+}
+
 // Met la base à jour : inscription ou visite, puis le score d'une partie terminée pas encore envoyé.
 // Rend le profil à jour, ou null si ses données ont été supprimées : on ne le recrée pas en douce.
 export async function synchroniser(profil, partie, envoyer) {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { nouveauProfil, profilValide, synchroniser } from '../docs/base.mjs';
+import { nouveauProfil, profilValide, renommer, synchroniser } from '../docs/base.mjs';
 import { ecrireCode, fusionner, lireCode, lireEtat } from '../docs/memoire.mjs';
 
 // Une fausse base qui note les appels reçus.
@@ -35,6 +35,13 @@ test('une partie en cours n’est pas envoyée, et des données supprimées ne s
   const neuf = fausse();
   await synchroniser(nouveauProfil('Ada', 'Lovelace'), { ...partie, reponses: [1] }, neuf.envoyer);
   assert.deepEqual(neuf.appels.map(([f]) => f), ['inscrire']);
+});
+
+test('le nom se corrige sans changer de joueur', async () => {
+  const base = fausse();
+  const profil = { ...nouveauProfil('Adda', 'Lovelace'), inscrit: true };
+  assert.deepEqual(await renommer(profil, ' Ada ', 'Byron', base.envoyer), { prenom: 'Ada', nom: 'Byron' });
+  assert.deepEqual(base.appels, [['inscrire', { p_jeton: profil.jeton, p_prenom: 'Ada', p_nom: 'Byron' }]]);
 });
 
 test('une base en panne remonte une erreur, sans marquer l’inscription comme faite', async () => {

@@ -1,4 +1,4 @@
-import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
+import { NOM_MAX, appeler, nouveauProfil, renommer, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, langueAppareil, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
@@ -84,7 +84,8 @@ function synchro() {
         oublierProfil();
         return false;
       }
-      etat = { ...etat, profil: apres };
+      // Le nom a pu être corrigé entre-temps : on ne reprend que l'avancement des envois.
+      etat = { ...etat, profil: { ...apres, prenom: etat.profil.prenom, nom: etat.profil.nom } };
       enregistrer();
       return true;
     })
@@ -104,6 +105,19 @@ function oublierProfil() {
   montrer('jour');
 }
 
+// Une ligne « libellé et champ », pour le prénom et le nom.
+function champNom(libelle, complement, valeur = '') {
+  const etiquette = el('label', 'champ', libelle);
+  const saisie = el('input');
+  saisie.type = 'text';
+  saisie.required = true;
+  saisie.maxLength = NOM_MAX;
+  saisie.autocomplete = complement;
+  saisie.value = valeur;
+  etiquette.append(saisie);
+  return { etiquette, saisie };
+}
+
 // Première ouverture : on demande le prénom et le nom avant d'aller plus loin.
 function afficherInscription() {
   for (const s of ['#onglets', '#sommaire', '#quiz', '#favoris', '#reglages', '#fin']) $(s).hidden = true;
@@ -113,13 +127,7 @@ function afficherInscription() {
 
   const formulaire = el('form', 'bloc inscription');
   const champ = (libelle, complement) => {
-    const etiquette = el('label', 'champ', libelle);
-    const saisie = el('input');
-    saisie.type = 'text';
-    saisie.required = true;
-    saisie.maxLength = NOM_MAX;
-    saisie.autocomplete = complement;
-    etiquette.append(saisie);
+    const { etiquette, saisie } = champNom(libelle, complement);
     formulaire.append(etiquette);
     return saisie;
   };
@@ -1005,7 +1013,7 @@ function afficherReglages() {
   } else {
     gouts.append(el('p', 'vide', t('aimeQuelques')));
   }
-  volets.append(gouts, donnerAvis(), choixDonnees());
+  volets.append(gouts, donnerAvis(), choixNom(), choixDonnees());
 }
 
 const SUJETS_AVIS = ['infos', 'quiz', 'groupes', 'presentation', 'bug', 'autre'];
@@ -1068,6 +1076,36 @@ function donnerAvis() {
   const bloc = volet(t('avis'), ligne, texte, envoyer, message);
   bloc.addEventListener('change', (e) => e.stopPropagation()); // ne touche pas au code de transfert
   return bloc;
+}
+
+// Pour corriger une faute faite à l'inscription ; les scores et les groupes restent.
+function choixNom() {
+  const formulaire = el('form');
+  const prenom = champNom(t('prenom'), 'given-name', etat.profil.prenom);
+  const nom = champNom(t('nomFamille'), 'family-name', etat.profil.nom);
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const valider = el('button', 'principal', t('enregistrer'));
+  formulaire.append(prenom.etiquette, nom.etiquette, valider, message);
+  formulaire.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!prenom.saisie.value.trim() || !nom.saisie.value.trim()) return;
+    message.textContent = '';
+    valider.disabled = true;
+    try {
+      if (!(await synchro())) throw new Error('base injoignable');
+      const corrige = await renommer(etat.profil, prenom.saisie.value, nom.saisie.value);
+      etat = { ...etat, profil: { ...etat.profil, ...corrige } };
+      prenom.saisie.value = corrige.prenom;
+      nom.saisie.value = corrige.nom;
+      message.textContent = enregistrer() ? t('nomCorrige') : t('nonEnregistre');
+    } catch (erreur) {
+      console.warn('Nom non corrigé', erreur);
+      message.textContent = t('reseau');
+    }
+    valider.disabled = false;
+  });
+  return volet(t('monNom'), formulaire);
 }
 
 function choixDonnees() {

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ecrireCode, fusionner, lireCode, lireEtat } from '../docs/memoire.mjs';
 import { lireNotifs } from '../docs/notifs.mjs';
-import { composer } from '../supabase/functions/notifications/message.mjs';
+import { alerte, composer } from '../supabase/functions/notifications/message.mjs';
 
 const membre = (id, hier, total, moi = false) => ({ id, nom: `${id} X.`, moi, hier, sur: 5, total });
 const tout = { types: ['infos', 'classement', 'recap'], langue: 'fr', prete: true };
@@ -38,6 +38,11 @@ test('la notification réunit infos, classement et récap, sans citer deux fois 
   assert.equal(composer({ ...tout, groupes }).corps, [
     '📰 Ton édition du jour est prête.', '🏆 Groupe AAAAAA : n° 2 sur 3 (12 pts)', '🏆 Groupe BBBBBB : n° 1 sur 2 (12 pts)', '👥 Hier : Léa X. 5/5, toi 4/5',
   ].join('\n'));
+});
+
+test('l’alerte du créateur existe dans les deux langues et ne se confond pas avec celle du matin', () => {
+  for (const langue of ['fr', 'en']) assert.match(alerte(langue).corps, /⚠️/);
+  assert.equal(alerte('fr').tag, 'alerte');
 });
 
 test('rien à dire, pas de notification', () => {

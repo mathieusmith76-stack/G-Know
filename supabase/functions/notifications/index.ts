@@ -1,7 +1,7 @@
 // Envoie les notifications du matin. Appelée seulement par la base (supabase/notifications.sql), avec sa clé.
 import postgres from 'npm:postgres@3.4.7';
 import webpush from 'npm:web-push@3.6.7';
-import { bienvenue, composer } from './message.mjs';
+import { alerte, bienvenue, composer } from './message.mjs';
 
 const SITE = 'https://wisdaily.pages.dev';
 const sql = postgres(Deno.env.get('SUPABASE_DB_URL')!, { prepare: false, max: 2 });
@@ -17,10 +17,12 @@ async function clesEnvoi() {
   return cles;
 }
 
-async function editionPrete() {
+const jourParis = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+
+async function editionPrete(jour = jourParis()) {
   try {
     const { date } = await (await fetch(`${SITE}/edition.json?t=${Date.now()}`, { signal: AbortSignal.timeout(8000) })).json();
-    return date === new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
+    return date === jour;
   } catch {
     return false;
   }
@@ -51,6 +53,13 @@ Deno.serve(async (req) => {
   if (corps.bienvenue) {
     const abonnes = await sql`select endpoint, p256dh, auth, langue from public.abonnements where endpoint = ${corps.bienvenue}`;
     envois = abonnes.map((a: any) => [a, bienvenue(a.langue)]);
+  } else if (corps.alerte) {
+    // L'édition de ce jour manque : on prévient le créateur, une seule fois.
+    if (!(await editionPrete(corps.alerte))) {
+      const abonnes = await sql`select a.endpoint, a.p256dh, a.auth, a.langue from public.abonnements a join interne.createurs c using (joueur_id)
+        where not exists (select 1 from interne.alertes where jour = ${corps.alerte}::date)`;
+      envois = abonnes.map((a: any) => [a, alerte(a.langue)]);
+    }
   } else if (!corps.cle) {
     const prete = await editionPrete();
     const abonnes = await sql`select * from interne.prendre_envois(${prete})`;
@@ -59,5 +68,7 @@ Deno.serve(async (req) => {
   const resultats = await Promise.allSettled(envois.filter(([, m]) => m).map(([a, m]) => envoyer(a, m)));
   const statuts = resultats.map((r) => (r.status === 'fulfilled' ? r.value : `erreur : ${r.reason?.message}`));
   if (statuts.length) console.log('envois', statuts);
+  // Notée seulement une fois partie : sinon, on réessaie au passage suivant.
+  if (corps.alerte && statuts.includes(201)) await sql`insert into interne.alertes (jour) values (${corps.alerte}::date) on conflict do nothing`;
   return Response.json({ clePublique: cles.publicKey, statuts });
 });

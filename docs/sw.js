@@ -70,7 +70,7 @@ self.addEventListener('push', (e) => {
   }
   // Pour Android : « badge » est la petite icône blanche en haut de l'écran ; sans « renotify », le message
   // du jour remplacerait en silence celui de la veille s'il est encore affiché.
-  const options = { body: message.corps ?? '', icon: './icone-192.png', badge: './icone-notif-96.png', tag: 'matin', renotify: true };
+  const options = { body: message.corps ?? '', icon: './icone-192.png', badge: './icone-notif-96.png', tag: message.tag ?? 'matin', renotify: true };
   e.waitUntil(self.registration.showNotification(message.titre ?? 'Wisdaily', options));
 });
 
