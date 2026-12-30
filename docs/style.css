@@ -163,6 +163,9 @@ main.de-gauche > * { animation: de-gauche .22s ease-out; }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
 #quiz, #favoris, #reglages { padding-top: .5rem; }
 /* Inscription et groupes. */
+/* Première page : le bloc descend vers le pouce, la mention sur les données reste discrète. */
+.inscription { margin-top: 13vh; }
+.inscription > .vide { margin: .8rem 0; font-size: .72rem; line-height: 1.45; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .champ { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; font-size: .9rem; font-weight: 600; }
 input[type="text"] { width: 100%; padding: .65rem .7rem; border: 1px solid color-mix(in srgb, var(--doux) 40%, transparent); border-radius: .7rem; background: var(--fond); color: var(--texte); font: 400 1rem/1.3 system-ui, sans-serif; }
 .secondaire { padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: .7rem; background: transparent; color: var(--accent); }
