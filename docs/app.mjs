@@ -838,9 +838,11 @@ async function demanderNotifs() {
 function proposerNotifs() {
   if (!notifsAProposer() || $('dialog')) return;
   const fenetre = el('dialog', 'bloc proposition');
-  fenetre.autofocus = true; // sinon « Activer » s'affiche entouré, comme déjà choisi
   const titre = el('h2', '', t('notifsProposer'));
   titre.id = 'titre-proposition';
+  // Sinon « Activer » s'affiche entouré, comme déjà choisi.
+  titre.tabIndex = -1;
+  titre.autofocus = true;
   fenetre.setAttribute('aria-labelledby', titre.id);
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
