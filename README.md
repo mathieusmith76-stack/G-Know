@@ -16,6 +16,6 @@ Puis ouvrir http://localhost:4173.
     node scripts/verifier.mjs
     node --test tests/*.test.mjs
 
-## Mise en ligne (GitHub Pages)
+## Mise en ligne (Cloudflare Pages)
 
-Dans le dépôt : **Settings → Pages → Deploy from a branch**, branche `main`, dossier `/docs`.
+Le site est https://wisdaily.pages.dev. Cloudflare publie le dossier `docs` à chaque envoi sur `main`, sans commande de construction (projet `wisdaily`).
