@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-30",
+  "sections": [
+    {
+      "id": "monde",
+      "titre": "Cuba rompt avec les États-Unis",
+      "texte": "Après des frappes aériennes américaines sur La Havane lundi 28 décembre, Cuba a suspendu ses relations diplomatiques avec Washington et annoncé l'expulsion des diplomates américains. Le secrétaire général de l'ONU a condamné l'attaque.",
+      "source": { "nom": "Democracy Now (en anglais)", "url": "https://www.democracynow.org/2026/12/29/headlines" }
+    },
+    {
+      "id": "politique",
+      "titre": "Le Congrès veut reprendre la main",
+      "texte": "Aux États-Unis, Hakeem Jeffries, futur président de la Chambre des représentants, annonce que les démocrates pousseront une résolution sur les pouvoirs de guerre : un texte qui limite la capacité du président à engager l'armée sans l'accord du Congrès.",
+      "source": { "nom": "Democracy Now (en anglais)", "url": "https://www.democracynow.org/2026/12/29/headlines" }
+    },
+    {
+      "id": "tech",
+      "titre": "Alerte chez Mistral",
+      "texte": "Le champion français de l'IA a prévenu des utilisateurs de son outil Vibe : des intrus ont accédé début novembre à des espaces de travail en ligne, avec un risque d'exposition de code et d'identifiants.",
+      "source": { "nom": "ai.info (en anglais)", "url": "https://ai.info/news/mistral-vibe-workspace-code-exposure-warning" }
+    },
+    {
+      "id": "crypto",
+      "titre": "Le bitcoin sous les 50 000 dollars",
+      "texte": "Le 29 décembre, il évoluait autour de 48 000 à 49 000 dollars. L'indice « peur et avidité », qui mesure l'humeur du marché de 0 à 100, était à 12 : la peur domine nettement.",
+      "source": { "nom": "KuCoin (en anglais)", "url": "https://www.kucoin.com/news/articles/crypto-daily-market-report-december-29-2026" }
+    },
+    {
+      "id": "histoire",
+      "titre": "30 décembre 1922 : naissance de l'URSS",
+      "texte": "La Russie, l'Ukraine, la Biélorussie et la Transcaucasie s'unissent au sein d'un nouvel État. L'Union soviétique durera près de 70 ans, jusqu'en décembre 1991.",
+      "source": { "nom": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/30_d%C3%A9cembre" }
+    },
+    {
+      "id": "citation",
+      "titre": "René Descartes",
+      "texte": "« Je pense, donc je suis. » Dans le Discours de la méthode (1637), Descartes doute de tout, puis constate qu'il ne peut pas douter qu'il est en train de penser.",
+      "source": { "nom": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/Cogito_ergo_sum" }
+    },
+    {
+      "id": "livre",
+      "titre": "Candide, de Voltaire",
+      "texte": "« Il faut cultiver notre jardin. » Ce sont les derniers mots du conte (1759) : après bien des malheurs, Candide préfère l'action concrète aux grands discours sur le meilleur des mondes.",
+      "source": { "nom": "Wikipédia", "url": "https://fr.wikipedia.org/wiki/Candide" }
+    },
+    {
+      "id": "sport",
+      "titre": "Fléchettes : Humphries sans trembler",
+      "texte": "Au championnat du monde, à Londres, l'Anglais Luke Humphries a battu Ritchie Edhouse 4 à 0 et rejoint le quatrième tour, où il affrontera Jermaine Wattimena.",
+      "source": { "nom": "Morning Star (en anglais)", "url": "https://morningstaronline.co.uk/article/sport-brief-december-29" }
+    },
+    {
+      "id": "faits-divers",
+      "titre": "Un cancer contagieux chez des poissons-chats",
+      "texte": "Dans un lac entre le Vermont et le Québec, un mélanome se transmet d'un poisson à l'autre : une première chez un poisson d'eau douce. Aucun danger connu pour l'humain (étude présentée le 22 décembre).",
+      "source": { "nom": "ScienceDaily (en anglais)", "url": "https://www.sciencedaily.com/releases/2026/12/261222065129.htm" }
+    },
+    {
+      "id": "question",
+      "titre": "À lancer à table",
+      "texte": "Si vous pouviez connaître avec certitude la réponse à une seule question sur le monde, laquelle choisiriez-vous, et qu'est-ce que cela changerait pour vous ?"
+    }
+  ]
+}

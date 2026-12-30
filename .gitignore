@@ -1,0 +1,9 @@
+# Outils et notes personnelles : ne doivent pas partir dans le dépôt public
+/_bmad/
+/_bmad-output/
+/.claude/
+/skills-lock.json
+
+# Fichiers locaux
+.env
+*.log
