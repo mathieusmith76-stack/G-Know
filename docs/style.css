@@ -7,7 +7,7 @@
   --accent: #2f5fd0;
   --reflet: rgb(255 255 255 / .8);
   /* Barre du bas : au ras de l'écran, en empiétant sur la marge du trait de l'iPhone. */
-  --bas-barre: max(.25rem, calc(env(safe-area-inset-bottom) - 1.1rem));
+  --bas-barre: max(.5rem, calc(env(safe-area-inset-bottom) - .8rem));
 }
 @media (prefers-color-scheme: dark) {
   :root { --reflet: rgb(255 255 255 / .16); --fond: #0f1421; --carte: #1a2233; --texte: #edf0f7; --doux: #a5aec2; --accent: #8fb0ff; }
@@ -25,7 +25,8 @@ body {
   margin: 0 auto;
   max-width: 38rem;
   /* En bas, la place de la barre flottante. */
-  padding: .6rem .75rem calc(4.5rem + var(--bas-barre));
+  /* En haut, assez d'air pour que le logo et la date restent hors du flou de l'iPhone. */
+  padding: calc(env(safe-area-inset-top) + 1.35rem) .75rem calc(4.5rem + var(--bas-barre));
   background: var(--fond);
   color: var(--texte);
   font: 1.05rem/1.55 system-ui, sans-serif;
@@ -38,7 +39,7 @@ header h1 img { flex: none; }
 #date strong { color: var(--texte); text-transform: capitalize; }
 nav {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top);
   display: flex;
   gap: .5rem;
   overflow-x: auto;
@@ -150,6 +151,8 @@ button { font: inherit; cursor: pointer; }
 #onglets.reduite button { min-height: 2rem; }
 #onglets.reduite span { max-height: 0; margin-top: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #onglets, #onglets span { transition: none; } }
+/* Sous l'heure et la batterie, le texte qui défile ne transparaît pas. */
+body::before { content: ''; position: fixed; z-index: 5; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--fond); }
 #avis:empty { display: none; }
 /* Passage d'un onglet à l'autre par balayage. */
 main { overflow-x: clip; }
