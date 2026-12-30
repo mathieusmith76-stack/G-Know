@@ -26,7 +26,7 @@ body {
   color: var(--texte);
   font: 1.05rem/1.55 system-ui, sans-serif;
 }
-header h1 { margin: 0; font: 700 2.1rem/1.1 Georgia, serif; }
+header h1 { display: flex; align-items: center; gap: .6rem; margin: 0; font: 700 2.1rem/1.1 Georgia, serif; }
 #date { margin: .25rem 0 0; color: var(--doux); }
 #date::first-letter { text-transform: uppercase; }
 nav {
