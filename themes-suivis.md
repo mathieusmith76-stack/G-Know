@@ -2,6 +2,12 @@
 
 Chaque ligne ajoute du travail, donc de la consommation, à la tâche du matin.
 
-- mode
-- nourriture
-- entreprises
+- societe
+- philosophie
+- psychologie
+- sciences
+- astronomie
+- sante
+- inventions
+- climat
+- nature
