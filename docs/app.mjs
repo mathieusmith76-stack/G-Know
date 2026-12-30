@@ -49,7 +49,7 @@ let edition = null;
 const partage = lirePartage(location.search);
 // Le code d'un groupe, quand on arrive par une invitation.
 let groupeRecu = /^[A-Za-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('groupe') ?? '')?.[0].toUpperCase() ?? '';
-let vue = groupeRecu ? 'quiz' : 'jour';
+let vue = groupeRecu ? 'quiz' : (history.state?.onglet ?? 'jour');
 
 const t = (nom) => TEXTES[etat.langue][nom];
 const theme = (rubrique) => nomTheme(rubrique, etat.langue);
@@ -751,7 +751,29 @@ let invitation = null;
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   invitation = e;
+  $('.astuce')?.replaceWith(astuceInstallation()); // l'invitation arrive souvent après l'affichage
 });
+
+// Le bouton d'installation de Chrome ; ensuite, il laisse la place à la marche à suivre.
+function boutonInstaller() {
+  const zone = el('div');
+  zone.setAttribute('role', 'status');
+  const b = bouton('principal', t('installerBouton'), async () => {
+    const demande = invitation;
+    invitation = null; // une invitation ne sert qu'une fois
+    b.disabled = true;
+    let acceptee = false;
+    try {
+      await demande.prompt();
+      acceptee = (await demande.userChoice).outcome === 'accepted';
+    } catch (erreur) {
+      console.warn('Installation impossible', erreur);
+    }
+    zone.replaceChildren(acceptee ? el('p', '', t('installerFait')) : avecIcones(t('installerMenu')));
+  });
+  zone.append(b);
+  return zone;
+}
 
 const dejaInstallee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const surIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
@@ -770,7 +792,7 @@ function astuceInstallation() {
   icone.innerHTML = ICONE_AJOUTER;
   const titre = el('h2');
   titre.append(icone, t('installerAccueil'));
-  bloc.append(titre, avecIcones(t(surIphone() ? 'installerIphone' : 'installerMenu')));
+  bloc.append(titre, invitation ? boutonInstaller() : avecIcones(t(surIphone() ? 'installerIphone' : 'installerMenu')));
   if (surIphone()) bloc.append(el('p', '', t('installerAvant')));
   return bloc;
 }
@@ -780,13 +802,7 @@ function choixInstallation() {
   if (surIphone()) {
     bloc.append(avecIcones(t('installerIphone')), el('p', 'vide', t('installerIphoneNote')));
   } else if (invitation) {
-    const b = bouton('principal', t('installerBouton'), async () => {
-      const demande = invitation;
-      invitation = null; // une invitation ne sert qu'une fois
-      b.disabled = true;
-      await demande.prompt();
-    });
-    bloc.append(b);
+    bloc.append(boutonInstaller());
   } else {
     bloc.append(avecIcones(t('installerMenu')));
   }
@@ -1070,8 +1086,24 @@ function choixDonnees() {
   return volet(t('mesDonnees'), el('p', '', `${etat.profil.prenom} ${etat.profil.nom}`), el('p', '', t('donnees')), supprimer, message);
 }
 
+// Le bouton retour d'Android ramène à « Aujourd'hui » avant de quitter l'appli : les autres onglets
+// partagent une seule étape de plus dans l'historique.
+history.scrollRestoration = 'manual';
+function suivreHistorique(nom) {
+  const enPlus = Boolean(history.state?.onglet);
+  if (nom === 'jour') {
+    if (enPlus) history.back();
+  } else if (enPlus) history.replaceState({ onglet: nom }, '');
+  else history.pushState({ onglet: nom }, '');
+}
+window.addEventListener('popstate', () => {
+  const nom = history.state?.onglet ?? 'jour';
+  if (nom !== vue) montrer(nom);
+});
+
 function montrer(nom) {
   vue = nom;
+  suivreHistorique(etat.profil ? nom : 'jour');
   if (!etat.profil) return afficherInscription();
   $('#onglets').hidden = false;
   $('#page .inscription')?.remove(); // le formulaire rempli ne doit pas resservir

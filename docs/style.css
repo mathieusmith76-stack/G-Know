@@ -170,7 +170,8 @@ main.de-gauche > * { animation: de-gauche .22s ease-out; }
 .bloc.astuce h2 { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: 1rem; }
 .astuce h2 .icone { display: flex; color: var(--accent); }
 .astuce h2 svg { width: 1.35rem; height: 1.35rem; }
-.bloc.astuce > p { margin: .3rem 0 0; font-size: .82rem; line-height: 1.45; }
+.bloc.astuce .principal { margin-top: .6rem; }
+.bloc.astuce p { margin: .3rem 0 0; font-size: .82rem; line-height: 1.45; }
 .avec-icones svg { margin: 0 .1rem; vertical-align: -.15em; color: var(--accent); }
 .inscription > .vide { margin: .8rem 0; font-size: .72rem; line-height: 1.45; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .champ { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; font-size: .9rem; font-weight: 600; }
