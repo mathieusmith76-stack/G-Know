@@ -12,8 +12,18 @@
     <h1>G-Know</h1>
     <p id="date"></p>
   </header>
+  <div id="onglets">
+    <button type="button" data-vue="jour" aria-current="true">Aujourd'hui</button>
+    <button type="button" data-vue="favoris" aria-current="false">Favoris</button>
+    <button type="button" data-vue="reglages" aria-current="false">Réglages</button>
+  </div>
+  <p id="avis" role="status"></p>
   <nav id="sommaire" aria-label="Rubriques"></nav>
-  <main id="page"></main>
+  <main>
+    <div id="page"></div>
+    <div id="favoris" hidden></div>
+    <div id="reglages" hidden></div>
+  </main>
   <p id="fin" hidden>C'est tout pour aujourd'hui. Laquelle vas-tu raconter ?</p>
   <script type="module" src="./app.mjs"></script>
 </body>

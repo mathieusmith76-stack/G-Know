@@ -1,0 +1,52 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { aRevoir, basculerLike, estAime, lireEtat, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+
+const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
+
+test('un like se pose puis se retire', () => {
+  const s = section('tech');
+  const likes = basculerLike([], '2026-12-30', s, '2026-12-30');
+  assert.equal(estAime(likes, '2026-12-30', s), true);
+  assert.deepEqual(basculerLike(likes, '2026-12-30', s, '2026-12-30'), []);
+});
+
+test('un autre sujet le même jour n’est pas déjà aimé', () => {
+  const likes = basculerLike([], '2026-12-30', section('sport', 'A'), '2026-12-30');
+  assert.equal(estAime(likes, '2026-12-30', section('sport', 'B')), false);
+});
+
+test('les favoris sont rangés par rubrique, les plus récents d’abord', () => {
+  let likes = [];
+  for (const [id, titre] of [['sport', 'A'], ['monde', 'B'], ['sport', 'C']]) {
+    likes = basculerLike(likes, '2026-12-30', section(id, titre), '2026-12-30');
+  }
+  const groupes = parTheme(likes);
+  assert.deepEqual(groupes.map((g) => g.rubrique.id), ['monde', 'sport']);
+  assert.deepEqual(groupes[1].likes.map((l) => l.titre), ['C', 'A']);
+});
+
+test('un rappel attend deux jours, et il y en a deux au plus', () => {
+  let likes = [];
+  for (const titre of ['A', 'B', 'C']) likes = basculerLike(likes, '2026-12-30', section('tech', titre), '2026-12-30');
+  assert.equal(aRevoir(likes, '2026-12-31').length, 0);
+  const rappels = aRevoir(likes, '2027-01-01');
+  assert.equal(rappels.length, 2);
+  assert.notEqual(rappels[0].cle, rappels[1].cle);
+});
+
+test('des données abîmées donnent un état vide', () => {
+  for (const brut of [null, '', 'pas du json', '{"likes":[null,{"cle":1}],"themes":["inconnu"]}']) {
+    assert.deepEqual(lireEtat(brut), { likes: [], themes: null });
+  }
+});
+
+test('par défaut, les rubriques facultatives ne sont pas cochées', () => {
+  assert.equal(themesParDefaut().length, 10);
+  assert.equal(themesParDefaut().includes('mode'), false);
+});
+
+test('le résumé des goûts est vide sans like', () => {
+  assert.equal(resumeGouts([]), '');
+  assert.match(resumeGouts(basculerLike([], '2026-12-30', section('tech', 'Nvidia'), '2026-12-30')), /IT & IA : Nvidia/);
+});

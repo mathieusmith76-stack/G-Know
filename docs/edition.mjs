@@ -10,6 +10,9 @@ export const RUBRIQUES = [
   { id: 'livre', nom: 'Passage de livre', emoji: '📖' },
   { id: 'sport', nom: 'Sport', emoji: '🏅' },
   { id: 'faits-divers', nom: 'Fait divers', emoji: '🔎' },
+  { id: 'mode', nom: 'Mode', emoji: '👗', facultative: true },
+  { id: 'nourriture', nom: 'Nourriture', emoji: '🍽️', facultative: true },
+  { id: 'entreprises', nom: 'Entreprises', emoji: '🏢', facultative: true },
   { id: 'question', nom: 'Question ouverte', emoji: '🤔' },
 ];
 
@@ -43,6 +46,6 @@ export function verifierEdition(edition) {
       erreurs.push(`${id} : source https manquante`);
     }
   }
-  for (const r of RUBRIQUES) if (!vues.has(r.id)) erreurs.push(`rubrique manquante : ${r.id}`);
+  for (const r of RUBRIQUES) if (!r.facultative && !vues.has(r.id)) erreurs.push(`rubrique manquante : ${r.id}`);
   return erreurs;
 }

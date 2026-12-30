@@ -1,0 +1,62 @@
+// Likes, rappels et thèmes suivis. Tout reste sur l'appareil ; ces fonctions ne touchent pas à la page.
+import { RUBRIQUES } from './edition.mjs';
+
+export const DELAI_RAPPEL = 2; // jours avant qu'un like revienne
+export const RAPPELS_MAX = 2;
+
+const connus = new Set(RUBRIQUES.map((r) => r.id));
+
+export const themesParDefaut = () => RUBRIQUES.filter((r) => !r.facultative).map((r) => r.id);
+
+// Lit ce qui est enregistré ; une donnée abîmée donne un état vide plutôt qu'une page cassée.
+export function lireEtat(brut) {
+  let d = null;
+  try {
+    d = JSON.parse(brut);
+  } catch {
+    /* rien d'enregistré ou illisible */
+  }
+  const likes = Array.isArray(d?.likes)
+    ? d.likes.filter((l) => typeof l?.cle === 'string' && connus.has(l.rubrique) && typeof l.titre === 'string')
+    : [];
+  const themes = Array.isArray(d?.themes) ? d.themes.filter((t) => connus.has(t)) : [];
+  return { likes, themes: themes.length ? themes : null };
+}
+
+// La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
+export const cle = (date, section) => `${date}|${section.id}|${section.titre}`;
+
+export const estAime = (likes, date, section) => likes.some((l) => l.cle === cle(date, section));
+
+export function basculerLike(likes, date, section, aujourdHui) {
+  const k = cle(date, section);
+  if (likes.some((l) => l.cle === k)) return likes.filter((l) => l.cle !== k);
+  const { id, titre, texte, source } = section;
+  return [...likes, { cle: k, rubrique: id, titre, texte, source, date, ajoute: aujourdHui }];
+}
+
+// Favoris regroupés dans l'ordre des rubriques, les plus récents d'abord.
+export function parTheme(likes) {
+  return RUBRIQUES.map((rubrique) => ({
+    rubrique,
+    likes: likes.filter((l) => l.rubrique === rubrique.id).reverse(),
+  })).filter((g) => g.likes.length);
+}
+
+const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
+
+// Quelques likes assez anciens, qui tournent d'un jour à l'autre.
+export function aRevoir(likes, aujourdHui) {
+  const jour = numeroDuJour(aujourdHui);
+  const mûrs = likes.filter((l) => jour - numeroDuJour(l.ajoute) >= DELAI_RAPPEL);
+  const n = Math.min(RAPPELS_MAX, mûrs.length);
+  return Array.from({ length: n }, (_, i) => mûrs[(jour * RAPPELS_MAX + i) % mûrs.length]);
+}
+
+// Texte à copier dans gouts.md pour orienter les prochaines éditions.
+export function resumeGouts(likes) {
+  const lignes = parTheme(likes).map(
+    ({ rubrique, likes: l }) => `- ${rubrique.nom} : ${l.slice(0, 8).map((x) => x.titre).join(' ; ')}`,
+  );
+  return lignes.length ? `# Ce que j'ai aimé\n\n${lignes.join('\n')}\n` : '';
+}

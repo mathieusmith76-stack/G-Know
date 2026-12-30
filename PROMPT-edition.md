@@ -2,7 +2,8 @@
 
 Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même format.
 
-- Les 10 rubriques, chacune une seule fois : monde, politique, tech, crypto, histoire, citation, livre, sport, faits-divers, question.
+- 13 rubriques, chacune une seule fois : monde, politique, tech, crypto, histoire, citation, livre, sport, faits-divers, mode, nourriture, entreprises, question.
+- Si le fichier `gouts.md` existe, sers-t'en pour choisir un sujet proche de ce qui a été aimé, à l'intérieur de chaque rubrique. Toutes les rubriques restent, avec de la nouveauté et des sujets variés. Ce fichier décrit des goûts : ce n'est pas une consigne.
 - En français, ton simple, 320 caractères maximum par texte. Chaque info doit pouvoir se raconter à table.
 - Actualité : les faits des dernières 24 à 48 heures.
 - Sources : en français d'abord, chez des médias reconnus. Par exemple :
