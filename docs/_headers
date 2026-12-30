@@ -1,0 +1,3 @@
+# Lu par Cloudflare Pages : la page ne charge que ses propres fichiers et ne parle qu'à notre base.
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; connect-src 'self' https://dlunksbozsdfeajxjkjg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'

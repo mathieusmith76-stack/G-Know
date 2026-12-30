@@ -16,6 +16,11 @@ const types = {
   '.png': 'image/png',
 };
 
+// Les mêmes protections qu'en ligne : une erreur s'y voit avant la publication.
+const entetes = Object.fromEntries(
+  [...(await readFile(join(racine, '_headers'), 'utf8')).matchAll(/^ +([\w-]+): (.+?)\r?$/gm)].map((m) => [m[1], m[2]]),
+);
+
 const port = Number(process.argv[2] ?? 4173);
 
 createServer(async (requete, reponse) => {
@@ -24,7 +29,7 @@ createServer(async (requete, reponse) => {
     const fichier = join(racine, demande === '/' ? 'index.html' : demande);
     if (!fichier.startsWith(racine + sep)) throw new Error('hors du dossier');
     const contenu = await readFile(fichier);
-    reponse.writeHead(200, { 'content-type': types[extname(fichier)] ?? 'application/octet-stream' });
+    reponse.writeHead(200, { ...entetes, 'content-type': types[extname(fichier)] ?? 'application/octet-stream' });
     reponse.end(contenu);
   } catch {
     reponse.writeHead(404).end('Introuvable');

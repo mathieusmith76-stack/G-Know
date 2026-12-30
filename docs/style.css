@@ -95,7 +95,7 @@ nav a {
 .pied { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
 /* Comme le cœur : zone tactile large, sans agrandir la carte. */
 .partager { display: flex; align-items: center; gap: .3rem; flex: none; min-height: 2.5rem; margin: -.6rem -.5rem -.6rem auto; padding: 0 .5rem; border: 0; background: transparent; color: var(--doux); font-size: .74rem; }
-.source { color: var(--accent); font-size: .74rem; }
+.source { margin: -.5rem 0; padding: .5rem 0; color: var(--accent); font-size: .74rem; }
 .monde { --teinte: #2f80ed; }
 .politique { --teinte: #8e5bd0; }
 .tech { --teinte: #00a39a; }
@@ -250,7 +250,7 @@ textarea.saisie { font-size: 1rem; }
 .boutons button { flex: 1; min-height: 2.75rem; }
 /* Les étoiles s'étalent vers la liste des sujets, sans trop s'écarter sur un grand écran. */
 .etoiles { display: flex; flex: 0 1 13rem; justify-content: space-between; margin-right: .3rem; }
-.etoile { min-width: 1.9rem; min-height: 3rem; padding: 0; border: 0; background: transparent; color: #d99a1c; font-size: 1.85rem; line-height: 1; }
+.etoile { min-width: 1.9rem; min-height: 3rem; padding: 0; border: 0; background: transparent; color: #c08410; font-size: 1.85rem; line-height: 1; }
 .principal:disabled { opacity: .45; }
 .types { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .types label { display: flex; align-items: center; gap: .4rem; min-height: 2.4rem; }
