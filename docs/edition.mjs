@@ -41,7 +41,7 @@ export const RUBRIQUES = [
     ['voyage', 'Voyage', '🏝️', 'Art de vivre'],
     ['automobile', 'Automobile', '🚗', 'Art de vivre'],
     ['bien-etre', 'Bien-être', '🧘', 'Art de vivre'],
-  ].map(([id, nom, emoji, groupe]) => ({ id, nom, emoji, groupe, facultative: true })),
+  ].map(([id, nom, emoji, groupe]) => ({ id, nom, emoji, groupe })),
   { id: 'question', nom: 'Question à te poser', emoji: '🤔', groupe: 'Réflexion' },
 ];
 
@@ -58,7 +58,23 @@ export function lienSur(url) {
   }
 }
 
-export function verifierEdition(edition) {
+// Un sujet par famille et par jour, en tournant entre les thèmes suivis ; la question revient chaque jour.
+export function themesDuJour(suivis, date) {
+  const jour = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
+  const familles = new Map();
+  for (const r of RUBRIQUES) {
+    if (r.id === 'question' || !suivis.includes(r.id)) continue;
+    if (!familles.has(r.groupe)) familles.set(r.groupe, []);
+    familles.get(r.groupe).push(r.id);
+  }
+  return [...[...familles.values()].map((ids) => ids[jour % ids.length]), 'question'];
+}
+
+// Les identifiants listés dans themes-suivis.md, un par ligne commençant par « - ».
+export const lireSuivis = (texte) => [...texte.matchAll(/^- (\S+)\s*$/gm)].map((m) => m[1]);
+
+// « attendues » : les rubriques que l'édition doit contenir, ni plus ni moins.
+export function verifierEdition(edition, attendues) {
   const erreurs = [];
   if (!/^\d{4}-\d{2}-\d{2}$/.test(edition?.date ?? '')) erreurs.push('date absente ou mal formée (AAAA-MM-JJ)');
   const sections = Array.isArray(edition?.sections) ? edition.sections : [];
@@ -75,6 +91,7 @@ export function verifierEdition(edition) {
       erreurs.push(`${id} : source https manquante`);
     }
   }
-  for (const r of RUBRIQUES) if (!r.facultative && !vues.has(r.id)) erreurs.push(`rubrique manquante : ${r.id}`);
+  for (const id of attendues ?? ['question']) if (!vues.has(id)) erreurs.push(`rubrique manquante : ${id}`);
+  if (attendues) for (const id of vues) if (!attendues.includes(id)) erreurs.push(`rubrique en trop : ${id}`);
   return erreurs;
 }

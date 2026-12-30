@@ -6,7 +6,8 @@ export const RAPPELS_MAX = 2;
 
 const connus = new Set(RUBRIQUES.map((r) => r.id));
 
-export const themesParDefaut = () => RUBRIQUES.filter((r) => !r.facultative).map((r) => r.id);
+// Tout est coché au départ : avec un seul thème par famille et par jour, en cacher viderait des familles.
+export const themesParDefaut = () => RUBRIQUES.map((r) => r.id);
 
 // Pour les listes à cocher : « Économie » se range à E, pas après Z.
 export const parOrdreAlphabetique = () => [...RUBRIQUES].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));

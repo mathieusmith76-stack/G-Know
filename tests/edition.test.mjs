@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { TEXTE_MAX, lienSur, verifierEdition } from '../docs/edition.mjs';
+import { TEXTE_MAX, lienSur, lireSuivis, themesDuJour, verifierEdition } from '../docs/edition.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
 
@@ -9,10 +9,28 @@ test("l'édition livrée est valide", () => {
   assert.deepEqual(verifierEdition(lire()), []);
 });
 
-test('une rubrique manquante est signalée', () => {
+test('la question est obligatoire', () => {
   const e = lire();
-  e.sections = e.sections.filter((s) => s.id !== 'sport');
-  assert.deepEqual(verifierEdition(e), ['rubrique manquante : sport']);
+  e.sections = e.sections.filter((s) => s.id !== 'question');
+  assert.deepEqual(verifierEdition(e), ['rubrique manquante : question']);
+});
+
+test('une édition doit suivre les rubriques du jour, sans rien en trop', () => {
+  const e = lire();
+  const presentes = e.sections.map((s) => s.id);
+  assert.deepEqual(verifierEdition(e, presentes), []);
+  assert.deepEqual(verifierEdition(e, [...presentes, 'mode']), ['rubrique manquante : mode']);
+  assert.deepEqual(verifierEdition(e, presentes.filter((id) => id !== 'monde')), ['rubrique en trop : monde']);
+});
+
+test('un thème par famille, à tour de rôle, et la question chaque jour', () => {
+  const suivis = ['monde', 'sport', 'tech', 'question'];
+  const lundi = themesDuJour(suivis, '2027-01-04');
+  const mardi = themesDuJour(suivis, '2027-01-05');
+  assert.equal(lundi.length, 3);
+  assert.equal(lundi.at(-1), 'question');
+  assert.deepEqual([lundi[0], mardi[0]].sort(), ['monde', 'sport']);
+  assert.deepEqual(lireSuivis('# titre\n- monde\r\n- sport\n'), ['monde', 'sport']);
 });
 
 test('un texte trop long est signalé', () => {

@@ -43,9 +43,8 @@ test('des données abîmées donnent un état vide', () => {
   }
 });
 
-test('par défaut, les rubriques facultatives ne sont pas cochées', () => {
-  assert.equal(themesParDefaut().length, 10);
-  assert.equal(themesParDefaut().includes('mode'), false);
+test('par défaut, tout est coché', () => {
+  assert.equal(themesParDefaut().length, RUBRIQUES.length);
 });
 
 test('les thèmes sont proposés par ordre alphabétique, accents compris', () => {

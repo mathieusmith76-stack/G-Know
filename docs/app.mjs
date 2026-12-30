@@ -1,5 +1,5 @@
 import { RUBRIQUES, lienSur } from './edition.mjs';
-import { aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { aRevoir, basculerLike, cle, estAime, lireEtat, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -89,26 +89,26 @@ function afficherJour() {
 
   if (!etat.themes) page.append(choixThemes(true));
 
-  for (const rubrique of RUBRIQUES) {
+  // Rangé par famille ; la question ferme la page.
+  const ordre = parGroupes().flatMap((g) => g.rubriques).sort((a, b) => (a.id === 'question') - (b.id === 'question'));
+  let affiches = 0;
+  for (const rubrique of ordre) {
     if (!themes().includes(rubrique.id)) continue;
     const s = edition.sections.find((x) => x.id === rubrique.id);
     if (!s) continue;
-    const lien = el('a', '', `${rubrique.emoji} ${rubrique.nom}`);
-    lien.href = `#${rubrique.id}`;
-    sommaire.append(lien);
-    const article = carte(s, edition.date);
+    // Un seul raccourci par famille, même si une édition en contient plusieurs sujets.
+    const famille = rubrique.id === 'question' ? '🤔 Question' : rubrique.groupe;
+    if (![...sommaire.children].some((a) => a.textContent === famille)) {
+      const lien = el('a', '', famille);
+      lien.href = `#${rubrique.id}`;
+      sommaire.append(lien);
+    }
+    const article = carte(s, edition.date, `${rubrique.groupe} · ${rubrique.emoji} ${rubrique.nom}`);
     article.id = rubrique.id;
     page.append(article);
+    affiches += 1;
   }
-
-  const sansContenu = parOrdreAlphabetique().filter(
-    (r) => themes().includes(r.id) && !edition.sections.some((s) => s.id === r.id),
-  );
-  if (sansContenu.length) {
-    const noms = sansContenu.map((r) => r.nom);
-    const reste = noms.length > 5 ? ` et ${noms.length - 5} autres` : '';
-    page.append(el('p', 'vide', `Pas encore de contenu pour : ${noms.slice(0, 5).join(', ')}${reste}.`));
-  }
+  if (!affiches) page.append(el('p', 'vide', 'Rien aujourd’hui pour tes thèmes. Ajoutes-en dans Réglages.'));
 
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
   const duJour = new Set(edition.sections.map((s) => cle(edition.date, s)));
@@ -194,7 +194,7 @@ function choixThemes(premiereFois) {
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
   const valider = el('button', 'principal', premiereFois ? 'C’est parti' : 'Enregistrer');
-  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Tous les thèmes ne sont pas encore rédigés chaque matin : demande à Claude d’ajouter ceux qui te manquent.');
+  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Chaque matin, tu reçois un sujet par famille, à tour de rôle entre ses thèmes.');
   bloc.append(aide, liste, valider, message);
 
   bloc.addEventListener('submit', (e) => {

@@ -1,7 +1,16 @@
-# Rubriques rédigées en plus des 10 de base
+# Thèmes suivis
 
-Chaque ligne ajoute du travail, donc de la consommation, à la tâche du matin.
+Chaque matin, un seul thème par famille est rédigé, à tour de rôle. La « question à te poser » revient tous les jours.
 
+- monde
+- politique
+- tech
+- crypto
+- histoire
+- citation
+- livre
+- sport
+- faits-divers
 - societe
 - economie
 - entreprises
