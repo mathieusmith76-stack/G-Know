@@ -63,6 +63,8 @@ nav a {
 .carte p:not(.rubrique) { font-size: .93rem; line-height: 1.42; }
 .styles { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: .25rem; }
 .styles label { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+.barre { position: sticky; bottom: 0; display: flex; align-items: center; gap: .75rem; padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); background: var(--carte); }
+.barre .message { margin: 0; font-weight: 600; }
 .pastille { width: 1.2rem; height: 1.2rem; border: 1px solid var(--doux, #888); border-radius: 50%; background: var(--fond); }
 .pastille:not([data-style]) { background: linear-gradient(90deg, #f6f2ea 50%, #0f1421 50%); }
 .bloc .vide, .bloc > p { font-size: .9rem; }

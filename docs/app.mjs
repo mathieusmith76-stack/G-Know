@@ -211,10 +211,10 @@ function choixThemes(premiereFois) {
   liste.append(...parGroupes().sort(alphabetique((g) => groupe(g.nom))).map(famille));
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
-  const valider = el('button', 'principal', t('partir'));
-  bloc.append(el('p', 'vide', t('aide')), liste);
-  if (premiereFois) bloc.append(valider);
-  bloc.append(message);
+  // Le bouton et sa confirmation restent en bas de l'écran tant qu'on parcourt les thèmes.
+  const barre = el('div', 'barre');
+  barre.append(el('button', 'principal', premiereFois ? t('partir') : t('enregistrer')), message);
+  bloc.append(el('p', 'vide', t('aide')), liste, barre);
 
   const garder = () => {
     const choisis = [...liste.querySelectorAll('.choix input:checked')].map((c) => c.value);
