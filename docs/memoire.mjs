@@ -8,6 +8,9 @@ const connus = new Set(RUBRIQUES.map((r) => r.id));
 
 export const themesParDefaut = () => RUBRIQUES.filter((r) => !r.facultative).map((r) => r.id);
 
+// Pour les listes à cocher : « Économie » se range à E, pas après Z.
+export const parOrdreAlphabetique = () => [...RUBRIQUES].sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+
 // Lit ce qui est enregistré ; une donnée abîmée donne un état vide plutôt qu'une page cassée.
 export function lireEtat(brut) {
   let d = null;

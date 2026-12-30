@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aRevoir, basculerLike, estAime, lireEtat, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
+import { readFileSync } from 'node:fs';
+import { RUBRIQUES } from '../docs/edition.mjs';
+import { aRevoir, basculerLike, estAime, lireEtat, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from '../docs/memoire.mjs';
 
 const section = (id, titre = 'Titre') => ({ id, titre, texte: 'Texte', source: { nom: 'S', url: 'https://exemple.fr' } });
 
@@ -44,6 +46,20 @@ test('des données abîmées donnent un état vide', () => {
 test('par défaut, les rubriques facultatives ne sont pas cochées', () => {
   assert.equal(themesParDefaut().length, 10);
   assert.equal(themesParDefaut().includes('mode'), false);
+});
+
+test('les thèmes sont proposés par ordre alphabétique, accents compris', () => {
+  const noms = parOrdreAlphabetique().map((r) => r.nom);
+  assert.ok(noms.indexOf('Économie') < noms.indexOf('Histoire'));
+  assert.ok(noms.indexOf('Danse') < noms.indexOf('Économie'));
+  assert.equal(noms.at(-1), 'Voyage');
+});
+
+test('chaque rubrique a un identifiant unique, et les rubriques suivies existent', () => {
+  const ids = RUBRIQUES.map((r) => r.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const suivies = readFileSync(new URL('../themes-suivis.md', import.meta.url), 'utf8').match(/^- .+$/gm);
+  for (const ligne of suivies) assert.ok(ids.includes(ligne.slice(2).trim()), ligne);
 });
 
 test('le résumé des goûts est vide sans like', () => {

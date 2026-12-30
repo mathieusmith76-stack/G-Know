@@ -1,5 +1,5 @@
 import { RUBRIQUES, lienSur } from './edition.mjs';
-import { aRevoir, basculerLike, cle, estAime,lireEtat, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
+import { aRevoir, basculerLike, cle, estAime, lireEtat, parOrdreAlphabetique, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
@@ -101,6 +101,13 @@ function afficherJour() {
     page.append(article);
   }
 
+  const sansContenu = parOrdreAlphabetique().filter(
+    (r) => themes().includes(r.id) && !edition.sections.some((s) => s.id === r.id),
+  );
+  if (sansContenu.length) {
+    page.append(el('p', 'vide', `Pas encore de contenu pour : ${sansContenu.map((r) => r.nom).join(', ')}.`));
+  }
+
   // Ce qui est déjà dans l'édition affichée n'a pas besoin d'être rappelé.
   const duJour = new Set(edition.sections.map((s) => cle(edition.date, s)));
   const rappels = aRevoir(etat.likes.filter((l) => !duJour.has(l.cle)), aujourdHui());
@@ -135,7 +142,7 @@ function choixThemes(premiereFois) {
   if (premiereFois) bloc.append(el('p', '', 'Tu pourras les changer dans les réglages.'));
 
   const liste = el('div', 'choix');
-  for (const rubrique of RUBRIQUES) {
+  for (const rubrique of parOrdreAlphabetique()) {
     const etiquette = el('label');
     const caseACocher = el('input');
     caseACocher.type = 'checkbox';
@@ -147,7 +154,8 @@ function choixThemes(premiereFois) {
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
   const valider = el('button', 'principal', premiereFois ? 'C’est parti' : 'Enregistrer');
-  bloc.append(liste, valider, message);
+  const aide = el('p', 'vide', 'Tous les thèmes ne sont pas encore rédigés chaque matin. S’il manque du contenu pour l’un d’eux, demande à Claude de l’ajouter.');
+  bloc.append(aide, liste, valider, message);
 
   bloc.addEventListener('submit', (e) => {
     e.preventDefault();
