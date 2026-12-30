@@ -162,6 +162,20 @@ main.de-gauche > * { animation: de-gauche .22s ease-out; }
 @keyframes de-gauche { from { transform: translateX(-3rem); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
 #quiz, #favoris, #reglages { padding-top: .5rem; }
+/* Inscription et groupes. */
+.champ { display: flex; flex-direction: column; gap: .25rem; margin: .6rem 0; font-size: .9rem; font-weight: 600; }
+input[type="text"] { width: 100%; padding: .65rem .7rem; border: 1px solid color-mix(in srgb, var(--doux) 40%, transparent); border-radius: .7rem; background: var(--fond); color: var(--texte); font: 400 1rem/1.3 system-ui, sans-serif; }
+.secondaire { padding: .5rem 1rem; border: 1px solid var(--accent); border-radius: .7rem; background: transparent; color: var(--accent); }
+.discret { padding: .4rem 0; border: 0; background: transparent; color: var(--doux); font-size: .8rem; text-decoration: underline; }
+.groupes h3 { margin: .6rem 0 .3rem; font: 700 1rem/1.3 Georgia, serif; }
+.classement { margin: .2rem 0; padding: 0; list-style: none; counter-reset: rang; }
+.classement li { display: grid; grid-template-columns: 1.4rem 1fr 2.5rem 4rem; align-items: center; gap: .4rem; padding: .35rem .4rem; border-radius: .5rem; counter-increment: rang; overflow-wrap: anywhere; }
+.classement li::before { content: counter(rang); color: var(--doux); }
+.classement li.moi { background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }
+.classement li > :not(:first-child) { text-align: right; }
+.rejoindre { display: flex; gap: .5rem; margin: .7rem 0 .5rem; }
+.rejoindre input { flex: 1; min-width: 0; text-transform: uppercase; }
+.rejoindre input::placeholder { text-transform: none; }
 /* Quiz : quatre réponses larges, faciles à toucher. */
 .reponses { display: grid; gap: .5rem; margin: .7rem 0; }
 .reponse { min-height: 2.9rem; padding: .6rem .8rem; border: 1px solid color-mix(in srgb, var(--doux) 35%, transparent); border-radius: .7rem; background: var(--fond); color: var(--texte); text-align: left; }

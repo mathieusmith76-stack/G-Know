@@ -1,3 +1,4 @@
+import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
@@ -36,7 +37,9 @@ let etat = avecGraine(lireEtat(lireStockage()));
 let edition = null;
 // L'info désignée par un lien partagé, s'il y en a une.
 const partage = lirePartage(location.search);
-let vue = 'jour';
+// Le code d'un groupe, quand on arrive par une invitation.
+let groupeRecu = /^[A-Za-z0-9]{6}$/.exec(new URLSearchParams(location.search).get('groupe') ?? '')?.[0].toUpperCase() ?? '';
+let vue = groupeRecu ? 'quiz' : 'jour';
 
 const t = (nom) => TEXTES[etat.langue][nom];
 const theme = (rubrique) => nomTheme(rubrique, etat.langue);
@@ -56,6 +59,183 @@ function enregistrer() {
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const aujourdHui = () => iso(new Date());
 const jour = (date, options) => new Date(`${date}T12:00:00`).toLocaleDateString(t('locale'), options);
+
+// Les envois à la base se suivent, pour ne pas inscrire deux fois. Sans réseau, on réessaiera.
+let file = Promise.resolve();
+function synchro() {
+  file = file
+    .then(async () => {
+      const avant = etat.profil;
+      if (!avant) return false;
+      const apres = await synchroniser(avant, etat.quiz);
+      // Pendant l'attente, le profil a pu changer (transfert, suppression).
+      if (etat.profil?.jeton !== avant.jeton) return false;
+      if (!apres) {
+        oublierProfil();
+        return false;
+      }
+      etat = { ...etat, profil: apres };
+      enregistrer();
+      return true;
+    })
+    .catch((erreur) => {
+      console.warn('Base injoignable', erreur);
+      return false;
+    });
+  return file;
+}
+
+function oublierProfil() {
+  const { profil, ...reste } = etat;
+  etat = reste;
+  groupes = null;
+  enregistrer();
+  montrer('jour');
+}
+
+// Première ouverture : on demande le prénom et le nom avant d'aller plus loin.
+function afficherInscription() {
+  for (const s of ['#onglets', '#sommaire', '#quiz', '#favoris', '#reglages', '#fin']) $(s).hidden = true;
+  const page = $('#page');
+  page.hidden = false;
+  if (page.querySelector('.inscription')) return; // déjà à l'écran : on garde ce qui est tapé
+
+  const formulaire = el('form', 'bloc inscription');
+  const champ = (libelle, complement) => {
+    const etiquette = el('label', 'champ', libelle);
+    const saisie = el('input');
+    saisie.type = 'text';
+    saisie.required = true;
+    saisie.maxLength = NOM_MAX;
+    saisie.autocomplete = complement;
+    etiquette.append(saisie);
+    formulaire.append(etiquette);
+    return saisie;
+  };
+  formulaire.append(el('h2', '', t('bienvenue')), el('p', '', t('inscriptionAide')));
+  const prenom = champ(t('prenom'), 'given-name');
+  const nom = champ(t('nomFamille'), 'family-name');
+  const dejaUnCode = el('details');
+  dejaUnCode.append(el('summary', '', t('codeDeja')), saisieCode());
+  formulaire.append(el('p', 'vide', t('donnees')), el('button', 'principal', t('continuer')), dejaUnCode);
+  formulaire.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!prenom.value.trim() || !nom.value.trim()) return;
+    etat = { ...etat, profil: nouveauProfil(prenom.value, nom.value) };
+    enregistrer();
+    montrer(groupeRecu ? 'quiz' : 'jour');
+    if (groupeRecu) annoncer(t('invitationRecue'));
+    synchro();
+  });
+  page.replaceChildren(formulaire);
+}
+
+// Le classement des groupes, gardé pour ne pas vider l'écran à chaque réponse.
+let groupes = null;
+let zoneGroupes = null;
+
+const chargerGroupes = async () => {
+  groupes = await appeler('mes_groupes', { p_jeton: etat.profil.jeton, p_jour: edition.date });
+  dessinerGroupes();
+};
+
+const sansReseau = (erreur) => {
+  console.warn('Groupes indisponibles', erreur);
+  if (zoneGroupes) zoneGroupes.message.textContent = t('reseau');
+};
+
+async function actualiserGroupes() {
+  if (!edition) return;
+  try {
+    if (!(await synchro())) throw new Error('base injoignable');
+    await chargerGroupes();
+  } catch (erreur) {
+    sansReseau(erreur);
+  }
+}
+
+// Une action sur un groupe, puis le classement à jour. Rend null si elle a échoué.
+async function agir(fonction, parametres = {}) {
+  zoneGroupes.message.textContent = '';
+  try {
+    if (!(await synchro())) throw new Error('base injoignable');
+    const retour = await appeler(fonction, { p_jeton: etat.profil.jeton, ...parametres });
+    await chargerGroupes();
+    return retour ?? true;
+  } catch (erreur) {
+    sansReseau(erreur);
+    return null;
+  }
+}
+
+function boutonInviter(code) {
+  const b = bouton('secondaire', t('inviter'), async () => {
+    const url = `${new URL('./', location.href).href}?groupe=${code}`;
+    const message = `${t('invitation')} ${code}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'G-Know', text: message, url });
+        return;
+      }
+      await navigator.clipboard.writeText(`${message}\n${url}`);
+      b.textContent = t('copie');
+    } catch (erreur) {
+      if (erreur.name !== 'AbortError') b.textContent = t('partageImpossible');
+    }
+  });
+  return b;
+}
+
+function dessinerGroupes() {
+  if (!zoneGroupes) return;
+  const { liste } = zoneGroupes;
+  liste.replaceChildren();
+  for (const groupeDeJeu of groupes ?? []) {
+    const tete = el('div', 'tete');
+    tete.append(el('h3', '', `${t('groupe')} ${groupeDeJeu.code}`), boutonInviter(groupeDeJeu.code));
+    const rangs = el('ol', 'classement');
+    for (const membre of groupeDeJeu.membres) {
+      const ligne = el('li', membre.moi ? 'moi' : '');
+      ligne.append(el('span', '', membre.nom), el('span', 'vide', membre.jour === null ? '—' : `+${membre.jour}`), el('strong', '', `${membre.total} pts`));
+      rangs.append(ligne);
+    }
+    const quitter = bouton('discret', t('quitter'), () => {
+      if (confirm(t('quitterSur'))) agir('quitter_groupe', { p_code: groupeDeJeu.code });
+    });
+    liste.append(tete, rangs, quitter);
+  }
+  if (groupes?.length) liste.prepend(el('p', 'vide', t('colonnes')));
+}
+
+function blocGroupes() {
+  const bloc = el('section', 'bloc groupes');
+  const liste = el('div');
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  zoneGroupes = { liste, message };
+
+  const formulaire = el('form', 'rejoindre');
+  const code = el('input');
+  code.type = 'text';
+  code.maxLength = 8;
+  code.autocapitalize = 'characters';
+  code.spellcheck = false;
+  code.placeholder = t('codeGroupe');
+  code.setAttribute('aria-label', t('codeGroupe'));
+  code.value = groupeRecu;
+  formulaire.append(code, el('button', 'principal', t('rejoindre')));
+  formulaire.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!code.value.trim()) return;
+    const trouve = await agir('rejoindre_groupe', { p_code: code.value });
+    if (trouve === false) zoneGroupes.message.textContent = t('groupeInconnu');
+    else if (trouve) code.value = groupeRecu = '';
+  });
+
+  bloc.append(el('h2', '', t('entrePotes')), el('p', '', t('entrePotesAide')), liste, formulaire, bouton('secondaire', t('creerGroupe'), () => agir('creer_groupe')), message);
+  dessinerGroupes();
+  return bloc;
+}
 
 const rubriqueDe = (id) => RUBRIQUES.find((r) => r.id === id);
 const themes = () => etat.themes ?? themesParDefaut();
@@ -199,14 +379,14 @@ function afficherQuiz() {
   const enCours = etat.quiz?.date === edition.date ? etat.quiz : null;
   const partie = enCours ?? { date: edition.date, questions: preparerQuiz(edition, etat.likes, etat.graine), reponses: [] };
   if (!partie.questions.length) {
-    page.append(el('p', 'vide', t('pasDeQuiz')));
+    page.append(el('p', 'vide', t('pasDeQuiz')), blocGroupes());
     return;
   }
   const points = etat.scores?.[edition.date];
   const rang = revelee ?? partie.reponses.length;
   // Des points sans partie : elle a été jouée sur un autre appareil.
   if ((!enCours && points !== undefined) || rang >= partie.questions.length) {
-    page.append(bilan(points ?? bonnes(partie), partie.questions.length));
+    page.append(bilan(points ?? bonnes(partie), partie.questions.length), blocGroupes());
     return;
   }
 
@@ -225,6 +405,8 @@ function afficherQuiz() {
       revelee = rang;
       enregistrer();
       afficherQuiz();
+      // Dernière réponse : le score part, et le classement se met à jour.
+      if (etat.quiz.reponses.length === etat.quiz.questions.length) actualiserGroupes();
     });
     if (donnee !== undefined) {
       b.disabled = true;
@@ -250,7 +432,7 @@ function afficherQuiz() {
     });
     article.append(verdict, el('p', 'rappel', vue_.texte), suite);
   }
-  page.append(article);
+  page.append(article, blocGroupes());
 }
 
 function bilan(points, sur) {
@@ -353,6 +535,7 @@ function saisieCode() {
     appliquerLangue();
     montrer('jour');
     annoncer(t('codeImporte'));
+    synchro();
   });
   bloc.append(el('p', '', t('codeColler')), zone, importer, message);
   return bloc;
@@ -404,11 +587,7 @@ function choixTransfert(page) {
 function choixThemes(premiereFois) {
   const bloc = el('form', 'bloc');
   bloc.append(el('h2', '', premiereFois ? t('choisis') : t('mesThemes')));
-  if (premiereFois) {
-    const dejaUnCode = el('details');
-    dejaUnCode.append(el('summary', '', t('codeDeja')), saisieCode());
-    bloc.append(el('p', '', t('plusTard')), dejaUnCode);
-  }
+  if (premiereFois) bloc.append(el('p', '', t('plusTard')));
 
   const liste = el('div', 'familles');
   liste.append(...parGroupes().sort(alphabetique((g) => groupe(g.nom))).map(famille));
@@ -569,11 +748,30 @@ function afficherReglages() {
   } else {
     gouts.append(el('p', 'vide', t('aimeQuelques')));
   }
-  volets.append(gouts);
+  volets.append(gouts, choixDonnees());
+}
+
+function choixDonnees() {
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const supprimer = bouton('secondaire', t('supprimer'), async () => {
+    if (!confirm(t('supprimerSur'))) return;
+    try {
+      await appeler('supprimer_moi', { p_jeton: etat.profil.jeton });
+      oublierProfil();
+    } catch (erreur) {
+      console.warn('Suppression impossible', erreur);
+      message.textContent = t('reseau');
+    }
+  });
+  return volet(t('mesDonnees'), el('p', '', `${etat.profil.prenom} ${etat.profil.nom}`), el('p', '', t('donnees')), supprimer, message);
 }
 
 function montrer(nom) {
   vue = nom;
+  if (!etat.profil) return afficherInscription();
+  $('#onglets').hidden = false;
+  $('#page .inscription')?.remove(); // le formulaire rempli ne doit pas resservir
   if (nom !== 'quiz') revelee = null;
   for (const b of document.querySelectorAll('#onglets button')) b.setAttribute('aria-current', String(b.dataset.vue === nom));
   $('#sommaire').hidden = nom !== 'jour';
@@ -583,7 +781,10 @@ function montrer(nom) {
   $('#favoris').hidden = nom !== 'favoris';
   $('#reglages').hidden = nom !== 'reglages';
   if (nom === 'jour') afficherJour();
-  if (nom === 'quiz') afficherQuiz();
+  if (nom === 'quiz') {
+    afficherQuiz();
+    actualiserGroupes();
+  }
   if (nom === 'favoris') afficherFavoris();
   if (nom === 'reglages') afficherReglages();
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -614,7 +815,7 @@ document.addEventListener(
   (e) => {
     const { clientX: x, clientY: y } = e.touches[0];
     // La rangée des rubriques et les zones de texte gardent leur geste ; les bords servent au « retour » du téléphone.
-    const reserve = e.touches.length > 1 || e.target.closest('#sommaire, textarea') || x < 24 || x > window.innerWidth - 24;
+    const reserve = !etat.profil || e.touches.length > 1 || e.target.closest('#sommaire, textarea, input') || x < 24 || x > window.innerWidth - 24;
     depart = reserve ? null : { x, y, heure: e.timeStamp };
   },
   { passive: true },
@@ -677,12 +878,18 @@ async function chargerEdition() {
 }
 
 await chargerEdition();
+synchro();
 
 // Installée, l'appli reste ouverte des jours : au retour, on va chercher l'édition du matin.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && (horsLigne || edition?.date !== aujourdHui())) chargerEdition();
+  if (document.visibilityState !== 'visible') return;
+  synchro();
+  if (horsLigne || edition?.date !== aujourdHui()) chargerEdition();
 });
-window.addEventListener('online', chargerEdition);
+window.addEventListener('online', () => {
+  synchro();
+  chargerEdition();
+});
 
 // Pas sur « localhost », où d'autres projets partagent la même adresse ; 127.0.0.1 permet de tester.
 if (location.hostname !== 'localhost') {
