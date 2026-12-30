@@ -5,182 +5,210 @@
       "id": "sport",
       "titre": "Shiffrin : et de 111 !",
       "texte": "L'Américaine Mikaela Shiffrin a remporté mardi le slalom de Gosau, en Autriche : sa 111e victoire en Coupe du monde de ski, un record. Sa compatriote Paula Moltzan finit 2e. La première Française, Caitlin McFarlane, est 9e.",
+      "plus": "Déjà en tête après la première manche, elle a devancé Moltzan de 66 centièmes. C'est son 74e succès en slalom et le premier de sa saison, au lendemain d'un géant qu'elle n'avait pas terminé. Prochain rendez-vous à Flachau, en Autriche, les 4 et 5 janvier.",
       "source": {
         "nom": "Sud Radio",
         "url": "https://www.sudradio.fr/sport-rugby/sport/ski-mikaela-shiffrin-retrouve-la-victoire-a-gosau"
       },
       "en": {
         "titre": "Shiffrin makes it 111!",
-        "texte": "American skier Mikaela Shiffrin won Tuesday's slalom in Gosau, Austria: her 111th World Cup win, a record. Her teammate Paula Moltzan came 2nd. The best French skier, Caitlin McFarlane, finished 9th."
+        "texte": "American skier Mikaela Shiffrin won Tuesday's slalom in Gosau, Austria: her 111th World Cup win, a record. Her teammate Paula Moltzan came 2nd. The best French skier, Caitlin McFarlane, finished 9th.",
+        "plus": "Already leading after the first run, she beat Moltzan by 0.66 seconds. It is her 74th slalom win and her first of the season, a day after a giant slalom she did not finish. Next stop: Flachau, Austria, on 4 and 5 January."
       }
     },
     {
       "id": "politique",
       "titre": "L'Assemblée piratée",
       "texte": "Dans la nuit de mardi à mercredi, des pirates ont pris la main sur le site de l'Assemblée nationale, qui affichait « Defaced by 0xRuby » avant d'être mis hors ligne. Aucune fuite de données n'a été confirmée.",
+      "plus": "Il s'agit d'un « défaçage » : un pirate exploite une faille pour modifier l'apparence d'une page, un peu comme un graffiti numérique. Le site elections-legislatives.fr a subi la même attaque. Selon le site spécialisé FrenchBreaches, le même pirate serait aussi à l'origine d'une récente intrusion aux Finances publiques.",
       "source": {
         "nom": "Sud Radio (AFP)",
         "url": "https://www.sudradio.fr/societe/le-site-de-lassemblee-nationale-debranche-apres-une-cyberattaque"
       },
       "en": {
         "titre": "French National Assembly hacked",
-        "texte": "Overnight from Tuesday to Wednesday, hackers took over the website of France's National Assembly, which showed “Defaced by 0xRuby” before being taken offline. No data leak has been confirmed."
+        "texte": "Overnight from Tuesday to Wednesday, hackers took over the website of France's National Assembly, which showed “Defaced by 0xRuby” before being taken offline. No data leak has been confirmed.",
+        "plus": "This is a “defacement”: a hacker exploits a flaw to change how a page looks, a bit like digital graffiti. The website elections-legislatives.fr suffered the same attack. According to the specialist site FrenchBreaches, the same hacker may also be behind a recent intrusion at the French tax administration."
       }
     },
     {
       "id": "sciences",
       "titre": "Un géant plus vieux que l’Himalaya",
       "texte": "Des géologues ont reconstitué une chaîne de montagnes disparue, formée il y a environ 600 millions d’années : plus de 6 000 km de long, des sommets proches de ceux de l’Himalaya. Ce serait peut-être la plus imposante de l’histoire de la Terre.",
+      "plus": "Appelée orogène est-africain, elle s'est élevée lors de l'assemblage du supercontinent Gondwana. Pour l'estimer, les chercheurs ont analysé des calcaires marins : en s'érodant, les montagnes modifient la chimie de l'océan. Les nutriments ainsi apportés auraient favorisé l'évolution des premiers animaux.",
       "source": {
         "nom": "Futura",
         "url": "https://www.futura-sciences.com/planete/actualites/geologie-geologues-retrouvent-traces-chaine-montagnes-plus-grande-himalaya-reconstituent-ce-pourrait-etre-plus-imposante-histoire-terre-140575/"
       },
       "en": {
         "titre": "A giant older than the Himalayas",
-        "texte": "Geologists have pieced together a vanished mountain range formed about 600 million years ago: over 6,000 km long, with peaks close to Himalayan heights. It may have been the mightiest in Earth’s history."
+        "texte": "Geologists have pieced together a vanished mountain range formed about 600 million years ago: over 6,000 km long, with peaks close to Himalayan heights. It may have been the mightiest in Earth’s history.",
+        "plus": "Known as the East African Orogen, it rose as the supercontinent Gondwana was coming together. To gauge its size, researchers analysed marine limestones: as mountains erode, they change the chemistry of the ocean. The nutrients released may have helped the first animals evolve."
       }
     },
     {
       "id": "sante",
       "titre": "La solitude pèse sur le cœur",
       "texte": "Une étude canadienne, relayée le 29 décembre, associe la solitude à un risque plus élevé de maladies cardiovasculaires, et l'isolement à plus d'AVC. Ses auteurs veulent que les soins en tiennent compte.",
+      "plus": "L'étude est parue dans le Canadian Journal of Cardiology. Elle distingue deux situations : la solitude, liée aux maladies du cœur et des vaisseaux, et l'isolement social, associé à un risque accru d'accident vasculaire cérébral. Les chercheurs plaident pour des soins cardiaques centrés sur la personne.",
       "source": {
         "nom": "franceinfo",
         "url": "https://www.franceinfo.fr/sante/la-solitude-est-mauvaise-pour-la-sante-cardiovasculaire_8348657.html"
       },
       "en": {
         "titre": "Loneliness weighs on the heart",
-        "texte": "A Canadian study, reported on 29 December, links loneliness to a higher risk of cardiovascular disease, and isolation to more strokes. Its authors want medical care to take this into account."
+        "texte": "A Canadian study, reported on 29 December, links loneliness to a higher risk of cardiovascular disease, and isolation to more strokes. Its authors want medical care to take this into account.",
+        "plus": "The study was published in the Canadian Journal of Cardiology. It separates two situations: loneliness, linked to heart and blood vessel disease, and social isolation, associated with a higher risk of stroke. The researchers argue for heart care centred on the person."
       }
     },
     {
       "id": "entreprises",
       "titre": "Ardian s'offre du réseau belge",
       "texte": "Le fonds d'investissement français Ardian va racheter 56,8 % de Wyre, un réseau internet à haut débit en Belgique. Le vendeur, le groupe Liberty Global, doit en tirer 711 millions d'euros.",
+      "plus": "L'accord a été annoncé mardi 29 décembre. Wyre était une coentreprise belge dans laquelle Liberty Global détenait la majorité : c'est toute cette participation qui passe à Ardian, un fonds de capital-investissement, c'est-à-dire spécialisé dans les entreprises non cotées en Bourse.",
       "source": {
         "nom": "Boursorama (Reuters)",
         "url": "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-9e1cfac414248d6bef533eaf71c1c062"
       },
       "en": {
         "titre": "Ardian buys into a Belgian network",
-        "texte": "French investment fund Ardian is to buy 56.8% of Wyre, a high-speed internet network in Belgium. The seller, Liberty Global, is set to receive 711 million euros."
+        "texte": "French investment fund Ardian is to buy 56.8% of Wyre, a high-speed internet network in Belgium. The seller, Liberty Global, is set to receive 711 million euros.",
+        "plus": "The deal was announced on Tuesday 29 December. Wyre was a Belgian joint venture in which Liberty Global held the majority: that whole stake now goes to Ardian, a private equity firm, meaning one that specialises in companies not listed on the stock market."
       }
     },
     {
       "id": "economie",
       "titre": "Espagne : l'inflation ralentit",
       "texte": "En Espagne, les prix ont augmenté de 3,5 % sur un an en décembre, contre 4 % en novembre, selon les chiffres provisoires publiés ce mercredi. La raison principale : la baisse des carburants.",
+      "plus": "L'inflation avait atteint un pic de 4,9 % en septembre et octobre, au plus haut depuis février 2023. Le logement reste une grande préoccupation des Espagnols. La hausse des prix pèse aussi dans le débat politique, alors que le Parti populaire, vainqueur des législatives, négocie avec Vox pour former un gouvernement.",
       "source": {
         "nom": "Boursorama",
         "url": "https://www.boursorama.com/actualite-economique/actualites/espagne-l-inflation-recule-a-3-5-sur-un-an-en-decembre-institut-de-la-statistique-d2ed9fe9b2081a693691d08f0fd61712"
       },
       "en": {
         "titre": "Spain: inflation slows",
-        "texte": "In Spain, prices rose 3.5% year on year in December, down from 4% in November, according to provisional figures published this Wednesday. The main reason: cheaper fuel."
+        "texte": "In Spain, prices rose 3.5% year on year in December, down from 4% in November, according to provisional figures published this Wednesday. The main reason: cheaper fuel.",
+        "plus": "Inflation had peaked at 4.9% in September and October, its highest since February 2023. Housing remains a major worry for Spaniards. Rising prices also weigh on the political debate, as the People's Party, winner of the general election, negotiates with Vox to form a government."
       }
     },
     {
       "id": "histoire",
       "titre": "1922 : naissance de l'URSS",
       "texte": "Le 30 décembre 1922 naît officiellement l'Union des républiques socialistes soviétiques. Cet immense État, né de la révolution russe, pèsera sur tout le XXe siècle avant de disparaître en 1991.",
+      "plus": "Au départ, l'Union réunit la Russie, l'Ukraine, la Biélorussie et la Transcaucasie. Elle finit par compter quinze républiques et devient le plus vaste État du monde, à cheval sur onze fuseaux horaires. Elle disparaît fin décembre 1991 ; la Russie reprend alors son siège au Conseil de sécurité de l'ONU.",
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Union_des_r%C3%A9publiques_socialistes_sovi%C3%A9tiques"
       },
       "en": {
         "titre": "1922: the USSR is born",
-        "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991."
+        "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991.",
+        "plus": "At first, the Union brought together Russia, Ukraine, Byelorussia and Transcaucasia. It ended up with fifteen republics and became the largest state in the world, spanning eleven time zones. It disappeared in late December 1991; Russia then took over its seat on the UN Security Council."
       }
     },
     {
       "id": "geographie",
       "titre": "Baïkal, le lac des records",
       "texte": "En Sibérie, le lac Baïkal plonge jusqu'à 1 642 mètres. Vieux d'environ 25 millions d'années, c'est le plus ancien lac du monde, et il contient à lui seul près de 20 % de l'eau douce de surface de la planète.",
+      "plus": "Plus de 300 rivières l'alimentent, mais une seule en sort : l'Angara. On y trouve de nombreuses espèces qui n'existent nulle part ailleurs, comme le nerpa, un phoque d'eau douce. Le lac est inscrit au patrimoine mondial de l'Unesco depuis 1996.",
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Lac_Ba%C3%AFkal"
       },
       "en": {
         "titre": "Baikal, the record-breaking lake",
-        "texte": "In Siberia, Lake Baikal plunges to 1,642 metres. About 25 million years old, it is the oldest lake in the world, and on its own it holds nearly 20% of the planet's surface fresh water."
+        "texte": "In Siberia, Lake Baikal plunges to 1,642 metres. About 25 million years old, it is the oldest lake in the world, and on its own it holds nearly 20% of the planet's surface fresh water.",
+        "plus": "More than 300 rivers feed it, but only one flows out: the Angara. It is home to many species found nowhere else, such as the nerpa, a freshwater seal. The lake has been on UNESCO's World Heritage list since 1996."
       }
     },
     {
       "id": "citation",
       "titre": "Montaigne et l'amitié",
       "texte": "« Parce que c'était lui, parce que c'était moi. » Dans ses Essais, Montaigne explique ainsi son amitié avec La Boétie : quand on lui demande pourquoi il l'aimait, il ne trouve pas d'autre réponse.",
+      "plus": "La phrase se trouve au chapitre « De l'amitié », au livre I des Essais. La Boétie, auteur du Discours de la servitude volontaire, mourut en 1563, et Montaigne en resta très marqué. La célèbre formule n'est pas venue d'un jet : il l'a ajoutée plus tard, dans la marge de son exemplaire.",
       "source": {
         "nom": "Wikiquote",
         "url": "https://fr.wikiquote.org/wiki/Michel_de_Montaigne"
       },
       "en": {
         "titre": "Montaigne on friendship",
-        "texte": "\"Because it was he, because it was I.\" That is how Montaigne, in his Essays, explains his friendship with La Boétie: asked why he loved him, he finds no other answer."
+        "texte": "\"Because it was he, because it was I.\" That is how Montaigne, in his Essays, explains his friendship with La Boétie: asked why he loved him, he finds no other answer.",
+        "plus": "The line comes from the chapter “Of Friendship”, in Book I of the Essays. La Boétie, author of the Discourse on Voluntary Servitude, died in 1563, and it left a deep mark on Montaigne. The famous phrase did not come all at once: he added it later, in the margin of his own copy."
       }
     },
     {
       "id": "psychologie",
       "titre": "Plus on voit, plus on aime",
       "texte": "C’est l’effet de simple exposition, décrit par Robert Zajonc en 1968 : revoir une chose suffit souvent à la rendre plus sympathique. Dans son expérience, les mots inventés vus le plus souvent étaient jugés les plus positifs.",
+      "plus": "Les mots, présentés comme du turc, apparaissaient jusqu'à 25 fois. L'effet se produit même quand l'image passe trop vite pour être perçue consciemment. Une explication : ce qu'on a déjà vu est traité plus facilement par le cerveau, et cette aisance paraît agréable. La publicité en joue en répétant ses messages.",
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Effet_de_simple_exposition"
       },
       "en": {
         "titre": "The more we see, the more we like",
-        "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive."
+        "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive.",
+        "plus": "The words, presented as Turkish, appeared up to 25 times. The effect occurs even when an image flashes by too quickly to be consciously seen. One explanation: the brain processes what it has already seen more easily, and that ease feels pleasant. Advertising plays on this by repeating its messages."
       }
     },
     {
       "id": "mot",
       "titre": "Réveillon",
       "texte": "Le réveillon est ce repas de fête pris en famille ou entre amis, qui mène jusqu'à minuit, à Noël ou au Nouvel An. Le mot vient de « réveil » : c'est le repas pour lequel on reste éveillé. À ressortir demain soir !",
+      "plus": "Le mot a donné le verbe « réveillonner », c'est-à-dire faire le réveillon, et même « réveillonneur », pour celui ou celle qui y participe. On parle surtout de deux soirées : le réveillon de Noël, le 24 décembre, et celui de la Saint-Sylvestre, le 31.",
       "source": {
         "nom": "Wiktionnaire",
         "url": "https://fr.wiktionary.org/wiki/r%C3%A9veillon"
       },
       "en": {
         "titre": "Réveillon",
-        "texte": "In French, a \"réveillon\" is the festive meal with family or friends that runs up to midnight at Christmas or New Year. The word comes from \"réveil\", waking: it is the meal you stay awake for."
+        "texte": "In French, a \"réveillon\" is the festive meal with family or friends that runs up to midnight at Christmas or New Year. The word comes from \"réveil\", waking: it is the meal you stay awake for.",
+        "plus": "The word gave rise to the French verb “réveillonner”, meaning to celebrate a réveillon, and even “réveillonneur”, for someone who takes part. It mainly refers to two evenings: Christmas Eve, on 24 December, and New Year's Eve, on the 31st."
       }
     },
     {
       "id": "series",
       "titre": "Emily fait ses adieux en tête",
       "texte": "La 6e et dernière saison d'« Emily in Paris » a pris la 1re place mondiale des séries en anglais sur Netflix : 12,7 millions de vues du 21 au 27 décembre. En France, elle n'est que 3e.",
+      "plus": "La série figure dans le top 10 de 92 pays et arrive première dans 51. Netflix obtient le nombre de vues en divisant les heures regardées, ici 77,5 millions, par la durée de la saison, un peu plus de six heures. En France, elle est devancée par « Les caméras cachées » de François Damiens et la saison 2 de « La Cage ».",
       "source": {
         "nom": "Méditerranée",
         "url": "https://www.mediaterranee.com/3032026-la-saison-6-d-emily-paris-cumule-127-millions-de-vues-sur-netflix.html"
       },
       "en": {
         "titre": "Emily bows out on top",
-        "texte": "The 6th and final season of “Emily in Paris” topped Netflix's global chart for English-language series: 12.7 million views from 21 to 27 December. In France, it only ranks 3rd."
+        "texte": "The 6th and final season of “Emily in Paris” topped Netflix's global chart for English-language series: 12.7 million views from 21 to 27 December. In France, it only ranks 3rd.",
+        "plus": "The series is in the top 10 in 92 countries and ranks first in 51. Netflix gets the number of views by dividing hours watched, here 77.5 million, by the season's running time, just over six hours. In France, it trails François Damiens' hidden-camera show and season 2 of “La Cage”."
       }
     },
     {
       "id": "automobile",
       "titre": "Volkswagen ressuscite la Up",
       "texte": "La future petite électrique de Volkswagen s'appellera ID. Up, a confirmé la marque mardi. Elle reprend le nom de sa petite citadine up! et doit sortir en 2027. Le prix n'a pas encore été annoncé.",
+      "plus": "Le nom avait disparu avec la fin de la up!, en 2023. Le concept qui l'annonce mesurait 3,88 m, offrait quatre places et promettait au moins 250 km d'autonomie. Un prix d'environ 20 000 euros avait été évoqué en 2025, sans être répété. Elle devrait se placer sous l'ID. Polo, et face à la Renault Twingo.",
       "source": {
         "nom": "Le Nouvel Automobiliste",
         "url": "https://lenouvelautomobiliste.fr/actualites/volkswagen-id-up-nom-officiel-2027"
       },
       "en": {
         "titre": "Volkswagen brings back the Up",
-        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of its little up! city car and is due in 2027. The price has not been announced yet."
+        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of its little up! city car and is due in 2027. The price has not been announced yet.",
+        "plus": "The name had vanished when the up! ended in 2023. The concept previewing the car was 3.88 m long, had four seats and promised at least 250 km of range. A price of around 20,000 euros was mentioned in 2025 but has not been repeated. It should sit below the ID. Polo and take on the Renault Twingo."
       }
     },
     {
       "id": "nourriture",
       "titre": "La Tatin, une erreur ?",
       "texte": "La légende raconte qu'en 1898, à Lamotte-Beuvron, Stéphanie Tatin oublia la pâte et l'ajouta sur les pommes. Joli, mais douteux : une tourte retournée est déjà mentionnée en 1790.",
+      "plus": "Stéphanie et sa sœur Caroline tenaient un hôtel à Lamotte-Beuvron, en Sologne, et leur tarte était réputée dans la région. La recette est publiée dès 1921. Depuis 1978, une confrérie au nom gourmand, les Lichonneux de Tarte Tatin, défend ce dessert.",
       "source": {
         "nom": "Wikipédia",
         "url": "https://fr.wikipedia.org/wiki/Tarte_Tatin"
       },
       "en": {
         "titre": "Tarte Tatin, a mistake?",
-        "texte": "Legend has it that in 1898, in Lamotte-Beuvron, Stéphanie Tatin forgot the pastry and added it on top of the apples. Lovely, but doubtful: an upside-down pie was already mentioned in 1790."
+        "texte": "Legend has it that in 1898, in Lamotte-Beuvron, Stéphanie Tatin forgot the pastry and added it on top of the apples. Lovely, but doubtful: an upside-down pie was already mentioned in 1790.",
+        "plus": "Stéphanie and her sister Caroline ran a hotel in Lamotte-Beuvron, in the Sologne region, and their tart was well known locally. The recipe was in print by 1921. Since 1978, a brotherhood with a greedy name, the Lichonneux de Tarte Tatin, has championed the dessert."
       }
     },
     {
