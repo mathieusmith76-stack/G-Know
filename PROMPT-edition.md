@@ -4,7 +4,14 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 
 - Les 10 rubriques, chacune une seule fois : monde, politique, tech, crypto, histoire, citation, livre, sport, faits-divers, question.
 - En français, ton simple, 320 caractères maximum par texte. Chaque info doit pouvoir se raconter à table.
-- Actualité : les faits des dernières 24 à 48 heures. Sources reconnues d'abord (agences, grands médias, sources primaires), si possible en français.
+- Actualité : les faits des dernières 24 à 48 heures.
+- Sources : en français d'abord, chez des médias reconnus. Par exemple :
+  - général et politique : AFP (via un média qui la reprend), franceinfo, France 24, RFI, Le Monde, Le Figaro, Libération, Les Échos, RTS, Radio-Canada, ONU Info ;
+  - IT et IA : Le Monde Pixels, Numerama, Next, Les Numériques ;
+  - crypto et économie : Les Échos, BFM Business, Le Revenu, Cryptoast ;
+  - sport : L'Équipe, RMC Sport, franceinfo sport.
+- Une source en anglais seulement si aucune source française fiable ne couvre le sujet : alors Reuters, AP, BBC ou la source primaire (communiqué, institution, étude). Sinon, choisis un autre sujet.
+- Pas de blogs, de newsletters personnelles, d'agrégateurs automatiques ni de billets de plateformes d'échange. Si un article ne s'ouvre pas, prends-en un autre chez un média reconnu plutôt qu'un site moins sûr.
 - Chaque rubrique sauf la question a une source en `https` que tu as réellement ouverte et qui dit ce que tu écris.
 - Si deux sources se contredisent sur un détail, laisse le détail de côté.
 - Histoire : un événement qui a eu lieu à la date du jour. Source : Wikipédia.
