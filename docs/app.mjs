@@ -289,7 +289,6 @@ function annoncer(texte) {
 }
 
 function choixTransfert(page) {
-  const bloc = el('section', 'bloc');
   // Le code est prêt avant le clic : Safari refuse de copier après une attente.
   let code = '';
   const preparer = () =>
@@ -322,8 +321,7 @@ function choixTransfert(page) {
       message.textContent = t('selectionne');
     }
   });
-  bloc.append(el('h2', '', t('transfert')), el('p', '', t('transfertAide')), copier, zone, message, saisieCode());
-  return bloc;
+  return volet(t('transfert'), el('p', '', t('transfertAide')), copier, zone, message, saisieCode());
 }
 
 function choixThemes(premiereFois) {
@@ -435,9 +433,15 @@ window.addEventListener('beforeinstallprompt', (e) => {
 const dejaInstallee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const surIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
+// Les réglages secondaires restent repliés : une ligne par titre, qu'on ouvre au besoin.
+function volet(titre, ...contenu) {
+  const v = el('details', 'volet');
+  v.append(el('summary', '', titre), ...contenu);
+  return v;
+}
+
 function choixInstallation() {
-  const bloc = el('section', 'bloc');
-  bloc.append(el('h2', '', t('installer')), el('p', '', t('installerAide')));
+  const bloc = volet(t('installer'), el('p', '', t('installerAide')));
   if (surIphone()) {
     bloc.append(el('p', '', t('installerIphone')), el('p', 'vide', t('installerIphoneNote')));
   } else if (invitation) {
@@ -458,12 +462,12 @@ function afficherReglages() {
   const page = $('#reglages');
   const duo = el('div', 'duo');
   duo.append(choixLangue(), choixStyle());
-  page.replaceChildren(choixThemes(false), duo);
-  if (!dejaInstallee()) page.append(choixInstallation());
-  page.append(choixTransfert(page));
+  const volets = el('div', 'bloc volets');
+  page.replaceChildren(choixThemes(false), duo, volets);
+  if (!dejaInstallee()) volets.append(choixInstallation());
+  volets.append(choixTransfert(page));
 
-  const gouts = el('section', 'bloc');
-  gouts.append(el('h2', '', t('gouts')), el('p', '', t('goutsAide')));
+  const gouts = volet(t('gouts'), el('p', '', t('goutsAide')));
   const texte = resumeGouts(etat.likes);
   if (texte) {
     const zone = el('textarea');
@@ -488,7 +492,7 @@ function afficherReglages() {
   } else {
     gouts.append(el('p', 'vide', t('aimeQuelques')));
   }
-  page.append(gouts);
+  volets.append(gouts);
 }
 
 function montrer(nom) {
