@@ -135,7 +135,7 @@ function afficherInscription() {
     if (groupeRecu) annoncer(t('invitationRecue'));
     synchro();
   });
-  page.replaceChildren(formulaire);
+  page.replaceChildren(formulaire, ...(dejaInstallee() ? [] : [astuceInstallation()]));
 }
 
 // Le classement des groupes, gardé pour ne pas vider l'écran à chaque réponse.
@@ -250,6 +250,22 @@ const themes = () => etat.themes ?? themesParDefaut();
 
 const ICONE_PARTAGE =
   '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
+// Le « + » encadré de « Sur l'écran d'accueil », comme dans le menu de l'iPhone.
+const ICONE_AJOUTER =
+  '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8v8M8 12h8"/></svg>';
+
+// Un texte d'aide où {partager} et {ajouter} deviennent les icônes à toucher.
+function avecIcones(texte) {
+  const p = el('p', 'avec-icones');
+  for (const morceau of texte.split(/(\{partager\}|\{ajouter\})/)) {
+    if (morceau === '{partager}' || morceau === '{ajouter}') {
+      const icone = el('span', 'icone');
+      icone.innerHTML = morceau === '{partager}' ? ICONE_PARTAGE : ICONE_AJOUTER;
+      p.append(icone);
+    } else p.append(morceau);
+  }
+  return p;
+}
 
 // Ouvre le menu de partage du téléphone ; ailleurs, copie le message.
 function boutonPartager(section, date, titre, texte) {
@@ -742,10 +758,22 @@ function volet(titre, ...contenu) {
   return v;
 }
 
+// Sous l'inscription : sur iPhone, l'appli installée repart de zéro, mieux vaut l'installer avant.
+function astuceInstallation() {
+  const bloc = el('section', 'bloc astuce');
+  const icone = el('span', 'icone');
+  icone.innerHTML = ICONE_AJOUTER;
+  const titre = el('h2');
+  titre.append(icone, t('installerAccueil'));
+  bloc.append(titre, avecIcones(t(surIphone() ? 'installerIphone' : 'installerMenu')));
+  if (surIphone()) bloc.append(el('p', '', t('installerAvant')));
+  return bloc;
+}
+
 function choixInstallation() {
   const bloc = volet(t('installer'), el('p', '', t('installerAide')));
   if (surIphone()) {
-    bloc.append(el('p', '', t('installerIphone')), el('p', 'vide', t('installerIphoneNote')));
+    bloc.append(avecIcones(t('installerIphone')), el('p', 'vide', t('installerIphoneNote')));
   } else if (invitation) {
     const b = bouton('principal', t('installerBouton'), async () => {
       const demande = invitation;
@@ -755,7 +783,7 @@ function choixInstallation() {
     });
     bloc.append(b);
   } else {
-    bloc.append(el('p', '', t('installerMenu')));
+    bloc.append(avecIcones(t('installerMenu')));
   }
   return bloc;
 }
