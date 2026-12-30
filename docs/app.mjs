@@ -1,5 +1,5 @@
 import { NOM_MAX, appeler, nouveauProfil, synchroniser } from './base.mjs';
-import { RUBRIQUES, lienSur, tirageDuJour } from './edition.mjs';
+import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './langue.mjs';
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
 import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
@@ -13,6 +13,13 @@ const el = (balise, classe, texte) => {
   if (classe) n.className = classe;
   if (texte) n.textContent = texte;
   return n;
+};
+
+// Le texte d'une info ; les citations passent en italique entre “ ”.
+const paragraphe = (classe, id, texte) => {
+  const p = el('p', classe);
+  p.append(...separerCitations(id, texte).map((m) => (m.cite ? el('em', '', `“${m.texte}”`) : m.texte)));
+  return p;
 };
 
 const bouton = (classe, texte, action) => {
@@ -295,10 +302,10 @@ function carte(section, date, etiquette) {
   const tete = el('div', 'entete');
   tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${theme(rubrique)}`), coeur);
   const pied = el('div', 'pied');
-  article.append(tete, el('h2', '', titre), el('p', '', texte));
+  article.append(tete, el('h2', '', titre), paragraphe('', section.id, texte));
   if (plus) {
     const suite = el('details', 'suite');
-    suite.append(el('summary', '', t('savoirPlus')), el('p', '', plus));
+    suite.append(el('summary', '', t('savoirPlus')), paragraphe('', section.id, plus));
     article.append(suite);
   }
   article.append(pied);  if (section.source && lienSur(section.source.url)) {
@@ -431,7 +438,7 @@ function afficherQuiz() {
       afficherQuiz();
       window.scrollTo({ top: 0, behavior: 'instant' });
     });
-    article.append(verdict, el('p', 'rappel', vue_.texte), suite);
+    article.append(verdict, paragraphe('rappel', question.id, vue_.texte), suite);
   }
   page.append(article, blocGroupes());
 }

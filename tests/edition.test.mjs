@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PLUS_MAX, RUBRIQUES, TEXTE_MAX, lienSur, lireSuivis, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
+import { PLUS_MAX, RUBRIQUES, TEXTE_MAX, lienSur, lireSuivis, separerCitations, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
 
@@ -117,4 +117,13 @@ test('seuls les liens https sont acceptés', () => {
 
 test('des données absentes ne font pas planter la vérification', () => {
   assert.ok(verifierEdition(null).length > 0);
+});
+
+test('les mots cités sont séparés, seulement pour une citation ou un livre', () => {
+  assert.deepEqual(separerCitations('citation', '« Moi. » Dans ses Essais, « De l’amitié ».'), [
+    { texte: 'Moi.', cite: true }, { texte: ' Dans ses Essais, ' }, { texte: 'De l’amitié', cite: true }, { texte: '.' },
+  ]);
+  assert.deepEqual(separerCitations('livre', '"Hello." Then “you”'), [{ texte: 'Hello.', cite: true }, { texte: ' Then ' }, { texte: 'you', cite: true }]);
+  assert.deepEqual(separerCitations('citation', 'Sans guillemets, ou « mal fermé'), [{ texte: 'Sans guillemets, ou « mal fermé' }]);
+  assert.deepEqual(separerCitations('mot', '« réveil »'), [{ texte: '« réveil »' }]);
 });

@@ -82,6 +82,21 @@ export function themesDuJour(suivis, date) {
   return [...paires, 'question'];
 }
 
+// Dans une citation ou un passage de livre, sépare les mots cités du reste, sans leurs guillemets.
+// Ailleurs, les guillemets entourent un titre ou un mot : le texte reste tel quel.
+export function separerCitations(id, texte) {
+  if (id !== 'citation' && id !== 'livre') return [{ texte }];
+  const morceaux = [];
+  let fin = 0;
+  for (const m of texte.matchAll(/«\s*([^«»]+?)\s*»|“([^“”]+)”|"([^"]+)"/g)) {
+    if (m.index > fin) morceaux.push({ texte: texte.slice(fin, m.index) });
+    morceaux.push({ texte: m[1] ?? m[2] ?? m[3], cite: true });
+    fin = m.index + m[0].length;
+  }
+  if (fin < texte.length) morceaux.push({ texte: texte.slice(fin) });
+  return morceaux;
+}
+
 // Une question à choix multiple : quatre réponses différentes, « reponse » désigne la bonne.
 export const questionValide = (q) =>
   typeof q?.question === 'string' &&

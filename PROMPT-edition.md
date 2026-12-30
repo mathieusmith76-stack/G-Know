@@ -18,7 +18,7 @@ Remplace `docs/edition.json` par l'édition d'aujourd'hui, en gardant le même f
 - Chaque rubrique sauf la question a une source en `https` que tu as réellement ouverte et qui dit ce que tu écris.
 - Si deux sources se contredisent sur un détail, laisse le détail de côté.
 - Histoire : un événement qui a eu lieu à la date du jour. Source : Wikipédia.
-- Citation et passage de livre : œuvres du domaine public, citation courte et exacte. Ne répète pas celles des jours précédents.
+- Citation et passage de livre : œuvres du domaine public, citation courte et exacte, entre guillemets (« … » en français, “…” en anglais) : l'application la met en italique. Ne répète pas celles des jours précédents.
 - Question (`question`) : une question philosophique que le lecteur se pose à lui-même, sur ses valeurs, ses choix, le temps, la liberté, les relations, la peur ou le bonheur. Tutoie-le. Elle n'est pas liée à l'actualité et n'a pas de réponse évidente par oui ou non. `titre` : la question seule, courte. `texte` : une ou deux phrases pour creuser, par exemple un dilemme concret ou un second angle, sans donner la réponse. N'attribue une idée à un philosophe que si tu en es sûr. Change de thème d'un jour à l'autre.
 - Sciences, espace, santé, inventions, climat, nature : une découverte ou une annonce des 7 derniers jours si elle vaut la peine, avec sa date dans le texte ; sinon un fait marquant et bien établi, présenté comme tel et non comme une nouveauté. Sources : Le Monde Sciences, Sciences et Avenir, Futura, CNRS Le journal, Inserm, CNES, Reporterre, franceinfo.
 - Philosophie : une idée ou un penseur, expliqué simplement. Psychologie : une expérience ou un mécanisme reconnu, sans conseil médical. Pas besoin d'actualité ; source encyclopédique ou média reconnu.
