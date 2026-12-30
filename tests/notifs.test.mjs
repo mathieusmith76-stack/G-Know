@@ -21,6 +21,15 @@ test('les notifications restent sur leur appareil lors d’un transfert', async 
   assert.deepEqual(fusionner(etat, recu).notifs, notifs);
 });
 
+test('la proposition de notifications ne revient pas sur un appareil, mais se fait sur le suivant', async () => {
+  const etat = lireEtat(JSON.stringify({ likes: [], notifsProposees: true }));
+  assert.equal(etat.notifsProposees, true);
+  assert.equal(lireEtat(JSON.stringify({ likes: [], notifsProposees: 'x' })).notifsProposees, undefined);
+  const recu = await lireCode(await ecrireCode(etat));
+  assert.equal(recu.notifsProposees, undefined);
+  assert.equal(fusionner(etat, recu).notifsProposees, true);
+});
+
 test('la notification réunit infos, classement et récap, sans citer deux fois un pote', () => {
   const groupes = [
     { code: 'AAAAAA', membres: [membre('Ada', 4, 12, true), membre('Léa', 5, 20), membre('Tom', null, 3)] },

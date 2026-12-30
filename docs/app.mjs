@@ -95,7 +95,7 @@ function synchro() {
 }
 
 function oublierProfil() {
-  const { profil, notifs, ...reste } = etat;
+  const { profil, notifs, notifsProposees, ...reste } = etat;
   if (notifs) couper().catch((erreur) => console.warn('Désabonnement impossible', erreur));
   etat = reste;
   groupes = null;
@@ -127,11 +127,12 @@ function afficherInscription() {
   const nom = champ(t('nomFamille'), 'family-name');
   const dejaUnCode = el('details');
   dejaUnCode.append(el('summary', '', t('codeDeja')), saisieCode());
-  formulaire.append(el('p', 'vide', t('donnees')), el('button', 'principal', t('continuer')), dejaUnCode);
+  formulaire.append(el('p', 'vide', t('donnees')), ...(notifsAProposer() ? [el('p', 'annonce', t('notifsAnnonce'))] : []), el('button', 'principal', t('continuer')), dejaUnCode);
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!prenom.value.trim() || !nom.value.trim()) return;
     etat = { ...etat, profil: nouveauProfil(prenom.value, nom.value) };
+    if (notifsAProposer()) demanderNotifs();
     enregistrer();
     montrer(groupeRecu ? 'quiz' : 'jour');
     if (groupeRecu) annoncer(t('invitationRecue'));
@@ -806,6 +807,75 @@ async function reprendreNotifs() {
   }
 }
 
+// Demande l'autorisation puis enregistre les choix. Rend faux si la personne refuse.
+// À appeler dès le toucher : l'iPhone n'affiche sa demande qu'à cette condition.
+async function activerNotifs(voulu) {
+  if ((await Notification.requestPermission()) !== 'granted') return false;
+  if (!(await synchro())) throw new Error('base injoignable');
+  await activer(etat.profil.jeton, voulu, etat.langue);
+  etat = { ...etat, notifs: voulu, notifsProposees: true };
+  enregistrer();
+  return true;
+}
+
+const notifsAProposer = () => dejaInstallee() && possibles() && !etat.notifs && !etat.notifsProposees && Notification.permission !== 'denied';
+
+// Dans l'appli installée, « Continuer » fait apparaître tout de suite la demande du téléphone.
+async function demanderNotifs() {
+  etat = { ...etat, notifsProposees: true };
+  try {
+    if (await activerNotifs(PAR_DEFAUT)) return annoncer(t('notifsActivees'));
+    if (Notification.permission === 'denied') return;
+  } catch (erreur) {
+    console.warn('Notifications impossibles', erreur);
+  }
+  // Demande restée sans réponse ou réseau absent : le message permet de réessayer.
+  etat = { ...etat, notifsProposees: false };
+  proposerNotifs();
+}
+
+// Pour les joueurs déjà inscrits : un message propose les notifications, une seule fois.
+function proposerNotifs() {
+  if (!notifsAProposer() || $('dialog')) return;
+  const fenetre = el('dialog', 'bloc proposition');
+  fenetre.autofocus = true; // sinon « Activer » s'affiche entouré, comme déjà choisi
+  const titre = el('h2', '', t('notifsProposer'));
+  titre.id = 'titre-proposition';
+  fenetre.setAttribute('aria-labelledby', titre.id);
+  const message = el('p', 'message');
+  message.setAttribute('role', 'status');
+  const plusTard = bouton('secondaire', t('notifsPlusTard'), () => fenetre.close());
+  const oui = bouton('principal', t('notifsActiver'), async () => {
+    message.textContent = '';
+    oui.disabled = true;
+    try {
+      if (await activerNotifs(PAR_DEFAUT)) {
+        fenetre.close();
+        annoncer(t('notifsActivees'));
+        return;
+      }
+      message.textContent = t('notifsRefus');
+      oui.hidden = true;
+      plusTard.textContent = t('fermer');
+    } catch (erreur) {
+      console.warn('Notifications impossibles', erreur);
+      message.textContent = t('reseau');
+    }
+    oui.disabled = false;
+  });
+  const boutons = el('div', 'boutons');
+  boutons.append(oui, plusTard);
+  fenetre.append(titre, el('p', '', t('notifsProposerAide')), message, boutons);
+  // Fermée d'une façon ou d'une autre, elle ne revient pas : le réglage reste dans Réglages.
+  fenetre.addEventListener('close', () => {
+    fenetre.remove();
+    etat = { ...etat, notifsProposees: true };
+    enregistrer();
+  });
+  document.body.append(fenetre);
+  fenetre.showModal();
+}
+
 // Une ligne pour activer et choisir l'heure, une ligne pour choisir quoi recevoir.
 function choixNotifs() {
   if (surIphone() && !dejaInstallee()) return volet(t('notifs'), el('p', 'vide', t('notifsInstaller')));
@@ -853,22 +923,19 @@ function choixNotifs() {
     bloc.inert = true;
     try {
       if (actif.c.checked) {
-        if ((await Notification.requestPermission()) !== 'granted') {
+        if (!(await activerNotifs(voulu))) {
           actif.c.checked = false;
           message.textContent = t('notifsRefus');
           return;
         }
-        if (!(await synchro())) throw new Error('base injoignable');
-        await activer(etat.profil.jeton, voulu, etat.langue);
-        etat = { ...etat, notifs: voulu };
         message.textContent = t('enregistre');
       } else {
         await couper(etat.profil.jeton);
         const { notifs, ...reste } = etat;
-        etat = reste;
+        etat = { ...reste, notifsProposees: true }; // coupées exprès : on ne les repropose pas
+        enregistrer();
         message.textContent = t('notifsCoupees');
       }
-      enregistrer();
     } catch (erreur) {
       console.warn('Notifications impossibles', erreur);
       actif.c.checked = Boolean(etat.notifs);
@@ -1022,6 +1089,7 @@ function montrer(nom) {
   if (nom === 'reglages') afficherReglages();
   window.scrollTo({ top: 0, behavior: 'instant' });
   $('#onglets').classList.remove('reduite');
+  proposerNotifs();
 }
 
 // Comme sur iOS : la barre se réduit quand on avance dans la lecture, et revient quand on remonte.
@@ -1048,7 +1116,7 @@ document.addEventListener(
   (e) => {
     const { clientX: x, clientY: y } = e.touches[0];
     // La rangée des rubriques et les zones de texte gardent leur geste ; les bords servent au « retour » du téléphone.
-    const reserve = !etat.profil || e.touches.length > 1 || e.target.closest('#sommaire, textarea, input') || x < 24 || x > window.innerWidth - 24;
+    const reserve = !etat.profil || e.touches.length > 1 || e.target.closest('#sommaire, textarea, input, dialog') || x < 24 || x > window.innerWidth - 24;
     depart = reserve ? null : { x, y, heure: e.timeStamp };
   },
   { passive: true },

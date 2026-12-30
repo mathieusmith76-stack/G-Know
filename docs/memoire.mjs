@@ -62,7 +62,8 @@ export function lireEtat(brut) {
     : null;
   // Les notifications ne concernent que cet appareil : elles ne suivent pas dans un transfert.
   const notifs = lireNotifs(d?.notifs);
-  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }) };
+  const notifsProposees = d?.notifsProposees === true;
+  return { likes, themes: themes.length ? themes : null, style, langue, graine, ...(quiz && { quiz }), ...(Object.keys(scores).length && { scores }), ...(profil && { profil }), ...(notifs && { notifs }), ...(notifsProposees && { notifsProposees }) };
 }
 
 // La date ne suffit pas : une édition relancée le même jour peut changer de sujet.
@@ -133,7 +134,7 @@ export function fusionner(actuel, recu) {
   likes.sort((a, b) => String(a.ajoute).localeCompare(String(b.ajoute)));
   // Pour un même jour, les points de cet appareil l'emportent : on ne rejoue pas en important.
   const scores = { ...recu.scores, ...actuel.scores };
-  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(actuel.notifs && { notifs: actuel.notifs }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
+  return { ...recu, likes, graine: recu.graine || actuel.graine, ...(actuel.quiz && { quiz: actuel.quiz }), ...(actuel.notifs && { notifs: actuel.notifs }), ...(actuel.notifsProposees && { notifsProposees: true }), ...(!recu.profil && actuel.profil && { profil: actuel.profil }), ...(Object.keys(scores).length && { scores }) };
 }
 
 const numeroDuJour = (iso) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
