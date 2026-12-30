@@ -1,4 +1,4 @@
-// Petit serveur local pour voir la page : node scripts/serveur.mjs
+// Petit serveur local pour voir la page : node scripts/serveur.mjs [port]
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
@@ -9,10 +9,14 @@ const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
 };
+
+const port = Number(process.argv[2] ?? 4173);
 
 createServer(async (requete, reponse) => {
   try {
@@ -25,4 +29,4 @@ createServer(async (requete, reponse) => {
   } catch {
     reponse.writeHead(404).end('Introuvable');
   }
-}).listen(4173, '127.0.0.1', () => console.log('http://localhost:4173'));
+}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));

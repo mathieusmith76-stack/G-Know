@@ -339,11 +339,41 @@ function choixStyle() {
   });
 }
 
+// Chrome annonce que la page peut s'installer ; on garde l'invitation pour le bouton des réglages.
+let invitation = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  invitation = e;
+});
+
+const dejaInstallee = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const surIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+function choixInstallation() {
+  const bloc = el('section', 'bloc');
+  bloc.append(el('h2', '', t('installer')), el('p', '', t('installerAide')));
+  if (surIphone()) {
+    bloc.append(el('p', '', t('installerIphone')), el('p', 'vide', t('installerIphoneNote')));
+  } else if (invitation) {
+    const b = bouton('principal', t('installerBouton'), async () => {
+      const demande = invitation;
+      invitation = null; // une invitation ne sert qu'une fois
+      b.disabled = true;
+      await demande.prompt();
+    });
+    bloc.append(b);
+  } else {
+    bloc.append(el('p', '', t('installerMenu')));
+  }
+  return bloc;
+}
+
 function afficherReglages() {
   const page = $('#reglages');
   const duo = el('div', 'duo');
   duo.append(choixLangue(), choixStyle());
   page.replaceChildren(choixThemes(false), duo);
+  if (!dejaInstallee()) page.append(choixInstallation());
 
   const gouts = el('section', 'bloc');
   gouts.append(el('h2', '', t('gouts')), el('p', '', t('goutsAide')));
@@ -402,13 +432,35 @@ window.addEventListener('storage', (e) => {
   montrer(vue);
 });
 
-try {
-  const reponse = await fetch('./edition.json', { cache: 'no-cache' });
-  if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
-  edition = await reponse.json();
-  appliquerLangue();
-  montrer(vue);
-} catch (erreur) {
-  console.error(erreur);
-  $('#page').textContent = t('erreur');
+let horsLigne = false;
+
+async function chargerEdition() {
+  try {
+    const reponse = await fetch('./edition.json', { cache: 'no-cache' });
+    if (!reponse.ok) throw new Error(`HTTP ${reponse.status}`);
+    const recue = await reponse.json();
+    horsLigne = reponse.headers.has('x-hors-ligne');
+    $('#avis').textContent = horsLigne ? t('horsLigne') : '';
+    // Rien de neuf : on ne redessine pas, pour garder la position de lecture.
+    if (JSON.stringify(recue) === JSON.stringify(edition)) return;
+    edition = recue;
+    appliquerLangue();
+    montrer(vue);
+  } catch (erreur) {
+    console.error(erreur);
+    if (!edition) $('#page').textContent = t('erreur');
+  }
+}
+
+await chargerEdition();
+
+// Installée, l'appli reste ouverte des jours : au retour, on va chercher l'édition du matin.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && (horsLigne || edition?.date !== aujourdHui())) chargerEdition();
+});
+window.addEventListener('online', chargerEdition);
+
+// Pas sur « localhost », où d'autres projets partagent la même adresse ; 127.0.0.1 permet de tester.
+if (location.hostname !== 'localhost') {
+  navigator.serviceWorker?.register('./sw.js').catch((erreur) => console.warn('Hors ligne indisponible', erreur));
 }
