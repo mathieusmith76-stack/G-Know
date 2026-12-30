@@ -1,6 +1,6 @@
-# G-Know
+# Wisdaily
 
-Une page de culture générale à ouvrir chaque jour : 10 rubriques courtes, avec leurs sources.
+Une page de culture générale à ouvrir chaque jour : des infos courtes avec leurs sources, un quiz et un classement entre amis.
 
 - `docs/` : la page publiée. L'édition du jour est dans `docs/edition.json`.
 - `PROMPT-edition.md` : la consigne pour rédiger l'édition.
@@ -14,7 +14,7 @@ Puis ouvrir http://localhost:4173.
 ## Vérifier
 
     node scripts/verifier.mjs
-    node --test tests/edition.test.mjs
+    node --test tests/*.test.mjs
 
 ## Mise en ligne (GitHub Pages)
 

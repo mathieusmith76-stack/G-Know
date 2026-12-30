@@ -4,6 +4,7 @@ import { LANGUES, STYLES_EN, TEXTES, nomFamille, nomTheme, traduire } from './la
 import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
 import { STYLES, aRevoir, basculerLike, cle, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
+// Ancien nom de l'appli, gardé exprès : le changer effacerait les réglages déjà enregistrés.
 const CLE = 'g-know';
 const $ = (s) => document.querySelector(s);
 
@@ -174,7 +175,7 @@ function boutonInviter(code) {
     const message = `${t('invitation')} ${code}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'G-Know', text: message, url });
+        await navigator.share({ title: 'Wisdaily', text: message, url });
         return;
       }
       await navigator.clipboard.writeText(`${message}\n${url}`);
@@ -253,7 +254,7 @@ function boutonPartager(section, date, titre, texte) {
     const message = `${rubriqueDe(section.id).emoji} ${titre}\n${texte}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'G-Know', text: message, url });
+        await navigator.share({ title: 'Wisdaily', text: message, url });
         return;
       }
       await navigator.clipboard.writeText(`${message}\n${url}`);
