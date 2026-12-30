@@ -68,6 +68,8 @@ nav a {
 .carte h2 { margin: .15rem 0 .25rem; font: 700 1.13rem/1.25 Georgia, serif; }
 .carte p { margin: 0; }
 .carte p:not(.rubrique) { font-size: .93rem; line-height: 1.42; }
+/* Justifié, avec des césures sur les mots longs pour éviter les grands blancs ; la question reste centrée. */
+.carte:not(.question) p:not(.rubrique) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 3 3; }
 /* Langue et couleur côte à côte ; les couleurs se choisissent en touchant la pastille. */
 .duo { display: grid; grid-template-columns: 2fr 3fr; gap: .65rem; }
 .duo .bloc { padding: .8rem .85rem; }
