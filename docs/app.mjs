@@ -376,9 +376,12 @@ function appliquerStyle() {
 // Les textes fixes de la page : onglets, date et phrase de fin.
 function appliquerLangue() {
   document.documentElement.lang = etat.langue;
-  for (const b of document.querySelectorAll('#onglets button')) b.textContent = t(b.dataset.vue);
+  for (const b of document.querySelectorAll('#onglets button')) b.querySelector('span').textContent = t(b.dataset.vue);
   $('#fin').textContent = t('fin');
-  if (edition) $('#date').textContent = jour(edition.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  // Sur deux lignes, la date tient à droite du logo, même sur un petit écran.
+  if (edition) {
+    $('#date').replaceChildren(el('strong', '', jour(edition.date, { weekday: 'long' })), el('span', '', jour(edition.date, { day: 'numeric', month: 'long' })));
+  }
 }
 
 // Un bloc de boutons radio pour un réglage à choix unique.
@@ -500,7 +503,22 @@ function montrer(nom) {
   if (nom === 'favoris') afficherFavoris();
   if (nom === 'reglages') afficherReglages();
   window.scrollTo({ top: 0, behavior: 'instant' });
+  $('#onglets').classList.remove('reduite');
 }
+
+// Comme sur iOS : la barre se réduit quand on avance dans la lecture, et revient quand on remonte.
+let dernierY = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    // Le rebond de l'iPhone en bout de page ne compte pas.
+    const y = Math.min(Math.max(window.scrollY, 0), document.documentElement.scrollHeight - window.innerHeight);
+    if (Math.abs(y - dernierY) < 8) return;
+    $('#onglets').classList.toggle('reduite', y > dernierY && y > 40);
+    dernierY = y;
+  },
+  { passive: true },
+);
 
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
 
