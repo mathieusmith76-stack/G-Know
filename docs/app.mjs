@@ -51,16 +51,6 @@ const themes = () => etat.themes ?? themesParDefaut();
 function carte(section, date, etiquette) {
   const rubrique = rubriqueDe(section.id);
   const article = el('article', `carte ${rubrique.id}`);
-  article.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${rubrique.nom}`), el('h2', '', section.titre), el('p', '', section.texte));
-
-  const pied = el('div', 'pied');
-  if (section.source && lienSur(section.source.url)) {
-    const source = el('a', 'source', `Source : ${section.source.nom}`);
-    source.href = section.source.url;
-    source.target = '_blank';
-    source.rel = 'noopener noreferrer';
-    pied.append(source);
-  }
   const coeur = bouton('coeur', '', () => {
     etat = { ...etat, likes: basculerLike(etat.likes, date, section, aujourdHui()) };
     enregistrer();
@@ -75,8 +65,17 @@ function carte(section, date, etiquette) {
     coeur.setAttribute('aria-label', aime ? `Retirer « ${section.titre} » des favoris` : `Garder « ${section.titre} »`);
   };
   majCoeur();
-  pied.append(coeur);
-  article.append(pied);
+  // Le cœur partage la première ligne avec la rubrique ; la source ferme la carte.
+  const tete = el('div', 'entete');
+  tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${rubrique.nom}`), coeur);
+  article.append(tete, el('h2', '', section.titre), el('p', '', section.texte));
+  if (section.source && lienSur(section.source.url)) {
+    const source = el('a', 'source', `Source : ${section.source.nom}`);
+    source.href = section.source.url;
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    article.append(source);
+  }
   return article;
 }
 
