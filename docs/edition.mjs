@@ -59,8 +59,10 @@ export function lienSur(url) {
 }
 
 export const BONUS_PAR_JOUR = 2;
+export const FAMILLE_TOUJOURS_EN_BONUS = 'Réflexion';
 
-// Un sujet par famille, à tour de rôle entre les thèmes suivis, puis quelques bonus pris parmi les autres.
+// Un sujet par famille, à tour de rôle entre les thèmes suivis, puis les bonus :
+// toujours un de réflexion, et quelques autres pris dans le reste.
 export function planDuJour(suivis, date) {
   const jour = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
   const rubriques = RUBRIQUES.filter((r) => r.id !== 'question' && suivis.includes(r.id));
@@ -70,11 +72,14 @@ export function planDuJour(suivis, date) {
     familles.get(r.groupe).push(r.id);
   }
   const principaux = [...familles.values()].map((ids) => ids[jour % ids.length]);
-  const restants = rubriques.map((r) => r.id).filter((id) => !principaux.includes(id));
+  const restants = rubriques.filter((r) => !principaux.includes(r.id));
+  const favoris = restants.filter((r) => r.groupe === FAMILLE_TOUJOURS_EN_BONUS).map((r) => r.id);
+  const autres = restants.filter((r) => r.groupe !== FAMILLE_TOUJOURS_EN_BONUS).map((r) => r.id);
   const bonus = Array.from(
-    { length: Math.min(BONUS_PAR_JOUR, restants.length) },
-    (_, i) => restants[(jour * BONUS_PAR_JOUR + i) % restants.length],
+    { length: Math.min(BONUS_PAR_JOUR, autres.length) },
+    (_, i) => autres[(jour * BONUS_PAR_JOUR + i) % autres.length],
   );
+  if (favoris.length) bonus.unshift(favoris[jour % favoris.length]);
   return { principaux, bonus };
 }
 

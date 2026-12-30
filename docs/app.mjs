@@ -196,7 +196,7 @@ function choixThemes(premiereFois) {
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
   const valider = el('button', 'principal', premiereFois ? 'C’est parti' : 'Enregistrer');
-  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Chaque matin, tu reçois un sujet par famille, à tour de rôle entre ses thèmes, et deux bonus.');
+  const aide = el('p', 'vide', 'Coche une famille pour tout prendre, ou ouvre-la (▸) pour choisir. Chaque matin, tu reçois un sujet par famille, à tour de rôle entre ses thèmes, et trois bonus, dont un de réflexion.');
   bloc.append(aide, liste, valider, message);
 
   bloc.addEventListener('submit', (e) => {

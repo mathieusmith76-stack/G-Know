@@ -19,8 +19,8 @@ test('une édition doit suivre les rubriques du jour, sans rien en trop', () => 
   const e = lire();
   const presentes = e.sections.map((s) => s.id);
   assert.deepEqual(verifierEdition(e, presentes), []);
-  assert.deepEqual(verifierEdition(e, [...presentes, 'mode']), ['rubrique manquante : mode']);
-  assert.deepEqual(verifierEdition(e, presentes.filter((id) => id !== 'monde')), ['rubrique en trop : monde']);
+  assert.deepEqual(verifierEdition(e, [...presentes, 'absente']), ['rubrique manquante : absente']);
+  assert.deepEqual(verifierEdition(e, presentes.slice(1)), [`rubrique en trop : ${presentes[0]}`]);
 });
 
 test('un thème par famille, à tour de rôle, et la question chaque jour', () => {
@@ -33,7 +33,17 @@ test('un thème par famille, à tour de rôle, et la question chaque jour', () =
   assert.deepEqual(lireSuivis('# titre\n- monde\r\n- sport\n'), ['monde', 'sport']);
 });
 
-test('deux bonus au plus, jamais un sujet déjà prévu', () => {
+test('un bonus de réflexion chaque jour, en plus des deux autres', () => {
+  const suivis = ['monde', 'politique', 'societe', 'sport', 'citation', 'philosophie', 'psychologie'];
+  for (const date of ['2027-01-04', '2027-01-05', '2027-01-06']) {
+    const { principaux, bonus } = planDuJour(suivis, date);
+    assert.equal(bonus.length, 3);
+    assert.ok(['citation', 'philosophie', 'psychologie'].includes(bonus[0]));
+    assert.ok(!principaux.includes(bonus[0]));
+  }
+});
+
+test('deux bonus au plus hors réflexion, jamais un sujet déjà prévu', () => {
   const suivis = ['monde', 'politique', 'societe', 'sport', 'tech', 'sciences'];
   const { principaux, bonus } = planDuJour(suivis, '2027-01-04');
   assert.equal(bonus.length, 2);
@@ -49,8 +59,9 @@ test('un texte trop long est signalé', () => {
 
 test('une actu sans source est refusée, la question ouverte est acceptée', () => {
   const e = lire();
-  delete e.sections[0].source;
-  assert.deepEqual(verifierEdition(e), ['monde : source https manquante']);
+  const actu = e.sections.find((s) => s.id !== 'question');
+  delete actu.source;
+  assert.deepEqual(verifierEdition(e), [`${actu.id} : source https manquante`]);
 });
 
 test('seuls les liens https sont acceptés', () => {
