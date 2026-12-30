@@ -27,6 +27,8 @@ const lireStockage = () => {
   }
 };
 
+// Le choix des thèmes n'est proposé qu'à la toute première visite, quand rien n'est encore enregistré.
+let accueil = lireStockage() === null;
 let etat = lireEtat(lireStockage());
 let edition = null;
 let vue = 'jour';
@@ -95,7 +97,11 @@ function afficherJour() {
   sommaire.replaceChildren();
   if (!edition) return;
 
-  if (!etat.themes) page.append(choixThemes(true));
+  if (accueil) {
+    page.append(choixThemes(true));
+    // Enregistré dès l'affichage : à la prochaine visite, on ne redemande pas.
+    enregistrer();
+  }
 
   // Rangé par famille, puis les bonus ; la question ferme la page.
   const rang = ({ rubrique, s }) => (rubrique.id === 'question' ? 2 : s.bonus ? 1 : 0);
@@ -220,11 +226,14 @@ function choixThemes(premiereFois) {
     message.textContent = enregistrer() ? t('enregistre') : t('nonEnregistre');
     return true;
   };
-  // Dans les réglages, chaque case est enregistrée dès qu'on la touche.
-  if (!premiereFois) liste.addEventListener('change', garder);
+  // Chaque case est enregistrée dès qu'on la touche, à l'accueil comme dans les réglages.
+  liste.addEventListener('change', garder);
   bloc.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (garder() && premiereFois) afficherJour();
+    if (garder() && premiereFois) {
+      accueil = false;
+      afficherJour();
+    }
   });
   return bloc;
 }
