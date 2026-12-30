@@ -4,26 +4,26 @@
     {
       "id": "monde",
       "titre": "Cuba devant le Conseil de sécurité",
-      "texte": "Au lendemain des frappes américaines sur La Havane, le Conseil de sécurité de l'ONU s'est réuni en urgence mardi. La Russie, la Chine, le Mexique et le Brésil ont condamné l'attaque ; la France juge qu'elle viole le droit international.",
+      "texte": "Au lendemain des frappes américaines sur La Havane, le Conseil de sécurité de l'ONU s'est réuni en urgence mardi. Washington défend son opération, la Russie et la Chine la condamnent, et la France juge qu'elle viole le droit international.",
       "source": { "nom": "ONU Info", "url": "https://news.un.org/fr/story/2026/12/1160078" }
     },
     {
       "id": "politique",
-      "titre": "Espagne : Feijóo désigné par le roi",
-      "texte": "Felipe VI a proposé Alberto Núñez Feijóo, chef de la droite (Parti populaire), pour diriger le gouvernement. Le parti d'extrême droite Vox promet ses 52 voix. Le vote d'investiture est attendu le 13 janvier.",
-      "source": { "nom": "Spain in English (en anglais)", "url": "https://www.spainenglish.com/2026/12/29/feijoo-faces-13-january-investiture-vote-as-he-seeks-coalition-with-vox/" }
+      "titre": "Budgets 2027 : le verdict des Sages",
+      "texte": "Le Conseil constitutionnel doit dire ce mercredi si les budgets 2027 sont conformes. Onze recours visent notamment un impôt rétroactif sur des indemnités de licenciement et la « taxe lapin », qui permettrait de pénaliser les patients qui manquent un rendez-vous.",
+      "source": { "nom": "LCP", "url": "https://lcp.fr/actualites/fiscalite-sur-les-indemnites-de-licenciement-energie-solaire-taxe-lapin-le-conseil" }
     },
     {
       "id": "tech",
       "titre": "Les patrons de l'IA convoqués",
-      "texte": "Les dirigeants d'Anthropic, Google, Meta, OpenAI et SpaceX (Elon Musk) sont invités à s'expliquer devant une commission de la Chambre des représentants américaine le 9 février. En jeu : les futures règles encadrant l'intelligence artificielle.",
-      "source": { "nom": "CNBC (en anglais)", "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" }
+      "texte": "Sam Altman (OpenAI), Dario Amodei (Anthropic), Sundar Pichai (Google), Mark Zuckerberg (Meta) et Elon Musk (SpaceX) seront auditionnés le 9 février par le Congrès américain. Au menu : les règles qui devront encadrer l'intelligence artificielle.",
+      "source": { "nom": "franceinfo", "url": "https://www.franceinfo.fr/internet/intelligence-artificielle/mark-zuckerberg-sam-altman-elon-musk-les-grands-patrons-de-l-ia-auditionnes-par-le-congres-americain-le-9-fevrier_8348843.html" }
     },
     {
       "id": "crypto",
-      "titre": "Bitcoin : presque moitié moins en un an",
-      "texte": "Mardi matin, un bitcoin valait environ 48 200 dollars, quasi stable sur la veille. C'est près de 19 % de moins qu'un mois plus tôt et près de 45 % de moins qu'un an auparavant.",
-      "source": { "nom": "Fortune (en anglais)", "url": "https://fortune.com/article/price-of-bitcoin-12-29-2026/" }
+      "titre": "Bitcoin : une année à l'envers",
+      "texte": "Le minage, qui sécurise le réseau et crée les nouveaux bitcoins, devient d'habitude plus difficile avec le temps. En 2026, sa difficulté recule de 14,6 %, du jamais-vu sur une année. Le cours, lui, a chuté d'environ 90 000 à 48 000 dollars.",
+      "source": { "nom": "Cryptoast", "url": "https://cryptoast.fr/bitcoin-navait-jamais-connu-ca-la-difficulte-de-minage-finit-lannee-en-baisse/" }
     },
     {
       "id": "histoire",
@@ -45,9 +45,9 @@
     },
     {
       "id": "sport",
-      "titre": "Fléchettes : fin du rêve pour Greaves",
-      "texte": "Première femme à atteindre les huitièmes de finale du championnat du monde à l'Alexandra Palace de Londres, l'Anglaise Beau Greaves s'est inclinée mardi soir, 4 manches à 2, face à Rob Cross.",
-      "source": { "nom": "VAVEL (en anglais)", "url": "https://www.vavel.com/en/more-sport/2026/12/29/1285420-beau-greaves-vs-rob-cross-live-set-by-set-score-180s-and-world-darts-championship-updates.html" }
+      "titre": "Cyclo-cross : la surprise Desprez",
+      "texte": "À 19 ans, la Française Lison Desprez a pris mardi la 3e place de la manche de Coupe du monde à Besançon, derrière la Britannique Zoe Backstedt et la Néerlandaise Lucinda Brand. Chez les hommes, victoire du Néerlandais Tibor Del Grosso.",
+      "source": { "nom": "France 3 Bourgogne-Franche-Comté", "url": "https://france3-regions.franceinfo.fr/bourgogne-franche-comte/doubs/besancon/en-images-des-glissades-une-ambiance-de-folie-thibor-del-grosso-et-zoe-backsted-remportent-la-coupe-du-monde-de-cyclo-cross-a-besancon-3472937.html" }
     },
     {
       "id": "faits-divers",
