@@ -63,6 +63,7 @@ export function lienSur(url) {
 
 export const BONUS_PAR_JOUR = 3;
 export const FAMILLE_TOUJOURS_EN_BONUS = 'Réflexion';
+export const QUESTIONS_PAR_JOUR = 5;
 
 // Les rubriques à rédiger : deux par famille, plus la question.
 // La première tourne entre les thèmes suivis, la seconde entre les autres thèmes de la famille :
@@ -120,16 +121,28 @@ export function melange(texte) {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
+// Les sujets qui portent le quiz, dans un ordre commun à tous.
+const rangCommun = (edition) => (a, b) => melange(`${edition.date}|${a.id}`) - melange(`${edition.date}|${b.id}`);
+export const sujetsQuiz = (edition) => edition.sections.filter((s) => questionValide(s.quiz)).sort(rangCommun(edition));
+
+const familleDe = (s) => RUBRIQUES.find((r) => r.id === s.id).groupe;
+const unParFamille = (sections) => sections.filter((s, i) => sections.findIndex((x) => familleDe(x) === familleDe(s)) === i);
+
+// Les sujets communs du jour : cinq familles, un sujet chacune. Le fil les montre d'abord,
+// pour que le quiz porte sur des infos lues tout en restant le même pour tout le monde.
+export const sujetsCommuns = (edition) => unParFamille(sujetsQuiz(edition)).slice(0, QUESTIONS_PAR_JOUR);
+
 // Le tirage d'une personne : un sujet par famille parmi ses thèmes, puis des bonus dans ce qui reste.
+// Un sujet commun passe devant l'autre sujet de sa famille.
 // « graine » est propre à chaque appareil : le tirage diffère d'une personne à l'autre,
 // mais ne bouge pas quand on recharge la page dans la journée.
 export function tirageDuJour(edition, themes, graine) {
-  const familleDe = (s) => RUBRIQUES.find((r) => r.id === s.id).groupe;
+  const communs = sujetsCommuns(edition);
   const rang = (s) => melange(`${graine}|${edition.date}|${s.id}`);
   const possibles = edition.sections
     .filter((s) => s.id !== 'question' && themes.includes(s.id))
-    .sort((a, b) => rang(a) - rang(b));
-  const principaux = possibles.filter((s, i) => possibles.findIndex((x) => familleDe(x) === familleDe(s)) === i);
+    .sort((a, b) => communs.includes(b) - communs.includes(a) || rang(a) - rang(b));
+  const principaux = unParFamille(possibles);
   const restants = possibles.filter((s) => !principaux.includes(s));
   const reflexion = restants.find((s) => familleDe(s) === FAMILLE_TOUJOURS_EN_BONUS);
   const bonus = [...(reflexion ? [reflexion] : []), ...restants.filter((s) => s !== reflexion)].slice(0, BONUS_PAR_JOUR);

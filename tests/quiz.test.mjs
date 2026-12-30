@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { verifierEdition } from '../docs/edition.mjs';
+import { RUBRIQUES, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
 import { QUESTIONS_PAR_JOUR, bonnes, preparerQuiz, repondre, totalPoints } from '../docs/quiz.mjs';
 import { basculerLike, ecrireCode, fusionner, lireCode, lireEtat } from '../docs/memoire.mjs';
 
@@ -17,6 +17,36 @@ test('cinq questions, les mêmes pour tout le monde sans favori', () => {
   assert.deepEqual(a, preparerQuiz(edition('2027-01-04'), [], 'b'));
   for (const q of a) assert.deepEqual([...q.ordre].sort(), [0, 1, 2, 3]);
   assert.deepEqual(preparerQuiz({ date: '2027-01-04', sections: [{ id: 'monde' }] }, aime, 'a'), []);
+});
+
+// Une vraie journée : deux sujets par famille et la question, qui n'a pas de quiz.
+const journee = (date) => ({ date, sections: themesDuJour([], date).map((id) => ({ id, titre: id, texte: 'x', ...(id !== 'question' && { quiz }) })) });
+const TOUS = RUBRIQUES.map((r) => r.id);
+const lus = (e, themes, graine) => { const t = tirageDuJour(e, themes, graine); return [...t.principaux, ...t.bonus].map((s) => s.id); };
+const posees = (e, themes, graine) => preparerQuiz(e, [], graine, themes).map((q) => q.id);
+
+test('le quiz porte sur des infos du fil, et reste le même pour tous ceux qui suivent tout', () => {
+  for (const date of jours) {
+    const e = journee(date);
+    const commun = posees(e, TOUS, 'a');
+    for (const graine of ['a', 'b', 'c', 'd']) {
+      assert.deepEqual(posees(e, TOUS, graine), commun);
+      assert.ok(commun.every((id) => lus(e, TOUS, graine).includes(id)), date);
+    }
+  }
+});
+
+test('un thème décoché n’est pas demandé, sauf si le fil est trop court pour cinq questions', () => {
+  const themes = TOUS.filter((id) => !['monde', 'politique', 'sport', 'faits-divers', 'societe', 'crypto', 'mode'].includes(id));
+  for (const date of jours) {
+    const e = journee(date);
+    const ids = posees(e, themes, 'a');
+    assert.equal(ids.length, QUESTIONS_PAR_JOUR);
+    assert.ok(ids.every((id) => lus(e, themes, 'a').includes(id)), date);
+    const court = posees(e, ['cinema', 'histoire'], 'a');
+    assert.equal(new Set(court).size, QUESTIONS_PAR_JOUR);
+    assert.deepEqual(court.slice(0, lus(e, ['cinema', 'histoire'], 'a').length).sort(), lus(e, ['cinema', 'histoire'], 'a').sort());
+  }
 });
 
 test('de temps en temps, une info gardée revient à la dernière place', () => {

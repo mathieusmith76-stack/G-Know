@@ -1,7 +1,7 @@
 // Le quiz du jour. Tout reste sur l'appareil ; ces fonctions ne touchent pas à la page.
-import { RUBRIQUES, melange, questionValide } from './edition.mjs';
+import { QUESTIONS_PAR_JOUR, RUBRIQUES, melange, questionValide, sujetsCommuns, sujetsQuiz, tirageDuJour } from './edition.mjs';
 
-export const QUESTIONS_PAR_JOUR = 5;
+export { QUESTIONS_PAR_JOUR };
 // Environ un jour sur trois, la dernière question vient d'une info gardée en favori.
 export const UN_SOUVENIR_SUR = 3;
 
@@ -26,12 +26,14 @@ function preparer(date, { id, titre, texte, quiz, en }) {
   };
 }
 
-// Les cinq questions communes sont les mêmes pour tout le monde : les scores se comparent.
-export function preparerQuiz(edition, likes, graine) {
-  const rang = (s) => melange(`${edition.date}|${s.id}`);
-  const communes = edition.sections
-    .filter((s) => questionValide(s.quiz))
-    .sort((a, b) => rang(a) - rang(b))
+// Cinq questions, sur les infos du fil : les sujets communs d'abord, donc les mêmes pour qui les suit tous.
+// Un thème décoché est remplacé par une autre info du fil ; un fil trop court est complété,
+// pour que chacun joue toujours sur cinq et que les scores se comparent.
+export function preparerQuiz(edition, likes, graine, themes = RUBRIQUES.map((r) => r.id)) {
+  const { principaux, bonus } = tirageDuJour(edition, themes, graine);
+  const fil = new Set([...principaux, ...bonus]);
+  const ordre = [...new Set([...sujetsCommuns(edition), ...sujetsQuiz(edition)])];
+  const communes = [...ordre.filter((s) => fil.has(s)), ...ordre.filter((s) => !fil.has(s))]
     .slice(0, QUESTIONS_PAR_JOUR)
     .map((s) => preparer(edition.date, s));
   const anciens = likes.filter((l) => questionValide(l.quiz) && l.date < edition.date);

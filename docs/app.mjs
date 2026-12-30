@@ -405,7 +405,7 @@ function afficherQuiz() {
   page.replaceChildren();
   if (!edition) return;
   const enCours = etat.quiz?.date === edition.date ? etat.quiz : null;
-  const partie = enCours ?? { date: edition.date, questions: preparerQuiz(edition, etat.likes, etat.graine), reponses: [] };
+  const partie = enCours ?? { date: edition.date, questions: preparerQuiz(edition, etat.likes, etat.graine, themes()), reponses: [] };
   if (!partie.questions.length) {
     page.append(el('p', 'vide', t('pasDeQuiz')), blocGroupes());
     return;
