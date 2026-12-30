@@ -3,11 +3,18 @@
 Chaque ligne ajoute du travail, donc de la consommation, à la tâche du matin.
 
 - societe
-- philosophie
-- psychologie
+- economie
+- entreprises
+- bourse
+- immobilier
 - sciences
 - astronomie
 - sante
 - inventions
 - climat
 - nature
+- mot
+- philosophie
+- psychologie
+- voyage
+- automobile

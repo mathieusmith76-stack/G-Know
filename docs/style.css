@@ -113,6 +113,9 @@ textarea { width: 100%; margin: .5rem 0; padding: .5rem; font: .9rem/1.4 system-
 .sciences, .astronomie, .inventions { --teinte: #1798c1; }
 .sante { --teinte: #d6455d; }
 .climat, .nature { --teinte: #4c9a5b; }
+.economie, .bourse, .immobilier { --teinte: #b8860b; }
+.mot { --teinte: #c2477a; }
+.voyage, .automobile { --teinte: #2a9d8f; }
 /* La question se lit comme une invitation à s'arrêter un moment. */
 .carte.question { text-align: center; }
 .carte.question h2 { font-style: italic; font-size: 1.4rem; }
