@@ -43,7 +43,7 @@ nav {
   display: flex;
   gap: .5rem;
   overflow-x: auto;
-  padding: .55rem 0;
+  padding: calc(.55rem + 3px) 0;
   background: var(--fond);
   scrollbar-width: none;
 }
@@ -57,7 +57,7 @@ nav a {
   text-decoration: none;
 }
 .carte {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: calc(4rem + 6px);
   margin-bottom: .65rem;
   padding: .7rem .9rem .6rem;
   border-radius: .9rem;
