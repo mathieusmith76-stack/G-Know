@@ -26,7 +26,7 @@ body {
   max-width: 38rem;
   /* En bas, la place de la barre flottante. */
   /* En haut, assez d'air pour que le logo et la date restent hors du flou de l'iPhone. */
-  padding: calc(env(safe-area-inset-top) + 1.35rem + 5px) .75rem calc(4.5rem + var(--bas-barre));
+  padding: calc(env(safe-area-inset-top) + 1.35rem + 10px) .75rem calc(4.5rem + var(--bas-barre));
   background: var(--fond);
   color: var(--texte);
   font: 1.05rem/1.55 system-ui, sans-serif;
