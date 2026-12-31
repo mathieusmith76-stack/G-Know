@@ -1,489 +1,489 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "sections": [
     {
+      "id": "faits-divers",
+      "titre": "Chute de 60 mètres dans le Gard",
+      "texte": "Mercredi 30 décembre, à Val-d’Aigoual, un automobiliste de 80 ans a quitté la route et chuté d’environ 60 mètres. Sa voiture a pris feu. Un témoin lui a fait un massage cardiaque, guidé à distance par les secours.",
+      "plus": "Les secours ont été alertés vers 8 heures. Dix-sept pompiers et le Samu sont intervenus pendant environ trois heures. Grièvement blessé, l’homme a été transporté en hélicoptère au CHU de Nîmes.",
+      "source": {
+        "nom": "France 3 Occitanie",
+        "url": "https://france3-regions.franceinfo.fr/occitanie/gard/ales/chute-de-60-metres-voiture-en-feu-et-massage-cardiaque-par-un-temoin-ce-que-l-on-sait-du-grave-accident-survenu-dans-les-cevennes-3473483.html"
+      },
+      "en": {
+        "titre": "A 60-metre fall in the Gard",
+        "texte": "On Wednesday 30 December, in Val-d’Aigoual, an 80-year-old driver left the road and fell about 60 metres. His car caught fire. A witness gave him heart massage, guided remotely by the emergency services.",
+        "plus": "Rescuers were alerted at around 8 a.m. Seventeen firefighters and the ambulance service worked for about three hours. Seriously injured, the man was flown by helicopter to Nîmes university hospital.",
+        "quiz": {
+          "question": "How did a witness help the driver who fell near Val-d’Aigoual, in the Gard?",
+          "choix": [
+            "With heart massage, guided remotely",
+            "By pulling him up with a rope",
+            "By driving him to hospital",
+            "By applying a tourniquet, unaided"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Comment un témoin a-t-il aidé l’automobiliste tombé près de Val-d’Aigoual, dans le Gard ?",
+        "choix": [
+          "Par un massage cardiaque, guidé à distance",
+          "En le remontant avec une corde",
+          "En le conduisant à l’hôpital",
+          "En posant un garrot, sans aide"
+        ],
+        "reponse": 0
+      }
+    },
+    {
       "id": "sport",
-      "titre": "Shiffrin : et de 111 !",
-      "texte": "L'Américaine Mikaela Shiffrin a remporté mardi le slalom de Gosau, en Autriche : sa 111e victoire en Coupe du monde de ski, un record. Sa compatriote Paula Moltzan finit 2e. La première Française, Caitlin McFarlane, est 9e.",
-      "plus": "Deuxième après la première manche, elle a fini par devancer Moltzan de 66 centièmes. C'est son 74e succès en slalom et le premier de sa saison, au lendemain d'un géant qu'elle n'avait pas terminé. Prochain rendez-vous à Flachau, en Autriche, les 4 et 5 janvier.",
+      "titre": "Lindvik s’envole à Oberstdorf",
+      "texte": "Saut à ski : le Norvégien Marius Lindvik a remporté le 29 décembre à Oberstdorf le premier concours de la Tournée des quatre tremplins, devant le Slovène Domen Prevc et l’Autrichien Stephan Embacher.",
+      "plus": "Lindvik a totalisé 308,4 points, soit 13,9 de plus que Prevc. Le Suisse Gregor Deschwanden a pris la quatrième place. La Tournée se poursuit à Garmisch-Partenkirchen le 1er janvier.",
       "source": {
-        "nom": "Sud Radio",
-        "url": "https://www.sudradio.fr/sport-rugby/sport/ski-mikaela-shiffrin-retrouve-la-victoire-a-gosau"
+        "nom": "RTS",
+        "url": "https://www.rts.ch/sport/autres-sports/2026/article/tournee-des-4-tremplins-gregor-deschwanden-4e-a-oberstdorf-29461818.html"
       },
       "en": {
-        "titre": "Shiffrin makes it 111!",
-        "texte": "American skier Mikaela Shiffrin won Tuesday's slalom in Gosau, Austria: her 111th World Cup win, a record. Her teammate Paula Moltzan came 2nd. The best French skier, Caitlin McFarlane, finished 9th.",
-        "plus": "Second after the first run, she went on to beat Moltzan by 0.66 seconds. It is her 74th slalom win and her first of the season, a day after a giant slalom she did not finish. Next stop: Flachau, Austria, on 4 and 5 January.",
+        "titre": "Lindvik soars in Oberstdorf",
+        "texte": "Ski jumping: on 29 December in Oberstdorf, Norway’s Marius Lindvik won the first event of the Four Hills Tournament, ahead of Slovenia’s Domen Prevc and Austria’s Stephan Embacher.",
+        "plus": "Lindvik scored 308.4 points, 13.9 more than Prevc. Switzerland’s Gregor Deschwanden came fourth. The tournament continues in Garmisch-Partenkirchen on 1 January.",
         "quiz": {
-          "question": "How many World Cup ski wins had Mikaela Shiffrin reached by the end of 2026, a record?",
+          "question": "In which sport is the Four Hills Tournament held?",
           "choix": [
-            "111",
-            "86",
-            "97",
-            "132"
+            "Ski jumping",
+            "Freestyle skiing",
+            "Snowboarding",
+            "Biathlon"
           ]
         }
       },
       "quiz": {
-        "question": "Combien de victoires en Coupe du monde de ski Mikaela Shiffrin a-t-elle atteint fin 2026, un record ?",
+        "question": "Dans quelle discipline se dispute la Tournée des quatre tremplins ?",
         "choix": [
-          "111",
-          "86",
-          "97",
-          "132"
+          "Le saut à ski",
+          "Le ski acrobatique",
+          "Le snowboard",
+          "Le biathlon"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "politique",
-      "titre": "Cyberattaques : Lecornu réagit",
-      "texte": "Face à une vague de cyberattaques « sans précédent », Sébastien Lecornu a promis ce mercredi que protéger l'informatique de l'État passerait avant le lancement de nouveaux services numériques.",
-      "plus": "Dernière cible en date : les sites de l'Assemblée nationale et des élections législatives. Le Premier ministre prévient que certains services pourront être suspendus par précaution, le temps de corriger des failles. Il annonce 130 millions d'euros du plan France 2030 pour détecter les attaques ; selon franceinfo, cette enveloppe n'est pas vraiment nouvelle.",
+      "id": "astronomie",
+      "titre": "2027, l’été de l’éclipse",
+      "texte": "Rendez-vous le 2 août 2027 : une éclipse totale de Soleil, parmi les plus longues du siècle, passera par le sud de l’Espagne et l’Afrique du Nord. La nuit tombera en plein jour pendant plus de 6 minutes au maximum.",
+      "plus": "La bande de totalité traversera notamment Tanger, Cadix, Malaga, Oran, puis la Libye et Louxor, en Égypte. La durée maximale, environ 6 minutes et 23 secondes, sera observée en Égypte.",
       "source": {
-        "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-ampleur-et-une-intensite-sans-precedent-face-a-la-vague-de-cyberattaques-en-france-sebastien-lecornu-promet-d-accelerer-la-securisation-des-systemes-informatiques-existants-de-l-etat_8349866.html"
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/%C3%89clipse_solaire_du_2_ao%C3%BBt_2027"
       },
       "en": {
-        "titre": "Cyberattacks: Lecornu responds",
-        "texte": "Faced with an “unprecedented” wave of cyberattacks, French Prime Minister Sébastien Lecornu pledged this Wednesday that protecting the state's IT systems would come before launching new digital services.",
-        "plus": "The latest targets were the websites of the National Assembly and the legislative elections. The Prime Minister warns that some services may be suspended as a precaution while flaws are fixed. He announced 130 million euros from the France 2030 plan to detect attacks; according to franceinfo, this money is not really new.",
+        "titre": "2027, the summer of the eclipse",
+        "texte": "Save the date, 2 August 2027: a total solar eclipse, among the longest of the century, will cross southern Spain and North Africa. Day will turn to night for more than 6 minutes at most.",
+        "plus": "The path of totality will cross Tangier, Cadiz, Malaga and Oran among others, then Libya and Luxor in Egypt. The longest duration, about 6 minutes 23 seconds, will be seen in Egypt.",
         "quiz": {
-          "question": "Facing cyberattacks, what priority did Sébastien Lecornu give French ministries in late 2026?",
+          "question": "In which country will the total eclipse of 2 August 2027 last the longest?",
           "choix": [
-            "Securing existing systems",
-            "Launching new online services",
-            "Going back to paper forms",
-            "Handing websites to insurers"
+            "Egypt",
+            "Norway",
+            "Canada",
+            "Argentina"
           ]
         }
       },
       "quiz": {
-        "question": "Face aux cyberattaques, quelle priorité Sébastien Lecornu a-t-il fixée aux ministères fin 2026 ?",
+        "question": "Dans quel pays l’éclipse totale du 2 août 2027 durera-t-elle le plus longtemps ?",
         "choix": [
-          "Sécuriser les systèmes existants",
-          "Lancer de nouveaux services en ligne",
-          "Revenir aux formulaires papier",
-          "Confier les sites à des assureurs"
+          "En Égypte",
+          "En Norvège",
+          "Au Canada",
+          "En Argentine"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "sciences",
-      "titre": "Un géant plus vieux que l’Himalaya",
-      "texte": "Des géologues ont reconstitué une chaîne de montagnes disparue, formée il y a environ 600 millions d’années : plus de 6 000 km de long, des sommets proches de ceux de l’Himalaya. Ce serait peut-être la plus imposante de l’histoire de la Terre.",
-      "plus": "Appelée orogène est-africain, elle s'est élevée lors de l'assemblage du supercontinent Gondwana. Pour l'estimer, les chercheurs ont analysé des calcaires marins : en s'érodant, les montagnes modifient la chimie de l'océan. Les nutriments ainsi apportés auraient favorisé l'évolution des premiers animaux.",
+      "id": "climat",
+      "titre": "2026, année record en France",
+      "texte": "Selon le bilan publié le 3 décembre par Météo-France, 2026 est l’année la plus chaude jamais mesurée en France depuis 1900 : environ 15 °C de moyenne, soit 2 °C au-dessus de la normale. L’ancien record datait de 2022.",
+      "plus": "L’été a lui aussi été le plus chaud jamais enregistré. La saison des feux a été la plus sévère connue : plus de 100 000 hectares brûlés, contre 30 000 en 2025. Ces chiffres restent provisoires.",
       "source": {
-        "nom": "Futura",
-        "url": "https://www.futura-sciences.com/planete/actualites/geologie-geologues-retrouvent-traces-chaine-montagnes-plus-grande-himalaya-reconstituent-ce-pourrait-etre-plus-imposante-histoire-terre-140575/"
+        "nom": "Météo-France",
+        "url": "https://meteofrance.com/actualites/bilan-climatique-de-lannee-2026-annee-la-plus-chaude-jamais-enregistree-en-france"
       },
       "en": {
-        "titre": "A giant older than the Himalayas",
-        "texte": "Geologists have pieced together a vanished mountain range formed about 600 million years ago: over 6,000 km long, with peaks close to Himalayan heights. It may have been the mightiest in Earth’s history.",
-        "plus": "Known as the East African Orogen, it rose as the supercontinent Gondwana was coming together. To gauge its size, researchers analysed marine limestones: as mountains erode, they change the chemistry of the ocean. The nutrients released may have helped the first animals evolve.",
+        "titre": "2026, a record year in France",
+        "texte": "According to Météo-France’s review published on 3 December, 2026 is the hottest year measured in France since 1900: an average of about 15 °C, 2 °C above normal. The previous record dated from 2022.",
+        "plus": "Summer was also the hottest on record. The fire season was the most severe ever known: more than 100,000 hectares burned, against 30,000 in 2025. These figures are still provisional.",
         "quiz": {
-          "question": "How long was the vanished 600-million-year-old mountain range that geologists reconstructed?",
+          "question": "Which year held France’s heat record before 2026?",
           "choix": [
-            "Over 6,000 km",
-            "About 600 km",
-            "About 2,000 km",
-            "Over 20,000 km"
+            "2022",
+            "2003",
+            "2018",
+            "2024"
           ]
         }
       },
       "quiz": {
-        "question": "Quelle longueur atteignait la chaîne de montagnes disparue, vieille de 600 millions d’années, reconstituée par des géologues ?",
+        "question": "Quelle année détenait le record de chaleur en France avant 2026 ?",
         "choix": [
-          "Plus de 6 000 km",
-          "Environ 600 km",
-          "Environ 2 000 km",
-          "Plus de 20 000 km"
+          "2022",
+          "2003",
+          "2018",
+          "2024"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "sante",
-      "titre": "Cancer du pancréas : un espoir",
-      "texte": "La Haute Autorité de santé a dit oui, ce 30 décembre, au remboursement du Rasonque, un comprimé contre le cancer du pancréas métastatique. Il fait passer la survie médiane d'environ 6 à 13 mois.",
-      "plus": "Ce n'est pas une guérison. Le traitement vise les adultes dont le cancer s'est propagé et qui ont déjà reçu au moins un traitement, le plus souvent une chimiothérapie. Pris une fois par jour, il bloque un signal dont la tumeur a besoin pour grossir. Selon le ministre de la Santé, il devrait être disponible début janvier.",
+      "id": "bourse",
+      "titre": "CAC 40 : +3 % avant la fin",
+      "texte": "Mercredi 30 décembre, le CAC 40 a fini à 8 405 points (+0,11 %), dans des échanges très calmes. À une séance de la fin de l’année, l’indice de la Bourse de Paris gagne 3,1 % sur 2026.",
+      "plus": "STMicroelectronics signe la meilleure hausse annuelle de l’indice (+88 %). Le luxe a en revanche beaucoup pesé : Kering perd environ 50 %, Hermès 43 % et LVMH 42 %. Ce 31 décembre, la Bourse ferme dès 14 heures.",
       "source": {
-        "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/sante/cancer/prix-disponibilite-esperance-de-vie-quatre-questions-sur-le-rasonque-ce-traitement-contre-le-cancer-du-pancreas-qui-vient-d-obtenir-le-feu-vert-de-la-haute-autorite-de-sante_8349677.html"
+        "nom": "MoneyVox",
+        "url": "https://www.moneyvox.fr/bourse/actualites/111938/le-cac-40-en-legere-hausse-kering-et-stellantis-souffrent-le-journal-de-la-bourse-du-mercredi-30-decembre-2026"
       },
       "en": {
-        "titre": "Pancreatic cancer: new hope",
-        "texte": "On 30 December, France's health authority backed reimbursement of Rasonque, a pill for metastatic pancreatic cancer. It raises median survival from about 6 to 13 months.",
-        "plus": "It is not a cure. The treatment is for adults whose cancer has spread and who have already had at least one treatment, usually chemotherapy. Taken once a day, it blocks a signal the tumour needs to grow. According to the health minister, it should be available in early January.",
+        "titre": "CAC 40: up 3% near year end",
+        "texte": "On Wednesday 30 December, the CAC 40 closed at 8,405 points (+0.11%) in very quiet trading. With one session left, the Paris stock index is up 3.1% over 2026.",
+        "plus": "STMicroelectronics posted the index’s best annual rise (+88%). Luxury, however, weighed heavily: Kering is down about 50%, Hermès 43% and LVMH 42%. On 31 December, the market closes early, at 2 p.m.",
         "quiz": {
-          "question": "Which cancer is treated by Rasonque, a pill approved in France in late 2026?",
+          "question": "Which sector weighed heavily on the CAC 40 in 2026?",
           "choix": [
-            "Pancreatic cancer",
-            "Lung cancer",
-            "Skin cancer",
-            "Colon cancer"
+            "Luxury",
+            "Energy",
+            "Chips",
+            "Health"
           ]
         }
       },
       "quiz": {
-        "question": "Contre quel cancer est utilisé le Rasonque, comprimé approuvé en France fin 2026 ?",
+        "question": "Quel secteur a fortement pesé sur le CAC 40 en 2026 ?",
         "choix": [
-          "Le cancer du pancréas",
-          "Le cancer du poumon",
-          "Le cancer de la peau",
-          "Le cancer du côlon"
+          "Le luxe",
+          "L’énergie",
+          "Les puces électroniques",
+          "La santé"
         ],
         "reponse": 0
       }
     },
     {
       "id": "entreprises",
-      "titre": "Ardian s'offre du réseau belge",
-      "texte": "Le fonds d'investissement français Ardian va racheter 56,8 % de Wyre, un réseau internet à haut débit en Belgique. Le vendeur, le groupe Liberty Global, doit en tirer 711 millions d'euros.",
-      "plus": "L'accord a été annoncé mardi 29 décembre. Wyre était une coentreprise belge dans laquelle Liberty Global détenait la majorité : c'est toute cette participation qui passe à Ardian, un fonds de capital-investissement, c'est-à-dire spécialisé dans les entreprises non cotées en Bourse.",
+      "titre": "Batteries : Stellantis vend",
+      "texte": "Stellantis a accepté de céder à Samsung SDI ses 49 % dans StarPlus Energy, leur coentreprise de batteries aux États-Unis, pour 812 millions de dollars, a rapporté Reuters mercredi 30 décembre.",
+      "plus": "Par cette vente, le constructeur automobile cherche à renforcer sa flexibilité financière.",
       "source": {
         "nom": "Boursorama (Reuters)",
-        "url": "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-9e1cfac414248d6bef533eaf71c1c062"
+        "url": "https://www.boursorama.com/bourse/actualites/offres-du-jour-fusions-et-acquisitions-e366582f641407726423c8c4254dade8"
       },
       "en": {
-        "titre": "Ardian buys into a Belgian network",
-        "texte": "French investment fund Ardian is to buy 56.8% of Wyre, a high-speed internet network in Belgium. The seller, Liberty Global, is set to receive 711 million euros.",
-        "plus": "The deal was announced on Tuesday 29 December. Wyre was a Belgian joint venture in which Liberty Global held the majority: that whole stake now goes to Ardian, a private equity firm, meaning one that specialises in companies not listed on the stock market.",
+        "titre": "Batteries: Stellantis sells",
+        "texte": "Stellantis has agreed to sell its 49% stake in StarPlus Energy, its US battery joint venture with Samsung SDI, to that partner for 812 million dollars, Reuters reported on Wednesday 30 December.",
+        "plus": "With this sale, the carmaker aims to strengthen its financial flexibility.",
         "quiz": {
-          "question": "Which French investment fund announced in late 2026 that it would buy most of Wyre, a Belgian internet network?",
+          "question": "To which partner is Stellantis selling its share of the StarPlus Energy battery venture?",
           "choix": [
-            "Ardian",
-            "Eurazeo",
-            "PAI Partners",
-            "Antin"
+            "Samsung SDI",
+            "CATL",
+            "LG",
+            "Panasonic"
           ]
         }
       },
       "quiz": {
-        "question": "Quel fonds d’investissement français a annoncé fin 2026 le rachat de la majorité de Wyre, un réseau internet belge ?",
+        "question": "À quel partenaire Stellantis vend-il sa part dans la coentreprise de batteries StarPlus Energy ?",
         "choix": [
-          "Ardian",
-          "Eurazeo",
-          "PAI Partners",
-          "Antin"
-        ],
-        "reponse": 0
-      }
-    },
-    {
-      "id": "economie",
-      "titre": "TGV : +1,5 % en 2027",
-      "texte": "La SNCF augmentera les billets de TGV Inoui de 1,5 % en moyenne en 2027, moins que l'inflation. Les tarifs Ouigo et le prix des cartes Avantage ne bougent pas.",
-      "plus": "L'annonce date du 29 décembre. Il s'agit d'une moyenne : les prix continuent de grimper à mesure que le train se remplit. France Télévisions a ainsi vu un aller-retour Paris-Marseille passer de 203 euros à l'ouverture des ventes à 224 euros dix jours avant le départ. Réserver tôt reste donc souvent avantageux.",
-      "source": {
-        "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/economie/transports/sncf/sncf-une-legere-hausse-des-tarifs-des-tgv-inoui-en-2027_8349623.html"
-      },
-      "en": {
-        "titre": "TGV fares: +1.5% in 2027",
-        "texte": "French rail company SNCF will raise TGV Inoui fares by 1.5% on average in 2027, less than inflation. Ouigo low-cost fares and the price of Avantage discount cards will not change.",
-        "plus": "The announcement was made on 29 December. This is an average: prices still climb as a train fills up. France Télévisions saw a Paris-Marseille return go from 203 euros when sales opened to 224 euros ten days before departure. Booking early therefore often pays off.",
-        "quiz": {
-          "question": "By how much on average did SNCF say TGV Inoui fares would rise in 2027?",
-          "choix": [
-            "1.5%",
-            "5%",
-            "8%",
-            "12%"
-          ]
-        }
-      },
-      "quiz": {
-        "question": "De combien la SNCF a-t-elle annoncé augmenter en moyenne les billets de TGV Inoui en 2027 ?",
-        "choix": [
-          "1,5 %",
-          "5 %",
-          "8 %",
-          "12 %"
+          "Samsung SDI",
+          "CATL",
+          "LG",
+          "Panasonic"
         ],
         "reponse": 0
       }
     },
     {
       "id": "histoire",
-      "titre": "1922 : naissance de l'URSS",
-      "texte": "Le 30 décembre 1922 naît officiellement l'Union des républiques socialistes soviétiques. Cet immense État, né de la révolution russe, pèsera sur tout le XXe siècle avant de disparaître en 1991.",
-      "plus": "Au départ, l'Union réunit la Russie, l'Ukraine, la Biélorussie et la Transcaucasie. Elle finit par compter quinze républiques et devient le plus vaste État du monde, à cheval sur onze fuseaux horaires. Elle disparaît fin décembre 1991 ; la Russie reprend alors son siège au Conseil de sécurité de l'ONU.",
+      "titre": "1999 : le canal au Panama",
+      "texte": "Le 31 décembre 1999, à midi, les États-Unis remettent le canal de Panama au Panama. Le petit pays prend alors le contrôle complet de cette voie entre l’Atlantique et le Pacifique, ouverte en 1914.",
+      "plus": "Ce transfert avait été prévu par les traités signés en 1977, négociés côté panaméen par le général Omar Torrijos. Le canal, long d’environ 77 kilomètres, avait été commencé par les Français avant d’être achevé par les Américains.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Union_des_r%C3%A9publiques_socialistes_sovi%C3%A9tiques"
+        "url": "https://fr.wikipedia.org/wiki/Canal_de_Panama"
       },
       "en": {
-        "titre": "1922: the USSR is born",
-        "texte": "On 30 December 1922 the Union of Soviet Socialist Republics was officially born. This vast state, a product of the Russian Revolution, shaped the whole 20th century before disappearing in 1991.",
-        "plus": "At first, the Union brought together Russia, Ukraine, Byelorussia and Transcaucasia. It ended up with fifteen republics and became the largest state in the world, spanning eleven time zones. It disappeared in late December 1991; Russia then took over its seat on the UN Security Council.",
+        "titre": "1999: the canal goes to Panama",
+        "texte": "At noon on 31 December 1999, the United States handed the Panama Canal over to Panama. The small country took full control of this route between the Atlantic and the Pacific, opened in 1914.",
+        "plus": "The transfer had been set by treaties signed in 1977, negotiated on the Panamanian side by General Omar Torrijos. The canal, about 77 kilometres long, was begun by the French and completed by the Americans.",
         "quiz": {
-          "question": "In which year was the USSR officially founded?",
+          "question": "In what year did the Panama Canal come under Panama’s control?",
           "choix": [
-            "1922",
-            "1917",
-            "1905",
-            "1945"
+            "1999",
+            "1914",
+            "1956",
+            "1977"
           ]
         }
       },
       "quiz": {
-        "question": "En quelle année l’URSS est-elle officiellement née ?",
+        "question": "En quelle année le canal de Panama est-il passé sous contrôle du Panama ?",
         "choix": [
-          "1922",
-          "1917",
-          "1905",
-          "1945"
+          "1999",
+          "1914",
+          "1956",
+          "1977"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "geographie",
-      "titre": "Baïkal, le lac des records",
-      "texte": "En Sibérie, le lac Baïkal plonge jusqu'à 1 642 mètres. Vieux d'environ 25 millions d'années, c'est le plus ancien lac du monde, et il contient à lui seul près de 20 % de l'eau douce de surface de la planète.",
-      "plus": "Plus de 300 rivières l'alimentent, mais une seule en sort : l'Angara. On y trouve de nombreuses espèces qui n'existent nulle part ailleurs, comme le nerpa, un phoque d'eau douce. Le lac est inscrit au patrimoine mondial de l'Unesco depuis 1996.",
+      "id": "archeologie",
+      "titre": "L’ordinateur des Grecs",
+      "texte": "En 1901, on remonte d’une épave, près de l’île grecque d’Anticythère, des fragments de bronze. C’est un mécanisme à engrenages vieux d’environ 2 000 ans, capable de prévoir les éclipses !",
+      "plus": "Actionnée par une manivelle, la machine d’Anticythère montrait les mouvements du Soleil, de la Lune et des planètes visibles à l’œil nu. Une trentaine de roues dentées ont été identifiées.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Lac_Ba%C3%AFkal"
+        "url": "https://fr.wikipedia.org/wiki/Machine_d%27Anticyth%C3%A8re"
       },
       "en": {
-        "titre": "Baikal, the record-breaking lake",
-        "texte": "In Siberia, Lake Baikal plunges to 1,642 metres. About 25 million years old, it is the oldest lake in the world, and on its own it holds nearly 20% of the planet's surface fresh water.",
-        "plus": "More than 300 rivers feed it, but only one flows out: the Angara. It is home to many species found nowhere else, such as the nerpa, a freshwater seal. The lake has been on UNESCO's World Heritage list since 1996.",
+        "titre": "The Greeks’ computer",
+        "texte": "In 1901, bronze fragments were brought up from a wreck near the Greek island of Antikythera. They belong to a geared mechanism about 2,000 years old that could predict eclipses!",
+        "plus": "Driven by a hand crank, the Antikythera mechanism showed the movements of the Sun, the Moon and the planets visible to the naked eye. About thirty gear wheels have been identified.",
         "quiz": {
-          "question": "Which lake alone holds nearly 20% of the world’s surface fresh water?",
+          "question": "What could the Antikythera mechanism, found in a Greek wreck, predict?",
           "choix": [
-            "Lake Baikal",
-            "Lake Superior",
-            "Lake Tanganyika",
-            "Lake Victoria"
+            "Eclipses",
+            "Earthquakes",
+            "Epidemics",
+            "Harvests"
           ]
         }
       },
       "quiz": {
-        "question": "Quel lac contient à lui seul près de 20 % de l’eau douce de surface de la planète ?",
+        "question": "Que permettait de prévoir la machine d’Anticythère, trouvée dans une épave grecque ?",
         "choix": [
-          "Le lac Baïkal",
-          "Le lac Supérieur",
-          "Le lac Tanganyika",
-          "Le lac Victoria"
+          "Les éclipses",
+          "Les séismes",
+          "Les épidémies",
+          "Les récoltes"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "philosophie",
+      "titre": "Héraclite : tout coule",
+      "texte": "« On ne peut entrer deux fois dans le même fleuve. » Pour Héraclite, penseur grec, l’eau a changé quand on y revient : tout est en mouvement, rien ne reste identique. Une idée à méditer au moment de changer d’année.",
+      "plus": "Né à Éphèse vers 540 avant notre ère, Héraclite voit le monde comme un devenir permanent, animé par la tension entre les contraires. Il prend le feu pour principe. Parménide soutiendra au contraire que l’être ne change pas.",
+      "source": {
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/H%C3%A9raclite"
+      },
+      "en": {
+        "titre": "Heraclitus: everything flows",
+        "texte": "“You cannot step into the same river twice.” For the Greek thinker Heraclitus, the water has changed when you return: everything moves, nothing stays the same. Food for thought as the year turns.",
+        "plus": "Born in Ephesus around 540 BC, Heraclitus saw the world as constant becoming, driven by the tension between opposites. He took fire as its principle. Parmenides would argue instead that being does not change.",
+        "quiz": {
+          "question": "Which Greek thinker is linked to the idea that you cannot step into the same river twice?",
+          "choix": [
+            "Heraclitus",
+            "Parmenides",
+            "Epicurus",
+            "Thales"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Quel penseur grec est associé à l’idée qu’on n’entre pas deux fois dans le même fleuve ?",
+        "choix": [
+          "Héraclite",
+          "Parménide",
+          "Épicure",
+          "Thalès"
         ],
         "reponse": 0
       }
     },
     {
       "id": "citation",
-      "titre": "Montaigne et l'amitié",
-      "texte": "« Parce que c'était lui, parce que c'était moi. » Dans ses Essais, Montaigne explique ainsi son amitié avec La Boétie : quand on lui demande pourquoi il l'aimait, il ne trouve pas d'autre réponse.",
-      "plus": "La phrase se trouve au chapitre « De l'amitié », au livre I des Essais. La Boétie, auteur du Discours de la servitude volontaire, mourut en 1563, et Montaigne en resta très marqué. La célèbre formule n'est pas venue d'un jet : il l'a ajoutée plus tard, dans la marge de son exemplaire.",
+      "titre": "Lamartine arrête le temps",
+      "texte": "« Ô temps, suspends ton vol ! et vous, heures propices, suspendez votre cours ! » Ces vers du « Lac », de Lamartine, tombent à pic pour un soir de réveillon.",
+      "plus": "Le poème fait partie des Méditations poétiques, parues en 1820. La strophe continue ainsi : « Laissez-nous savourer les rapides délices des plus beaux de nos jours ! »",
       "source": {
-        "nom": "Wikiquote",
-        "url": "https://fr.wikiquote.org/wiki/Michel_de_Montaigne"
+        "nom": "Wikisource",
+        "url": "https://fr.wikisource.org/wiki/%C5%92uvres_compl%C3%A8tes_de_Lamartine_(1860)/Tome_1/Le_Lac"
       },
       "en": {
-        "titre": "Montaigne on friendship",
-        "texte": "\"Because it was he, because it was I.\" That is how Montaigne, in his Essays, explains his friendship with La Boétie: asked why he loved him, he finds no other answer.",
-        "plus": "The line comes from the chapter “Of Friendship”, in Book I of the Essays. La Boétie, author of the Discourse on Voluntary Servitude, died in 1563, and it left a deep mark on Montaigne. The famous phrase did not come all at once: he added it later, in the margin of his own copy.",
+        "titre": "Lamartine stops time",
+        "texte": "“O time, suspend your flight! and you, propitious hours, suspend your course!” These lines from Lamartine’s poem “The Lake” are just right for New Year’s Eve.",
+        "plus": "The poem belongs to the Poetic Meditations, published in 1820. The stanza goes on: “Let us savour the fleeting delights of the finest of our days!”",
         "quiz": {
-          "question": "“Because it was he, because it was I”: which friend was Montaigne writing about?",
+          "question": "Which poet wrote “O time, suspend your flight!”?",
           "choix": [
-            "La Boétie",
-            "Rabelais",
-            "Ronsard",
-            "Du Bellay"
+            "Lamartine",
+            "Victor Hugo",
+            "Baudelaire",
+            "Musset"
           ]
         }
       },
       "quiz": {
-        "question": "« Parce que c’était lui, parce que c’était moi » : de quel ami Montaigne parle-t-il ?",
+        "question": "Quel poète a écrit « Ô temps, suspends ton vol ! » ?",
         "choix": [
-          "La Boétie",
-          "Rabelais",
-          "Ronsard",
-          "Du Bellay"
+          "Lamartine",
+          "Victor Hugo",
+          "Baudelaire",
+          "Musset"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "psychologie",
-      "titre": "Plus on voit, plus on aime",
-      "texte": "C’est l’effet de simple exposition, décrit par Robert Zajonc en 1968 : revoir une chose suffit souvent à la rendre plus sympathique. Dans son expérience, les mots inventés vus le plus souvent étaient jugés les plus positifs.",
-      "plus": "Les mots, présentés comme du turc, apparaissaient jusqu'à 25 fois. L'effet se produit même quand l'image passe trop vite pour être perçue consciemment. Une explication : ce qu'on a déjà vu est traité plus facilement par le cerveau, et cette aisance paraît agréable. La publicité en joue en répétant ses messages.",
+      "id": "livre",
+      "titre": "Candide et son jardin",
+      "texte": "« Cela est bien dit, répondit Candide, mais il faut cultiver notre jardin. » C’est la dernière phrase du conte de Voltaire. Après bien des malheurs, son héros préfère agir plutôt que discuter sans fin.",
+      "plus": "Publié à Genève en janvier 1759, Candide ou l’Optimisme se présente comme traduit d’un certain docteur Ralph, un pseudonyme de Voltaire. La réplique finale répond au philosophe Pangloss, pour qui tout va au mieux.",
+      "source": {
+        "nom": "Wikisource",
+        "url": "https://fr.wikisource.org/wiki/Candide,_ou_l%E2%80%99Optimisme/Garnier_1877/Chapitre_30"
+      },
+      "en": {
+        "titre": "Candide and his garden",
+        "texte": "“That is well said, replied Candide, but we must cultivate our garden.” This is the last sentence of Voltaire’s tale. After many misfortunes, its hero would rather act than argue endlessly.",
+        "plus": "Published in Geneva in January 1759, Candide, or Optimism claims to be translated from one Doctor Ralph, a pen name of Voltaire. The closing line answers the philosopher Pangloss, for whom all is for the best.",
+        "quiz": {
+          "question": "Which piece of advice ends Voltaire’s “Candide”?",
+          "choix": [
+            "“We must cultivate our garden”",
+            "“We must travel the world”",
+            "“We must listen to our heart”",
+            "“We must learn to forgive”"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "Par quel conseil se termine « Candide », de Voltaire ?",
+        "choix": [
+          "« Il faut cultiver notre jardin »",
+          "« Il faut parcourir le monde »",
+          "« Il faut écouter son cœur »",
+          "« Il faut savoir pardonner »"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "musique",
+      "titre": "Vienne prépare sa valse",
+      "texte": "Demain, le concert du Nouvel An de Vienne, diffusé dans 90 pays, sera dirigé par le chef Tugan Sokhiev. La tradition est née fin décembre 1939, sous la baguette de Clemens Krauss.",
+      "plus": "Le tout premier concert fut donné les 30 et 31 décembre 1939. Son audience est aujourd’hui estimée à 50 millions de personnes, ce qui en fait un des grands rendez-vous musicaux d’Europe, derrière le concours Eurovision.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Effet_de_simple_exposition"
+        "url": "https://fr.wikipedia.org/wiki/Concert_du_nouvel_an_%C3%A0_Vienne"
       },
       "en": {
-        "titre": "The more we see, the more we like",
-        "texte": "This is the mere exposure effect, described by Robert Zajonc in 1968: simply seeing something again often makes us like it more. In his experiment, the made-up words seen most often were rated most positive.",
-        "plus": "The words, presented as Turkish, appeared up to 25 times. The effect occurs even when an image flashes by too quickly to be consciously seen. One explanation: the brain processes what it has already seen more easily, and that ease feels pleasant. Advertising plays on this by repeating its messages.",
+        "titre": "Vienna gets ready to waltz",
+        "texte": "Tomorrow, the Vienna New Year’s Concert, broadcast in 90 countries, will be conducted by Tugan Sokhiev. The tradition began in late December 1939, under the baton of Clemens Krauss.",
+        "plus": "The very first concert was given on 30 and 31 December 1939. Its audience is now estimated at 50 million people, making it one of Europe’s great musical events, behind the Eurovision Song Contest.",
         "quiz": {
-          "question": "What do we call liking something more because we have seen it often?",
+          "question": "Who conducts the 2027 New Year’s Concert in Vienna?",
           "choix": [
-            "The mere-exposure effect",
-            "The Pygmalion effect",
-            "The halo effect",
-            "The placebo effect"
+            "Tugan Sokhiev",
+            "Clemens Krauss",
+            "Riccardo Muti",
+            "Gustavo Dudamel"
           ]
         }
       },
       "quiz": {
-        "question": "Comment appelle-t-on le fait d’apprécier davantage une chose parce qu’on l’a souvent vue ?",
+        "question": "Qui dirige le concert du Nouvel An 2027 à Vienne ?",
         "choix": [
-          "L’effet de simple exposition",
-          "L’effet Pygmalion",
-          "L’effet de halo",
-          "L’effet placebo"
+          "Tugan Sokhiev",
+          "Clemens Krauss",
+          "Riccardo Muti",
+          "Gustavo Dudamel"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "mot",
-      "titre": "Réveillon",
-      "texte": "Le réveillon est ce repas de fête pris en famille ou entre amis, qui mène jusqu'à minuit, à Noël ou au Nouvel An. Le mot vient de « réveil » : c'est le repas pour lequel on reste éveillé. À ressortir demain soir !",
-      "plus": "Le mot a donné le verbe « réveillonner », c'est-à-dire faire le réveillon, et même « réveillonneur », pour celui ou celle qui y participe. On parle surtout de deux soirées : le réveillon de Noël, le 24 décembre, et celui de la Saint-Sylvestre, le 31.",
+      "id": "voyage",
+      "titre": "12 raisins à Madrid",
+      "texte": "Ce soir en Espagne, on avale un grain de raisin à chacun des douze coups de minuit, pour avoir de la chance. À Madrid, des milliers de personnes le font à la Puerta del Sol, devant l’horloge.",
+      "plus": "La coutume s’est répandue en 1909 : après des récoltes très abondantes à Alicante et Murcie, des producteurs ont vendu des « raisins de la chance » pour écouler leurs stocks. La pratique était déjà mentionnée dans les années 1890.",
       "source": {
-        "nom": "Wiktionnaire",
-        "url": "https://fr.wiktionary.org/wiki/r%C3%A9veillon"
+        "nom": "Équinox",
+        "url": "https://www.equinoxmagazine.fr/2025/12/31/pourquoi-les-espagnols-mangent-12-grains-de-raisin-pour-le-nouvel-an/"
       },
       "en": {
-        "titre": "Réveillon",
-        "texte": "In French, a \"réveillon\" is the festive meal with family or friends that runs up to midnight at Christmas or New Year. The word comes from \"réveil\", waking: it is the meal you stay awake for.",
-        "plus": "The word gave rise to the French verb “réveillonner”, meaning to celebrate a réveillon, and even “réveillonneur”, for someone who takes part. It mainly refers to two evenings: Christmas Eve, on 24 December, and New Year's Eve, on the 31st.",
+        "titre": "12 grapes in Madrid",
+        "texte": "Tonight in Spain, people swallow one grape at each of the twelve strokes of midnight, for luck. In Madrid, thousands do it at the Puerta del Sol, in front of the clock.",
+        "plus": "The custom spread in 1909: after bumper harvests in Alicante and Murcia, growers sold “lucky grapes” to clear their stocks. The practice was already mentioned in the 1890s.",
         "quiz": {
-          "question": "Where does the French word “réveillon” (a festive late dinner) come from?",
+          "question": "What do Spaniards eat at the twelve strokes of midnight on New Year’s Eve?",
           "choix": [
-            "From “réveil”: you stay awake",
-            "From the veal served at the meal",
-            "From an ancient Roman feast",
-            "From the name of a cook"
+            "Twelve grapes",
+            "Twelve lentils",
+            "Twelve olives",
+            "Twelve almonds"
           ]
         }
       },
       "quiz": {
-        "question": "D’où vient le mot « réveillon » ?",
+        "question": "Que mangent les Espagnols aux douze coups de minuit du Nouvel An ?",
         "choix": [
-          "De « réveil » : on reste éveillé",
-          "Du veau servi à ce repas",
-          "D’une ancienne fête romaine",
-          "Du nom d’un cuisinier"
+          "Douze grains de raisin",
+          "Douze lentilles",
+          "Douze olives",
+          "Douze amandes"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "series",
-      "titre": "Emily fait ses adieux en tête",
-      "texte": "La 6e et dernière saison d'« Emily in Paris » a pris la 1re place mondiale des séries en anglais sur Netflix : 12,7 millions de vues du 21 au 27 décembre. En France, elle n'est que 3e.",
-      "plus": "La série figure dans le top 10 de 92 pays et arrive première dans 51. Netflix obtient le nombre de vues en divisant les heures regardées, ici 77,5 millions, par la durée de la saison, un peu plus de six heures. En France, elle est devancée par « Les caméras cachées » de François Damiens et la saison 2 de « La Cage ».",
-      "source": {
-        "nom": "Méditerranée",
-        "url": "https://www.mediaterranee.com/3032026-la-saison-6-d-emily-paris-cumule-127-millions-de-vues-sur-netflix.html"
-      },
-      "en": {
-        "titre": "Emily bows out on top",
-        "texte": "The 6th and final season of “Emily in Paris” topped Netflix's global chart for English-language series: 12.7 million views from 21 to 27 December. In France, it only ranks 3rd.",
-        "plus": "The series is in the top 10 in 92 countries and ranks first in 51. Netflix gets the number of views by dividing hours watched, here 77.5 million, by the season's running time, just over six hours. In France, it trails François Damiens' hidden-camera show and season 2 of “La Cage”.",
-        "quiz": {
-          "question": "Which show topped Netflix’s global English-language chart in late 2026 with its sixth and final season?",
-          "choix": [
-            "Emily in Paris",
-            "Stranger Things",
-            "Lupin",
-            "The Crown"
-          ]
-        }
-      },
-      "quiz": {
-        "question": "Quelle série a pris fin 2026 la 1re place mondiale sur Netflix (en anglais) avec sa 6e et dernière saison ?",
-        "choix": [
-          "Emily in Paris",
-          "Stranger Things",
-          "Lupin",
-          "The Crown"
-        ],
-        "reponse": 0
-      }
-    },
-    {
-      "id": "automobile",
-      "titre": "Volkswagen ressuscite la Up",
-      "texte": "La future petite électrique de Volkswagen s'appellera ID. Up, a confirmé la marque mardi. Elle reprend le nom de sa petite citadine up! et doit sortir en 2027. Le prix n'a pas encore été annoncé.",
-      "plus": "Le nom avait disparu avec la fin de la up!, en 2023. Le concept qui l'annonce mesurait 3,88 m, offrait quatre places et promettait au moins 250 km d'autonomie. Un prix d'environ 20 000 euros avait été évoqué en 2025, sans être répété. Elle devrait se placer sous l'ID. Polo, et face à la Renault Twingo.",
-      "source": {
-        "nom": "Le Nouvel Automobiliste",
-        "url": "https://lenouvelautomobiliste.fr/actualites/volkswagen-id-up-nom-officiel-2027"
-      },
-      "en": {
-        "titre": "Volkswagen brings back the Up",
-        "texte": "Volkswagen's coming small electric car will be called the ID. Up, the brand confirmed on Tuesday. It revives the name of its little up! city car and is due in 2027. The price has not been announced yet.",
-        "plus": "The name had vanished when the up! ended in 2023. The concept previewing the car was 3.88 m long, had four seats and promised at least 250 km of range. A price of around 20,000 euros was mentioned in 2025 but has not been repeated. It should sit below the ID. Polo and take on the Renault Twingo.",
-        "quiz": {
-          "question": "What will Volkswagen’s future small electric car be called, as confirmed in late 2026?",
-          "choix": [
-            "ID. Up",
-            "ID. Polo",
-            "ID. Lupo",
-            "ID. Fox"
-          ]
-        }
-      },
-      "quiz": {
-        "question": "Comment s’appellera la future petite électrique de Volkswagen, nom confirmé fin 2026 ?",
-        "choix": [
-          "ID. Up",
-          "ID. Polo",
-          "ID. Lupo",
-          "ID. Fox"
-        ],
-        "reponse": 0
-      }
-    },
-    {
-      "id": "nourriture",
-      "titre": "La Tatin, une erreur ?",
-      "texte": "La légende raconte qu'en 1898, à Lamotte-Beuvron, Stéphanie Tatin oublia la pâte et l'ajouta sur les pommes. Joli, mais douteux : une tourte retournée est déjà mentionnée en 1790.",
-      "plus": "Stéphanie et sa sœur Caroline tenaient un hôtel à Lamotte-Beuvron, en Sologne, et leur tarte était réputée dans la région. La recette est publiée dès 1921. Depuis 1978, une confrérie au nom gourmand, les Lichonneux de Tarte Tatin, défend ce dessert.",
+      "id": "mode",
+      "titre": "Smoking : merci le tabac",
+      "texte": "Avant d’être la tenue chic des réveillons, le smoking vient de la veste que les gentlemen britanniques enfilaient au fumoir, pour que leurs habits ne sentent pas le tabac. En anglais, on dit « dinner jacket » ou « tuxedo ».",
+      "plus": "Les revers en satin protégeaient le tissu des cendres. Le tailleur Henry Poole en aurait coupé un premier en 1860 pour le prince de Galles. Au milieu des années 1960, Yves Saint Laurent l’adapte aux femmes avec « Le Smoking ».",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Tarte_Tatin"
+        "url": "https://fr.wikipedia.org/wiki/Smoking_(v%C3%AAtement)"
       },
       "en": {
-        "titre": "Tarte Tatin, a mistake?",
-        "texte": "Legend has it that in 1898, in Lamotte-Beuvron, Stéphanie Tatin forgot the pastry and added it on top of the apples. Lovely, but doubtful: an upside-down pie was already mentioned in 1790.",
-        "plus": "Stéphanie and her sister Caroline ran a hotel in Lamotte-Beuvron, in the Sologne region, and their tart was well known locally. The recipe was in print by 1921. Since 1978, a brotherhood with a greedy name, the Lichonneux de Tarte Tatin, has championed the dessert.",
+        "titre": "The tuxedo and tobacco",
+        "texte": "Before becoming smart New Year’s Eve wear, the French “smoking” came from the jacket British gentlemen put on in the smoking room so their clothes would not smell of tobacco. In English it is a dinner jacket or tuxedo.",
+        "plus": "The satin lapels protected the cloth from ash. The tailor Henry Poole reportedly cut a first one in 1860 for the Prince of Wales. In the mid-1960s, Yves Saint Laurent adapted it for women with “Le Smoking”.",
         "quiz": {
-          "question": "According to legend, how was the tarte Tatin born?",
+          "question": "Which habit gives the dinner jacket its French name, “smoking”?",
           "choix": [
-            "A slip: the pastry went on top of the apples",
-            "From a baking contest",
-            "As a royal order",
-            "From a sugar shortage"
+            "Smoking",
+            "Hunting",
+            "Dancing",
+            "Playing cards"
           ]
         }
       },
       "quiz": {
-        "question": "Selon la légende, comment la tarte Tatin est-elle née ?",
+        "question": "De quelle habitude le smoking tire-t-il son nom ?",
         "choix": [
-          "D’un oubli : la pâte ajoutée sur les pommes",
-          "D’un concours de pâtisserie",
-          "D’une commande royale",
-          "D’une pénurie de sucre"
+          "Fumer",
+          "Chasser",
+          "Danser",
+          "Jouer aux cartes"
         ],
         "reponse": 0
       }
     },
     {
       "id": "question",
-      "titre": "Qui t'aime pour toi ?",
-      "texte": "Si demain tu perdais ton métier, tes talents et ton humour, qui resterait près de toi ? Et toi, qu'est-ce qui te retient auprès de tes proches : ce qu'ils t'apportent, ou ce qu'ils sont ?",
+      "titre": "Que laisses-tu à 2026 ?",
+      "texte": "Si tu ne pouvais emporter qu’une habitude dans la nouvelle année et en abandonner une seule, lesquelles choisirais-tu ? Et qu’est-ce qui t’a retenu de le faire jusqu’ici ?",
       "en": {
-        "titre": "Who loves you for you?",
-        "texte": "If you lost your job, your talents and your sense of humour tomorrow, who would stay by you? And what keeps you close to your own people: what they give you, or who they are?"
+        "titre": "What will you leave in 2026?",
+        "texte": "If you could take only one habit into the new year and drop just one, which would you choose? And what has stopped you from doing it until now?"
       }
     }
   ]
