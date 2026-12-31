@@ -10,7 +10,7 @@ export const langueAppareil = (code) => (/^fr\b/i.test(code ?? '') ? 'fr' : 'en'
 export const TEXTES = {
   fr: {
     locale: 'fr-FR',
-    jour: "Aujourd'hui", favoris: 'Favoris', reglages: 'Réglages', admin: 'Admin',
+    jour: 'Today', favoris: 'Favoris', reglages: 'Réglages', admin: 'Admin',
     fin: "C'est tout pour aujourd'hui. Laquelle vas-tu raconter ?",
     erreur: "L'édition du jour n'a pas pu être chargée. Réessaie plus tard.",
     stockage: 'Ce navigateur ne permet pas d’enregistrer tes choix.',

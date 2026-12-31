@@ -1165,7 +1165,7 @@ function choixDonnees() {
   return volet(t('mesDonnees'), el('p', '', `${etat.profil.prenom} ${etat.profil.nom}`), el('p', '', t('donnees')), supprimer, message);
 }
 
-// Le bouton retour d'Android ramène à « Aujourd'hui » avant de quitter l'appli : les autres onglets
+// Le bouton retour d'Android ramène à « Today » avant de quitter l'appli : les autres onglets
 // partagent une seule étape de plus dans l'historique.
 history.scrollRestoration = 'manual';
 function suivreHistorique(nom) {
