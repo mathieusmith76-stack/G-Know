@@ -96,6 +96,46 @@ function synchro() {
   return file;
 }
 
+// Le créateur a un onglet de plus. Ce repère ne fait qu'afficher le bouton : c'est la base qui protège les chiffres.
+function verifierCreateur() {
+  file = file
+    .then(async () => {
+      const { jeton, inscrit, createur = false } = etat.profil ?? {};
+      if (!inscrit) return;
+      const oui = (await appeler('est_createur', { p_jeton: jeton })) === true;
+      if (etat.profil?.jeton !== jeton || oui === createur) return;
+      etat = { ...etat, profil: { ...etat.profil, createur: oui } };
+      enregistrer();
+      if (vue === 'admin') montrer('jour');
+      else montrerOngletAdmin();
+    })
+    .catch((erreur) => console.warn('Base injoignable', erreur));
+  return file;
+}
+
+const boutonAdmin = $('#onglets [data-vue="admin"]');
+function montrerOngletAdmin() {
+  boutonAdmin.hidden = !etat.profil?.createur;
+  if (boutonAdmin.hidden) $('#admin').replaceChildren();
+}
+
+async function afficherAdmin() {
+  const page = $('#admin');
+  if (!page.children.length) page.append(el('p', 'vide', 'Chargement…'));
+  try {
+    const [{ dessinerAdmin }, donnees] = await Promise.all([import('./admin.mjs'), appeler('tableau_de_bord', { p_jeton: etat.profil.jeton })]);
+    if (!donnees) return verifierCreateur();
+    if (etat.profil?.createur) dessinerAdmin(page, { ...donnees, recu: Date.now() }, { el, bouton, recharger: afficherAdmin });
+  } catch (erreur) {
+    console.warn('Chiffres indisponibles', erreur);
+    page.querySelector('.panne')?.remove();
+    const panne = el('p', 'vide panne', `${t('reseau')} `);
+    panne.append(bouton('discret', 'Réessayer', afficherAdmin));
+    if (page.querySelector('.tuiles')) page.prepend(panne);
+    else page.replaceChildren(panne);
+  }
+}
+
 function oublierProfil() {
   const { profil, notifs, notifsProposees, ...reste } = etat;
   if (notifs) couper().catch((erreur) => console.warn('Désabonnement impossible', erreur));
@@ -120,7 +160,7 @@ function champNom(libelle, complement, valeur = '') {
 
 // Première ouverture : on demande le prénom et le nom avant d'aller plus loin.
 function afficherInscription() {
-  for (const s of ['#onglets', '#sommaire', '#quiz', '#favoris', '#reglages', '#fin']) $(s).hidden = true;
+  for (const s of ['#onglets', '#sommaire', '#quiz', '#favoris', '#reglages', '#admin', '#fin']) $(s).hidden = true;
   const page = $('#page');
   page.hidden = false;
   if (page.querySelector('.inscription')) return; // déjà à l'écran : on garde ce qui est tapé
@@ -587,6 +627,7 @@ function saisieCode() {
     montrer('jour');
     annoncer(t('codeImporte'));
     synchro().then(reprendreNotifs);
+    verifierCreateur();
   });
   bloc.append(el('p', '', t('codeColler')), zone, importer, message);
   return bloc;
@@ -1140,6 +1181,8 @@ window.addEventListener('popstate', () => {
 });
 
 function montrer(nom) {
+  montrerOngletAdmin();
+  if (nom === 'admin' && boutonAdmin.hidden) nom = 'jour';
   vue = nom;
   suivreHistorique(etat.profil ? nom : 'jour');
   if (!etat.profil) return afficherInscription();
@@ -1153,6 +1196,7 @@ function montrer(nom) {
   $('#quiz').hidden = nom !== 'quiz';
   $('#favoris').hidden = nom !== 'favoris';
   $('#reglages').hidden = nom !== 'reglages';
+  $('#admin').hidden = nom !== 'admin';
   if (nom === 'jour') afficherJour();
   if (nom === 'quiz') {
     afficherQuiz();
@@ -1160,6 +1204,7 @@ function montrer(nom) {
   }
   if (nom === 'favoris') afficherFavoris();
   if (nom === 'reglages') afficherReglages();
+  if (nom === 'admin') afficherAdmin();
   window.scrollTo({ top: 0, behavior: 'instant' });
   $('#onglets').classList.remove('reduite');
   proposerNotifs();
@@ -1182,14 +1227,14 @@ window.addEventListener(
 for (const b of document.querySelectorAll('#onglets button')) b.addEventListener('click', () => montrer(b.dataset.vue));
 
 // Balayer vers la gauche ou la droite passe à l'onglet voisin.
-const ONGLETS = [...document.querySelectorAll('#onglets button')].map((b) => b.dataset.vue);
+const onglets = () => [...document.querySelectorAll('#onglets button:not([hidden])')].map((b) => b.dataset.vue);
 let depart = null;
 document.addEventListener(
   'touchstart',
   (e) => {
     const { clientX: x, clientY: y } = e.touches[0];
-    // La rangée des rubriques et les zones de texte gardent leur geste ; les bords servent au « retour » du téléphone.
-    const reserve = !etat.profil || e.touches.length > 1 || e.target.closest('#sommaire, textarea, input, dialog') || x < 24 || x > window.innerWidth - 24;
+    // La rangée des rubriques, les zones de texte et les graphiques gardent leur geste ; les bords servent au « retour » du téléphone.
+    const reserve = !etat.profil || e.touches.length > 1 || e.target.closest('#sommaire, textarea, input, dialog, .dessin') || x < 24 || x > window.innerWidth - 24;
     depart = reserve ? null : { x, y, heure: e.timeStamp };
   },
   { passive: true },
@@ -1203,7 +1248,7 @@ document.addEventListener('touchend', (e) => {
   depart = null;
   // Un geste court, lent ou penché est un défilement, pas un balayage.
   if (!vif || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy) || String(getSelection())) return;
-  const suivant = ONGLETS[ONGLETS.indexOf(vue) + (dx < 0 ? 1 : -1)];
+  const suivant = onglets()[onglets().indexOf(vue) + (dx < 0 ? 1 : -1)];
   if (!suivant) return;
   montrer(suivant);
   glisser(dx < 0 ? 'de-droite' : 'de-gauche');
@@ -1253,6 +1298,7 @@ async function chargerEdition() {
 
 await chargerEdition();
 synchro().then(reprendreNotifs);
+verifierCreateur();
 
 // Installée, l'appli reste ouverte des jours : au retour, on va chercher l'édition du matin.
 document.addEventListener('visibilitychange', () => {

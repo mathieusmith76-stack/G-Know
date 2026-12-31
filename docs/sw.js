@@ -4,6 +4,7 @@ const FICHIERS = [
   './',
   './style.css',
   './app.mjs',
+  './admin.mjs',
   './base.mjs',
   './edition.mjs',
   './langue.mjs',

@@ -10,7 +10,7 @@ export const langueAppareil = (code) => (/^fr\b/i.test(code ?? '') ? 'fr' : 'en'
 export const TEXTES = {
   fr: {
     locale: 'fr-FR',
-    jour: "Aujourd'hui", favoris: 'Favoris', reglages: 'Réglages',
+    jour: "Aujourd'hui", favoris: 'Favoris', reglages: 'Réglages', admin: 'Admin',
     fin: "C'est tout pour aujourd'hui. Laquelle vas-tu raconter ?",
     erreur: "L'édition du jour n'a pas pu être chargée. Réessaie plus tard.",
     stockage: 'Ce navigateur ne permet pas d’enregistrer tes choix.',
@@ -51,7 +51,7 @@ export const TEXTES = {
     partager: 'Partager', partageImpossible: 'Partage impossible', partageeAvecToi: 'Partagé avec toi',
     partagePerime: 'L’info qu’on t’a envoyée n’est plus en ligne. Voici celles du jour.',
     bienvenue: 'Bienvenue sur Wisdaily', inscriptionAide: 'Dis-nous qui tu es pour commencer.', prenom: 'Prénom', nomFamille: 'Nom', continuer: 'Continuer',
-    donnees: 'Sont enregistrés : ton prénom, ton nom, tes jours de visite, tes scores de quiz, tes choix de notifications et tes avis. Seul le créateur de l’appli voit ton nom et tes avis ; dans un groupe, les autres voient ton prénom, ton initiale et tes points. Tu peux tout supprimer dans Réglages.',
+    donnees: 'Sont enregistrés : ton prénom, ton nom, tes jours de visite, tes scores de quiz, tes choix de notifications et tes avis. Seul le créateur de l’appli les voit ; dans un groupe, les autres voient ton prénom, ton initiale et tes points. Tu peux tout supprimer dans Réglages.',
     monNom: 'Mon nom', nomCorrige: 'C’est corrigé ✓',
     mesDonnees: 'Mes données', supprimer: 'Supprimer mes données', supprimerSur: 'Supprimer ton inscription, tes scores et ta place dans les groupes ?',
     reseau: 'Impossible pour le moment : vérifie ta connexion.',
@@ -67,7 +67,7 @@ export const TEXTES = {
   },
   en: {
     locale: 'en-GB',
-    jour: 'Today', favoris: 'Favourites', reglages: 'Settings',
+    jour: 'Today', favoris: 'Favourites', reglages: 'Settings', admin: 'Admin',
     fin: "That's all for today. Which one will you tell someone?",
     erreur: "Today's edition could not be loaded. Please try again later.",
     stockage: 'This browser cannot save your choices.',
@@ -108,7 +108,7 @@ export const TEXTES = {
     partager: 'Share', partageImpossible: 'Could not share', partageeAvecToi: 'Shared with you',
     partagePerime: 'The story you were sent is no longer online. Here are today’s.',
     bienvenue: 'Welcome to Wisdaily', inscriptionAide: 'Tell us who you are to get started.', prenom: 'First name', nomFamille: 'Last name', continuer: 'Continue',
-    donnees: 'We store your first name, last name, the days you visit, your quiz scores, your notification choices and your feedback. Only the app’s creator sees your last name and feedback; in a group, others see your first name, your initial and your points. You can delete everything in Settings.',
+    donnees: 'We store your first name, last name, the days you visit, your quiz scores, your notification choices and your feedback. Only the app’s creator can see them; in a group, others see your first name, your initial and your points. You can delete everything in Settings.',
     monNom: 'My name', nomCorrige: 'Updated ✓',
     mesDonnees: 'My data', supprimer: 'Delete my data', supprimerSur: 'Delete your sign-up, your scores and your place in groups?',
     reseau: 'Not possible right now: check your connection.',

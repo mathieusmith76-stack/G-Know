@@ -150,6 +150,9 @@ button { font: inherit; cursor: pointer; }
 #onglets.reduite svg { width: 1.05rem; height: 1.05rem; }
 #onglets button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 1px 1px var(--reflet); color: var(--accent); }
 #onglets.reduite { width: min(65%, 12rem); }
+/* Cinq onglets pour le créateur : la barre s'élargit d'autant. */
+#onglets:has([data-vue="admin"]:not([hidden])) { width: min(100% - 2rem, 21.5rem); }
+#onglets.reduite:has([data-vue="admin"]:not([hidden])) { width: min(75%, 15rem); }
 #onglets.reduite button { min-height: 2rem; }
 #onglets.reduite span { max-height: 0; margin-top: 0; opacity: 0; }
 @media (prefers-reduced-motion: reduce) { #onglets, #onglets span { transition: none; } }
@@ -163,7 +166,7 @@ main.de-gauche > * { animation: de-gauche .22s ease-out; }
 @keyframes de-droite { from { transform: translateX(3rem); opacity: .2; } }
 @keyframes de-gauche { from { transform: translateX(-3rem); opacity: .2; } }
 @media (prefers-reduced-motion: reduce) { main > * { animation: none !important; } }
-#quiz, #favoris, #reglages { padding-top: .5rem; }
+#quiz, #favoris, #reglages, #admin { padding-top: .5rem; }
 /* Inscription et groupes. */
 /* Première page : le bloc descend vers le pouce, la mention sur les données reste discrète. */
 .bloc.inscription { margin-top: 9vh; padding-bottom: .3rem; }
@@ -270,6 +273,48 @@ summary { min-height: 2.5rem; display: flex; align-items: center; color: var(--a
 .economie, .bourse, .immobilier { --teinte: #b8860b; }
 .mot { --teinte: #c2477a; }
 .voyage, .automobile { --teinte: #2a9d8f; }
+/* Onglet Admin : tuiles, graphiques et liste des inscrits. */
+#admin .intertitre { margin: .2rem 0 .5rem .2rem; }
+#admin .tete > .vide, #admin .bloc > .vide { font-size: .78rem; }
+#admin .bloc { padding: .8rem 1rem; }
+#admin .bloc h2 { margin: 0; font-size: 1.1rem; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-bottom: .65rem; }
+.tuile { display: flex; flex-direction: column; min-width: 0; padding: .5rem .6rem; border-radius: .8rem; background: var(--carte); font-size: .7rem; line-height: 1.35; }
+.tuile strong { font-size: 1.4rem; line-height: 1.25; }
+.periode { display: flex; gap: .2rem; padding: .15rem; border-radius: 99px; background: var(--fond); }
+.periode button { min-width: 2.9rem; min-height: 2.2rem; border: 0; border-radius: 99px; background: transparent; color: var(--doux); font-size: .8rem; }
+.periode button[aria-pressed="true"] { background: var(--carte); color: var(--texte); font-weight: 700; }
+.graphe { margin-top: .7rem; }
+.graphe h3 { margin: 0; font-size: .85rem; }
+.lecture { color: var(--doux); font-size: .78rem; }
+.lecture strong { color: var(--texte); font-size: 1rem; }
+/* Le doigt qui glisse sur un graphique lit les jours ; de haut en bas, il fait défiler la page. */
+.dessin { display: block; width: 100%; height: auto; border-radius: .3rem; touch-action: pan-y; }
+.dessin text { fill: var(--doux); font: 10px system-ui, sans-serif; }
+.grille { stroke: color-mix(in srgb, var(--doux) 22%, transparent); }
+.repere { stroke: var(--doux); }
+.colonne { fill: var(--accent); }
+.colonne.pale { opacity: .4; }
+.aire { fill: var(--accent); opacity: .1; }
+.trait { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.point { fill: var(--accent); stroke: var(--carte); stroke-width: 2; }
+#admin table { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+#admin :is(th, td) { padding: .25rem 0; border-top: 1px solid color-mix(in srgb, var(--doux) 20%, transparent); text-align: right; }
+#admin :is(th, td):first-child { text-align: left; }
+.jauge { display: grid; grid-template-columns: 7.5rem 1fr 1.8rem; align-items: center; gap: .5rem; margin-top: .45rem; font-size: .85rem; }
+.jauge strong { text-align: right; }
+.piste { height: .5rem; border-radius: 99px; background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.piste i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.gens { margin: .3rem 0 0; padding: 0; list-style: none; }
+.gens li { padding: .45rem 0; border-top: 1px solid color-mix(in srgb, var(--doux) 20%, transparent); font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.gens .tete > :last-child { flex: none; }
+.presence { display: flex; gap: 2px; }
+.presence i { width: 7px; height: 7px; border-radius: 2px; background: color-mix(in srgb, var(--doux) 22%, transparent); }
+.presence .la { background: var(--accent); }
+#admin select { padding: .35rem .5rem; border: 1px solid color-mix(in srgb, var(--doux) 40%, transparent); border-radius: .6rem; background: var(--fond); color: var(--texte); font: 1rem/1.3 system-ui, sans-serif; }
+.retour { padding: .5rem 0; border-top: 1px solid color-mix(in srgb, var(--doux) 20%, transparent); }
+.retour p { margin: .2rem 0 0; font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+.note { flex: none; color: #c08410; }
 /* La question se lit comme une invitation à s'arrêter un moment. */
 .carte.question { text-align: center; }
 .carte.question h2 { font-style: italic; font-size: 1.4rem; }

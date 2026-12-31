@@ -1,7 +1,7 @@
 -- Base de G-Know (projet Supabase « g-know ») : inscriptions, activité, scores et groupes.
 -- Aucune table n'est lisible ni modifiable avec la clé publique de l'application : tout passe par
 -- les fonctions ci-dessous, et chaque appareil ne peut agir que pour lui, grâce à son secret.
--- Les notifications du matin sont à part, dans notifications.sql.
+-- Les notifications du matin sont à part, dans notifications.sql, et l'onglet Admin dans admin.sql.
 -- Pour suivre l'activité : Table Editor > « activite » ; pour lire les avis : « avis_recus », dans le tableau de bord Supabase.
 
 create table public.joueurs (
@@ -78,28 +78,44 @@ language sql stable set search_path = '' as $$ select (now() at time zone 'Europ
 create table interne.essais (heure timestamptz primary key, nb int not null);
 alter table interne.essais enable row level security;
 
+-- Les jours où chacun a ouvert l'appli, pour les chiffres de l'onglet Admin.
+create table interne.visites (
+  joueur_id uuid not null references public.joueurs on delete cascade,
+  jour date not null,
+  primary key (joueur_id, jour)
+);
+create index on interne.visites (jour);
+alter table interne.visites enable row level security;
+
 create function public.inscrire(p_jeton text, p_prenom text, p_nom text) returns void
 language plpgsql security definer set search_path = '' as $$
-declare v_hache text := encode(sha256(convert_to(p_jeton, 'UTF8')), 'hex');
+declare
+  v_hache text := encode(sha256(convert_to(p_jeton, 'UTF8')), 'hex');
+  v_id uuid;
 begin
   if coalesce(length(p_jeton), 0) not between 30 and 100 then raise exception 'jeton invalide'; end if;
   -- Garde-fou : la clé est publique, on borne le nombre d'inscriptions.
   if interne.moi(p_jeton) is null and (select count(*) from public.joueurs) >= 300 then raise exception 'complet'; end if;
   insert into public.joueurs (jeton_hache, prenom, nom) values (v_hache, btrim(p_prenom), btrim(p_nom))
-  on conflict (jeton_hache) do update set prenom = excluded.prenom, nom = excluded.nom;
+  on conflict (jeton_hache) do update set prenom = excluded.prenom, nom = excluded.nom
+  returning id into v_id;
+  insert into interne.visites values (v_id, interne.aujourdhui()) on conflict do nothing;
 end $$;
 
 -- Rend faux quand l'appareil n'est pas (ou plus) inscrit.
 create function public.visite(p_jeton text) returns boolean
 language plpgsql security definer set search_path = '' as $$
+declare v_id uuid := interne.moi(p_jeton);
 begin
   delete from public.transferts where cree_le < now() - interval '24 hours';
+  if v_id is null then return false; end if;
+  insert into interne.visites values (v_id, interne.aujourdhui()) on conflict do nothing;
   update public.joueurs
   set derniere_visite = now(),
       jours_ouverts = jours_ouverts + case when dernier_jour < interne.aujourdhui() then 1 else 0 end,
       dernier_jour = interne.aujourdhui()
-  where id = interne.moi(p_jeton);
-  return found;
+  where id = v_id;
+  return true;
 end $$;
 
 -- Un seul score par jour : le premier compte.

@@ -38,6 +38,8 @@
     <button type="button" data-vue="quiz" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.6v.3M12 17h.01"/></svg><span>Quiz</span></button>
     <button type="button" data-vue="favoris" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6C20 15.4 12 20 12 20Z"/></svg><span>Favoris</span></button>
     <button type="button" data-vue="reglages" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><span>Réglages</span></button>
+    <!-- Visible seulement pour le créateur ; la base refuse ces chiffres à tous les autres. -->
+    <button type="button" data-vue="admin" aria-current="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V6M17 16V9"/></svg><span>Admin</span></button>
   </div>
   <p id="avis" role="status"></p>
   <nav id="sommaire" aria-label="Rubriques"></nav>
@@ -46,6 +48,7 @@
     <div id="quiz" hidden></div>
     <div id="favoris" hidden></div>
     <div id="reglages" hidden></div>
+    <div id="admin" hidden></div>
   </main>
   <p id="fin" hidden>C'est tout pour aujourd'hui. Laquelle vas-tu raconter ?</p>
   <script type="module" src="./app.mjs"></script>

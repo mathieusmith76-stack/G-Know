@@ -58,7 +58,7 @@ export function lireEtat(brut) {
   // L'inscription : nom, prénom et secret de l'appareil.
   const p = d?.profil;
   const profil = profilValide(p)
-    ? { jeton: p.jeton, prenom: p.prenom, nom: p.nom, inscrit: p.inscrit === true, ...(typeof p.envoye === 'string' && { envoye: p.envoye }) }
+    ? { jeton: p.jeton, prenom: p.prenom, nom: p.nom, inscrit: p.inscrit === true, ...(typeof p.envoye === 'string' && { envoye: p.envoye }), ...(p.createur === true && { createur: true }) }
     : null;
   // Les notifications ne concernent que cet appareil : elles ne suivent pas dans un transfert.
   const notifs = lireNotifs(d?.notifs);
