@@ -374,23 +374,23 @@ function carte(section, date, etiquette) {
     coeur.setAttribute('aria-label', `${aime ? t('retirer') : t('garder')} : ${titre}`);
   };
   majCoeur();
-  // Le cœur partage la première ligne avec la rubrique ; la source et le partage ferment la carte.
+  // Le cœur partage la première ligne avec la rubrique ; le partage, avec « En savoir plus » qui contient aussi la source.
   const tete = el('div', 'entete');
   tete.append(el('p', 'rubrique', etiquette ?? `${rubrique.emoji} ${theme(rubrique)}`), coeur);
   const pied = el('div', 'pied');
   article.append(tete, el('h2', '', titre), paragraphe('', section.id, texte));
-  if (plus) {
-    const suite = el('details', 'suite');
-    suite.append(el('summary', '', t('savoirPlus')), paragraphe('', section.id, plus));
-    article.append(suite);
-  }
-  article.append(pied);  if (section.source && lienSur(section.source.url)) {
+  const suite = el('details', 'suite');
+  suite.append(el('summary', '', t('savoirPlus')));
+  if (plus) suite.append(paragraphe('', section.id, plus));
+  if (section.source && lienSur(section.source.url)) {
     const source = el('a', 'source', `${t('source')} ${section.source.nom}`);
     source.href = section.source.url;
     source.target = '_blank';
     source.rel = 'noopener noreferrer';
-    pied.append(source);
+    suite.append(source);
   }
+  if (suite.children.length > 1) pied.append(suite);
+  article.append(pied);
   pied.append(boutonPartager(section, date, titre, texte));
   return article;
 }

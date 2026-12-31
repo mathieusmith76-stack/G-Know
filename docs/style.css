@@ -91,11 +91,14 @@ nav a {
 .suite summary { min-height: 2.5rem; margin: -.25rem 0; font-size: .8rem; }
 .suite summary::after { content: '▸'; margin-left: .3rem; }
 .suite[open] summary::after { content: '▾'; }
-.carte .suite p { margin: .15rem 0 .5rem; }
-.pied { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
+.carte .suite p { margin: .15rem 0 .2rem; }
+.pied { position: relative; margin-top: .1rem; }
+.pied:not(:has(.suite)) { display: flex; margin-top: .4rem; }
 /* Comme le cœur : zone tactile large, sans agrandir la carte. */
 .partager { display: flex; align-items: center; gap: .3rem; flex: none; min-height: 2.5rem; margin: -.6rem -.5rem -.6rem auto; padding: 0 .5rem; border: 0; background: transparent; color: var(--doux); font-size: .74rem; }
-.source { margin: -.5rem 0; padding: .5rem 0; color: var(--accent); font-size: .74rem; }
+/* Sur la ligne de « En savoir plus », ouvert ou non. */
+.suite + .partager { position: absolute; top: 0; right: -.5rem; margin: 0; }
+.source { display: inline-block; padding: .4rem 0 .3rem; color: var(--accent); font-size: .74rem; }
 .monde { --teinte: #2f80ed; }
 .politique { --teinte: #8e5bd0; }
 .tech { --teinte: #00a39a; }
