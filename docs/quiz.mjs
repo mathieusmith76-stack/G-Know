@@ -43,6 +43,9 @@ export function preparerQuiz(edition, likes, graine, themes = RUBRIQUES.map((r) 
   return [...communes.slice(0, QUESTIONS_PAR_JOUR - 1), souvenir];
 }
 
+// Des dates ou des mots courts tiennent deux par ligne ; plus longues, les réponses restent l'une sous l'autre.
+export const reponsesCourtes = (choix) => choix.every((c) => c.length <= 18);
+
 export const bonnes = (partie) => partie.reponses.filter((r, i) => r === partie.questions[i].reponse).length;
 
 export const totalPoints = (scores = {}) => Object.values(scores).reduce((somme, n) => somme + n, 0);

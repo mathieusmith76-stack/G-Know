@@ -1,7 +1,7 @@
 import { NOM_MAX, appeler, nouveauProfil, renommer, synchroniser } from './base.mjs';
 import { RUBRIQUES, lienSur, separerCitations, tirageDuJour } from './edition.mjs';
 import { LANGUES, STYLES_EN, TEXTES, langueAppareil, nomFamille, nomTheme, traduire } from './langue.mjs';
-import { bonnes, preparerQuiz, repondre, totalPoints } from './quiz.mjs';
+import { bonnes, preparerQuiz, repondre, reponsesCourtes, totalPoints } from './quiz.mjs';
 import { HEURES, PAR_DEFAUT, TYPES, activer, couper, possibles } from './notifs.mjs';
 import { STYLES, aRevoir, basculerLike, cle, codeCourt, ecrireCode, estAime, fusionner, lienPartage, lireCode, lireEtat, lirePartage, parGroupes, parTheme, resumeGouts, themesParDefaut } from './memoire.mjs';
 
@@ -229,7 +229,7 @@ async function agir(fonction, parametres = {}) {
 }
 
 function boutonInviter(code) {
-  const b = bouton('secondaire', t('inviter'), async () => {
+  const b = bouton('puce', t('inviter'), async () => {
     const url = `${new URL('./', location.href).href}?groupe=${code}`;
     const message = `${t('invitation')} ${code}`;
     try {
@@ -251,20 +251,25 @@ function dessinerGroupes() {
   const { liste } = zoneGroupes;
   liste.replaceChildren();
   for (const groupeDeJeu of groupes ?? []) {
-    const tete = el('div', 'tete');
-    tete.append(el('h3', '', `${t('groupe')} ${groupeDeJeu.code}`), boutonInviter(groupeDeJeu.code));
-    const rangs = el('ol', 'classement');
-    for (const membre of groupeDeJeu.membres) {
-      const ligne = el('li', membre.moi ? 'moi' : '');
-      ligne.append(el('span', '', membre.nom), el('span', 'vide', membre.jour === null ? '—' : `+${membre.jour}`), el('strong', '', `${membre.total} pts`));
-      rangs.append(ligne);
-    }
     const quitter = bouton('discret', t('quitter'), () => {
       if (confirm(t('quitterSur'))) agir('quitter_groupe', { p_code: groupeDeJeu.code });
     });
-    liste.append(tete, rangs, quitter);
+    const tete = el('div', 'tete');
+    tete.append(el('h3', '', `${t('groupe')} ${groupeDeJeu.code}`), quitter, boutonInviter(groupeDeJeu.code));
+    const colonnes = el('div', 'rang vide');
+    colonnes.append(el('span'), el('span'), el('span', '', t('colonneJour')), el('span', '', t('colonneTotal')));
+    const rangs = el('ol', 'classement');
+    groupeDeJeu.membres.forEach((membre, i) => {
+      const ligne = el('li', membre.moi ? 'rang moi' : 'rang');
+      const place = (membre.total > 0 && ['🥇', '🥈', '🥉'][i]) || String(i + 1);
+      ligne.append(el('span', 'vide', place), el('span', 'nom', membre.nom), el('span', 'vide', membre.jour === null ? '–' : `+${membre.jour}`), el('strong', '', String(membre.total)));
+      rangs.append(ligne);
+    });
+    const carteGroupe = el('div', 'groupe');
+    carteGroupe.append(tete, colonnes, rangs);
+    liste.append(carteGroupe);
   }
-  if (groupes?.length) liste.prepend(el('p', 'vide', t('colonnes')));
+  zoneGroupes.aide.hidden = Boolean(groupes?.length);
 }
 
 function blocGroupes() {
@@ -272,7 +277,8 @@ function blocGroupes() {
   const liste = el('div');
   const message = el('p', 'message');
   message.setAttribute('role', 'status');
-  zoneGroupes = { liste, message };
+  const aide = el('p', 'vide', t('entrePotesAide'));
+  zoneGroupes = { liste, message, aide };
 
   const formulaire = el('form', 'rejoindre');
   const code = el('input');
@@ -292,7 +298,9 @@ function blocGroupes() {
     else if (trouve) code.value = groupeRecu = '';
   });
 
-  bloc.append(el('h2', '', t('entrePotes')), el('p', '', t('entrePotesAide')), liste, formulaire, bouton('secondaire', t('creerGroupe'), () => agir('creer_groupe')), message);
+  const tete = el('div', 'tete');
+  tete.append(el('h2', '', t('entrePotes')), bouton('puce', `+ ${t('creerGroupe')}`, () => agir('creer_groupe')));
+  bloc.append(tete, aide, liste, formulaire, message);
   dessinerGroupes();
   return bloc;
 }
@@ -448,6 +456,9 @@ function afficherJour() {
 // La question à laquelle on vient de répondre reste affichée jusqu'à « Question suivante ».
 let revelee = null;
 
+// Un « ? » ou un guillemet ne passe jamais seul à la ligne.
+const insecable = (texte) => texte.replace(/ (?=[?!:;»])|(?<=«) /g, '\u00a0');
+
 function afficherQuiz() {
   const page = $('#quiz');
   page.replaceChildren();
@@ -471,12 +482,12 @@ function afficherQuiz() {
   const rubrique = rubriqueDe(question.id);
   const donnee = partie.reponses[rang];
   const article = el('article', `carte ${rubrique.id}`);
-  article.append(el('p', 'rubrique', `${rang + 1}/${partie.questions.length} · ${rubrique.emoji} ${theme(rubrique)}`), el('h2', '', vue_.question));
+  article.append(el('p', 'rubrique', `${rang + 1}/${partie.questions.length} · ${rubrique.emoji} ${theme(rubrique)}`), el('h2', '', insecable(vue_.question)));
   if (question.souvenir) article.append(el('p', 'vide', t('quizSouvenir')));
 
-  const reponses = el('div', 'reponses');
+  const reponses = el('div', reponsesCourtes(vue_.choix) ? 'reponses courtes' : 'reponses');
   for (const i of question.ordre) {
-    const b = bouton('reponse', vue_.choix[i], () => {
+    const b = bouton('reponse', insecable(vue_.choix[i]), () => {
       etat = repondre(etat, partie, i);
       revelee = rang;
       enregistrer();

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { RUBRIQUES, themesDuJour, tirageDuJour, verifierEdition } from '../docs/edition.mjs';
-import { QUESTIONS_PAR_JOUR, bonnes, preparerQuiz, repondre, totalPoints } from '../docs/quiz.mjs';
+import { QUESTIONS_PAR_JOUR, bonnes, preparerQuiz, reponsesCourtes, repondre, totalPoints } from '../docs/quiz.mjs';
 import { basculerLike, ecrireCode, fusionner, lireCode, lireEtat } from '../docs/memoire.mjs';
 
 const lire = () => JSON.parse(readFileSync(new URL('../docs/edition.json', import.meta.url), 'utf8'));
@@ -81,4 +81,10 @@ test('un quiz mal formé est refusé à la vérification', () => {
   s.quiz = { ...quiz, choix: ['a', 'a', 'b', 'c'] };
   s.en.quiz = { question: 'Q?', choix: ['a', 'b', 'c', 'd'] };
   assert.deepEqual(verifierEdition(e), [`${s.id} : quiz manquant ou mal formé`]);
+});
+
+test('les dates et les mots courts vont deux par ligne, pas les phrases', () => {
+  assert.ok(reponsesCourtes(['1999', '1914', '1956', '1977']));
+  assert.ok(reponsesCourtes(['21 septembre 1792', '14 juillet 1789', '4 août 1789', '18 mars 1871']));
+  assert.ok(!reponsesCourtes(['Fumer', 'Chasser', 'Danser', 'Douze grains de raisin']));
 });
