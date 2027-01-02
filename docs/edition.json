@@ -1,489 +1,489 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "sections": [
     {
-      "id": "societe",
-      "titre": "Timbre et retraites : du neuf",
-      "texte": "Depuis ce 1er janvier, le timbre vert passe de 1,52 à 1,67 euro. Les retraites de base, elles, sont revalorisées de 1,8 %, avec un premier versement augmenté le 9 février.",
-      "plus": "En moyenne, les tarifs du courrier et des colis montent de 6,73 %. Autre nouveauté : le barème de l’impôt sur le revenu est relevé de 2,2 %, et la première tranche non imposable atteint 11 855 euros par part, contre 11 600 euros en 2026.",
+      "id": "monde",
+      "titre": "Nouvelles frappes sur l’Iran",
+      "texte": "Ce samedi 2 janvier, les États-Unis et Israël ont lancé de nouveaux bombardements sur l’Iran, notamment à Téhéran. L’Iran a riposté par des missiles et des drones contre Israël et des pays du Golfe.",
+      "plus": "Donald Trump prévient que les frappes dureront « encore longtemps ». La guerre a débuté le 28 février 2026 ; un cessez-le-feu en avril puis un accord-cadre en juin avaient été rompus en juillet. Téhéran demande une réunion d’urgence du Conseil de sécurité de l’ONU.",
+      "source": {
+        "nom": "Boursorama (AFP)",
+        "url": "https://www.boursorama.com/actualite-economique/actualites/les-etats-unis-et-israel-lancent-de-nouveaux-bombardements-massifs-contre-l-iran-7eecc3fffaaef98f97d1ec8442596f23"
+      },
+      "en": {
+        "titre": "New strikes on Iran",
+        "texte": "On Saturday 2 January, the United States and Israel launched new bombing raids on Iran, including on Tehran. Iran hit back with missiles and drones against Israel and Gulf countries.",
+        "plus": "Donald Trump warns the strikes will go on “for a long time yet”. The war began on 28 February 2026; an April ceasefire and a June framework agreement broke down in July. Tehran is asking for an emergency meeting of the UN Security Council.",
+        "quiz": {
+          "question": "In which month of 2026 did the war between Iran, the United States and Israel begin?",
+          "choix": [
+            "February",
+            "January",
+            "June",
+            "September"
+          ]
+        }
+      },
+      "quiz": {
+        "question": "En quel mois de 2026 la guerre entre l’Iran, les États-Unis et Israël a-t-elle débuté ?",
+        "choix": [
+          "Février",
+          "Janvier",
+          "Juin",
+          "Septembre"
+        ],
+        "reponse": 0
+      }
+    },
+    {
+      "id": "politique",
+      "titre": "Les derniers vœux de Macron",
+      "texte": "Le 31 décembre, Emmanuel Macron a présenté ses dixièmes et derniers vœux de président. Son message avant la présidentielle de 2027 : « Ne cédez pas à l’esprit de défaite qui rôde à nouveau. »",
+      "plus": "Pendant une dizaine de minutes, il a défendu son bilan, comme la réindustrialisation ou l’IVG inscrite dans la Constitution. Il a aussi reconnu des échecs : « Je n’ai pas su convaincre qu’il nous fallait travailler plus longtemps » pour préserver les retraites.",
       "source": {
         "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/economie/pouvoir-achat/thermostat-obligatoire-dans-les-logements-neufs-hausse-du-prix-du-gaz-revalorisation-des-pensions-de-retraite-ce-qui-change-en-janvier_8338436.html"
+        "url": "https://www.franceinfo.fr/replay-jt/franceinfo/21h-minuit/23-heures/emmanuel-macron-ses-derniers-v-ux-aux-francais_8352221.html"
       },
       "en": {
-        "titre": "Stamps and pensions change",
-        "texte": "Since 1 January, France’s “green” stamp has risen from 1.52 to 1.67 euros. Basic pensions are up 1.8%, with the first increased payment on 9 February.",
-        "plus": "On average, letter and parcel rates are rising 6.73%. The income tax brackets are also raised by 2.2%, and the first tax-free band now reaches 11,855 euros per household share, against 11,600 euros in 2026.",
+        "titre": "Macron’s last New Year address",
+        "texte": "On 31 December, Emmanuel Macron gave his tenth and last New Year address as president. His message ahead of the 2027 presidential election: do not give in to the spirit of defeat that is lurking once again.",
+        "plus": "In about ten minutes, he defended his record, including reindustrialisation and the right to abortion written into the Constitution. He also admitted failures, saying he had not managed to persuade people to work longer to preserve pensions.",
         "quiz": {
-          "question": "What colour is the French stamp that rose from 1.52 to 1.67 euros in January 2027?",
+          "question": "How many New Year addresses did Emmanuel Macron give as president?",
           "choix": [
-            "Green",
-            "Red",
-            "Blue",
-            "Yellow"
+            "Ten",
+            "Five",
+            "Seven",
+            "Twelve"
           ]
         }
       },
       "quiz": {
-        "question": "De quelle couleur est le timbre passé de 1,52 à 1,67 euro en janvier 2027 ?",
+        "question": "Combien de fois Emmanuel Macron a-t-il présenté ses vœux de président ?",
         "choix": [
-          "Vert",
-          "Rouge",
-          "Bleu",
-          "Jaune"
+          "Dix",
+          "Cinq",
+          "Sept",
+          "Douze"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "faits-divers",
-      "titre": "Un chien sauvé d’un gouffre",
-      "texte": "Mercredi 30 décembre, à Cuges-les-Pins (Bouches-du-Rhône), des pompiers ont remonté un chien de chasse tombé dans un gouffre d’environ 20 mètres, en pleine pinède. Il s’en tire avec une légère blessure à une patte.",
-      "plus": "Les secours, alertés à 10h15, n’ont mis que quelques minutes à intervenir. Les circonstances de la chute restent inconnues. Le 17 décembre, à Signes, dans le Var, il avait fallu 30 heures pour extraire un setter d’une situation semblable.",
+      "id": "tech",
+      "titre": "Les artistes IA décrochent",
+      "texte": "Sur Spotify, 18 « artistes » générés par IA parmi les plus suivis ont perdu 66 % de leurs auditeurs mensuels en six mois, de 14,3 à 4,9 millions, selon Soulless Music.",
+      "plus": "Spotify les signale depuis l’été par un badge et ne les recommande plus dans ses algorithmes. Prudence : l’échantillon est petit, et un artiste à part, porté par une reprise de « Papaoutai », a été écarté. En l’incluant, la baisse tombe à 42 %.",
       "source": {
-        "nom": "France 3 Provence-Alpes",
-        "url": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/bouches-du-rhone/marseille/une-histoire-qui-finit-bien-un-chien-de-chasse-tombe-dans-un-gouffre-a-20-metres-de-profondeur-sauve-par-les-pompiers-3473687.html"
+        "nom": "Next",
+        "url": "https://next.ink/276471/sur-spotify-les-artistes-ia-ont-perdu-des-millions-dauditeurs/"
       },
       "en": {
-        "titre": "Dog rescued from a chasm",
-        "texte": "On Wednesday 30 December in Cuges-les-Pins, near Marseille, firefighters brought up a hunting dog that had fallen into a chasm about 20 metres deep in a pine wood. It escaped with a slightly injured paw.",
-        "plus": "Rescuers, alerted at 10:15, needed only a few minutes. How the dog fell is unknown. On 17 December in Signes, in the Var, it had taken 30 hours to get a setter out of a similar spot.",
+        "titre": "AI artists lose listeners",
+        "texte": "On Spotify, 18 of the most followed AI-generated “artists” lost 66% of their monthly listeners in six months, from 14.3 to 4.9 million, according to Soulless Music.",
+        "plus": "Since the summer, Spotify has flagged them with a badge and no longer recommends them through its algorithms. Caution: the sample is small, and one outlier artist, carried by a cover of “Papaoutai”, was left out. Including that artist, the drop is 42%.",
         "quiz": {
-          "question": "About how deep was the chasm from which a hunting dog was rescued in Cuges-les-Pins?",
+          "question": "Which platform stopped recommending AI-generated artists through its algorithms in 2026?",
           "choix": [
-            "20 metres",
-            "5 metres",
-            "60 metres",
-            "100 metres"
+            "Spotify",
+            "YouTube",
+            "TikTok",
+            "SoundCloud"
           ]
         }
       },
       "quiz": {
-        "question": "De quelle profondeur, environ, un chien de chasse a-t-il été sauvé à Cuges-les-Pins ?",
+        "question": "Quelle plateforme a cessé de recommander les artistes générés par IA dans ses algorithmes en 2026 ?",
         "choix": [
-          "20 mètres",
-          "5 mètres",
-          "60 mètres",
-          "100 mètres"
+          "Spotify",
+          "YouTube",
+          "TikTok",
+          "SoundCloud"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "inventions",
-      "titre": "Le Velcro, né d’une balade",
-      "texte": "Dans les années 1940, au retour de la chasse, l’ingénieur suisse George de Mestral décroche des fruits de bardane collés à ses habits et à son chien. Au microscope, il voit de minuscules crochets : l’idée du Velcro est là.",
-      "plus": "Le nom associe « velours » et « crochet ». Les premiers essais en coton déçoivent ; le nylon et le polyester feront l’affaire après plusieurs années de travail. En 1968, les missions Apollo l’utilisent sur les combinaisons et les sacs d’échantillons.",
+      "id": "sante",
+      "titre": "Des soins moins remboursés",
+      "texte": "Depuis le 1er janvier, l’Assurance maladie rembourse moins certains médicaments : 15 % au lieu de 30 % à efficacité jugée « modérée », 5 % au lieu de 15 % quand elle est « faible », comme le Gaviscon.",
+      "plus": "Les soins dentaires, les transports sanitaires et le matériel médical passent aussi à 50 %. La plupart des mutuelles devraient compenser, mais elles estiment que cela pourrait leur coûter plus d’un milliard d’euros en 2027, avec un risque de hausse des tarifs.",
       "source": {
-        "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Velcro"
+        "nom": "franceinfo",
+        "url": "https://www.franceinfo.fr/sante/medicament/vogalene-tiorfan-spasfon-les-medicaments-dont-l-efficacite-est-jugee-moderee-ou-faibles-seront-moins-bien-rembourses-en-2027_8351591.html"
       },
       "en": {
-        "titre": "Velcro, born of a walk",
-        "texte": "In the 1940s, back from hunting, Swiss engineer George de Mestral pulled burdock burrs off his clothes and his dog. Under a microscope he saw tiny hooks: the idea for Velcro was born.",
-        "plus": "The name combines the French words “velours” (velvet) and “crochet” (hook). Early cotton versions disappointed; nylon and polyester worked after several years of effort. In 1968 the Apollo missions used it on spacesuits and sample bags.",
+        "titre": "Less refunded care in France",
+        "texte": "Since 1 January, French health insurance refunds less for some medicines: 15% instead of 30% for those rated “moderately” effective, 5% instead of 15% for “low” effectiveness, such as Gaviscon.",
+        "plus": "Dental care, medical transport and medical equipment also drop to 50%. Most top-up insurers should cover the gap, but they estimate it could cost them over a billion euros in 2027, with a risk of higher premiums.",
         "quiz": {
-          "question": "Which plant inspired the invention of Velcro?",
+          "question": "Since 2027, at what rate does French health insurance refund medicines rated as having “low” effectiveness?",
           "choix": [
-            "Burdock",
-            "Nettle",
-            "Ivy",
-            "Sea holly"
+            "5%",
+            "15%",
+            "30%",
+            "65%"
           ]
         }
       },
       "quiz": {
-        "question": "Quelle plante a inspiré l’invention du Velcro ?",
+        "question": "Depuis 2027, à quel taux l’Assurance maladie rembourse-t-elle les médicaments à efficacité jugée « faible » ?",
         "choix": [
-          "La bardane",
-          "L’ortie",
-          "Le lierre",
-          "Le chardon bleu"
+          "5 %",
+          "15 %",
+          "30 %",
+          "65 %"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "nature",
-      "titre": "L’axolotl répare son corps",
-      "texte": "Cette salamandre mexicaine au drôle de sourire sait reconstituer un œil manquant, et même certaines parties de son cerveau. Autre particularité : elle garde souvent toute sa vie ses branchies de larve.",
-      "plus": "Ce maintien de la forme juvénile s’appelle la néoténie. L’animal vit naturellement dans la région de Xochimilco, près de Mexico. Très répandu en aquarium et en laboratoire, il est pourtant classé en danger critique d’extinction dans la nature.",
+      "id": "crypto",
+      "titre": "2026, année noire des cryptos",
+      "texte": "Le bitcoin et l’ether ont perdu plus de 40 % en 2026, leur pire année depuis 2022. Piratages, argent qui quitte les fonds indiciels et attrait de l’IA ont détourné les investisseurs.",
+      "plus": "Au 31 décembre, l’ensemble du marché pesait environ 1 840 milliards de dollars, contre 3 000 milliards un an plus tôt. Les actions liées au secteur ont souffert aussi : Strategy, gros détenteur de bitcoins, recule d’environ 59 %, et le fabricant Canaan d’environ 90 %.",
       "source": {
-        "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Axolotl"
+        "nom": "Boursorama (Reuters)",
+        "url": "https://www.boursorama.com/bourse/actualites/les-actions-du-secteur-des-cryptomonnaies-enregistrent-de-lourdes-pertes-annuelles-alors-que-le-bitcoin-perd-plus-d-un-tiers-de-sa-valeur-b42b7ea48e82b2ea9470159629dee9cd"
       },
       "en": {
-        "titre": "The self-repairing axolotl",
-        "texte": "This Mexican salamander with a curious smile can rebuild a missing eye, and even parts of its brain. Another oddity: it often keeps its larval gills all its life.",
-        "plus": "Keeping a juvenile form is called neoteny. The animal lives naturally in the Xochimilco area near Mexico City. Common in aquariums and laboratories, it is nevertheless listed as critically endangered in the wild.",
+        "titre": "2026, a dark year for crypto",
+        "texte": "Bitcoin and ether lost more than 40% in 2026, their worst year since 2022. Hacks, money leaving exchange-traded funds and the pull of AI turned investors away.",
+        "plus": "On 31 December, the whole market was worth about 1,840 billion dollars, against 3,000 billion a year earlier. Related shares suffered too: Strategy, a big bitcoin holder, is down about 59%, and equipment maker Canaan about 90%.",
         "quiz": {
-          "question": "Which country does the axolotl come from?",
+          "question": "Roughly how did bitcoin perform over 2026?",
           "choix": [
-            "Mexico",
-            "Japan",
-            "Madagascar",
-            "Australia"
+            "Down more than 40%",
+            "Down about 10%",
+            "Up about 20%",
+            "Almost unchanged"
           ]
         }
       },
       "quiz": {
-        "question": "De quel pays l’axolotl est-il originaire ?",
+        "question": "En 2026, quelle a été à peu près l’évolution du bitcoin sur l’année ?",
         "choix": [
-          "Le Mexique",
-          "Le Japon",
-          "Madagascar",
-          "L’Australie"
+          "Plus de 40 % de baisse",
+          "Environ 10 % de baisse",
+          "Environ 20 % de hausse",
+          "Un prix presque stable"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "immobilier",
-      "titre": "Neuf : adieu la chaudière gaz",
-      "texte": "Depuis ce 1er janvier, les nouvelles constructions de logements ne peuvent plus intégrer de chaudière au gaz, même en appoint d’un autre système de chauffage.",
-      "plus": "La mesure fait partie du plan du gouvernement pour électrifier le pays et réduire sa dépendance aux énergies fossiles. Des exceptions sont prévues, notamment pour les systèmes de secours et certains raccordements à des réseaux de chaleur.",
+      "id": "economie",
+      "titre": "Un budget à l’heure, enfin",
+      "texte": "Les budgets 2027 de l’État et de la Sécu ont été publiés au Journal officiel le 31 décembre. La France a donc un budget dès le 1er janvier, une première depuis la dissolution de 2024.",
+      "plus": "Le gouvernement Lecornu vise un déficit de 5 % du PIB en 2027, contre 5,4 % attendus en 2026, avec 47 milliards d’euros d’effort. Il a recouru sept fois au 49.3. Le Conseil constitutionnel a censuré la « taxe lapin » sur les rendez-vous médicaux manqués.",
       "source": {
-        "nom": "France 3 Corse",
-        "url": "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/prix-de-l-energie-montant-des-aides-logement-ce-qui-change-en-corse-a-partir-du-1er-janvier-3472490.html"
+        "nom": "franceinfo (AFP)",
+        "url": "https://www.franceinfo.fr/economie/budget/les-textes-budgetaires-pour-2027-promulgues-au-journal-officiel-la-france-sera-dotee-d-un-budget-au-1er-janvier-pour-la-premiere-fois-depuis-la-dissolution-de-2024_8350952.html"
       },
       "en": {
-        "titre": "New homes: no more gas boilers",
-        "texte": "Since 1 January, new housing in France can no longer include a gas boiler, not even as a back-up to another heating system.",
-        "plus": "The measure is part of the government’s plan to electrify the country and reduce its reliance on fossil fuels. There are exceptions, notably for emergency systems and some connections to district heating networks.",
+        "titre": "A budget on time, at last",
+        "texte": "France’s 2027 state and social security budgets were published in the Official Journal on 31 December. So the country has a budget from 1 January, a first since the 2024 dissolution of parliament.",
+        "plus": "The Lecornu government is aiming for a deficit of 5% of GDP in 2027, against 5.4% expected in 2026, through a 47-billion-euro effort. It used article 49.3 seven times. The Constitutional Council struck down the fee for missed medical appointments.",
         "quiz": {
-          "question": "Which equipment has been barred from new homes in France since January 2027?",
+          "question": "What public deficit, as a share of GDP, is France targeting for 2027?",
           "choix": [
-            "Gas boilers",
-            "Heat pumps",
-            "Electric radiators",
-            "Solar water heaters"
+            "5%",
+            "3%",
+            "4%",
+            "7%"
           ]
         }
       },
       "quiz": {
-        "question": "Quel équipement est écarté des logements neufs en France depuis janvier 2027 ?",
+        "question": "Quel déficit public, en part du PIB, la France vise-t-elle pour 2027 ?",
         "choix": [
-          "La chaudière au gaz",
-          "La pompe à chaleur",
-          "Le radiateur électrique",
-          "Le chauffe-eau solaire"
-        ],
-        "reponse": 0
-      }
-    },
-    {
-      "id": "bourse",
-      "titre": "CAC 40 : +2,8 % en 2026",
-      "texte": "La Bourse de Paris a terminé 2026 en hausse de 2,80 %, à 8 377,92 points. C’est bien moins que Francfort (plus de 8 %), Londres (plus de 10 %) ou Milan (environ 15 %).",
-      "plus": "Le luxe a lourdement reculé : LVMH perd 43 % et Kering 51 %. L’Oréal, en hausse de 23 %, est devenu en septembre la première capitalisation de Paris. Le record de clôture de l’indice date du 10 août, à 8 726,03 points.",
-      "source": {
-        "nom": "MoneyVox (AFP)",
-        "url": "https://www.moneyvox.fr/bourse/actualites/111947/cac-40-hausse-modeste-en-2026-pour-la-bourse-de-paris-loin-derriere-ses-voisins-en-europe"
-      },
-      "en": {
-        "titre": "CAC 40: up 2.8% in 2026",
-        "texte": "The Paris stock market ended 2026 up 2.80%, at 8,377.92 points. That is far less than Frankfurt (over 8%), London (over 10%) or Milan (about 15%).",
-        "plus": "Luxury fell heavily: LVMH lost 43% and Kering 51%. L’Oréal, up 23%, became the largest company by market value in Paris in September. The index’s record close dates from 10 August, at 8,726.03 points.",
-        "quiz": {
-          "question": "Which company became the largest by market value on the Paris stock exchange in 2026?",
-          "choix": [
-            "L’Oréal",
-            "LVMH",
-            "Hermès",
-            "TotalEnergies"
-          ]
-        }
-      },
-      "quiz": {
-        "question": "Quelle entreprise est devenue en 2026 la première capitalisation de la Bourse de Paris ?",
-        "choix": [
-          "L’Oréal",
-          "LVMH",
-          "Hermès",
-          "TotalEnergies"
+          "5 %",
+          "3 %",
+          "4 %",
+          "7 %"
         ],
         "reponse": 0
       }
     },
     {
       "id": "histoire",
-      "titre": "2002 : l’euro dans les poches",
-      "texte": "Le 1er janvier 2002, à minuit, les billets et les pièces en euros entrent en circulation. Francs, marks ou pesetas vivent leurs dernières semaines : il faut désormais compter autrement.",
-      "plus": "L’euro existait déjà depuis 1999, mais seulement pour les virements et les comptes. Douze pays ont adopté les nouvelles espèces en 2002. En France, un euro valait 6,55957 francs.",
+      "titre": "1492 : Grenade se rend",
+      "texte": "Le 2 janvier 1492, les Rois catholiques, Isabelle de Castille et Ferdinand d’Aragon, prennent Grenade, dernier royaume musulman d’Espagne, défendu par le sultan Boabdil.",
+      "plus": "La chute de la ville met fin à la guerre de Grenade, commencée en 1482, et à la Reconquête, et clôt plus de 780 ans de présence musulmane dans la péninsule Ibérique. Grenade commémore toujours l’événement chaque 2 janvier.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Euro"
+        "url": "https://fr.wikipedia.org/wiki/Prise_de_Grenade"
       },
       "en": {
-        "titre": "2002: euros in pockets",
-        "texte": "At midnight on 1 January 2002, euro notes and coins came into circulation. Francs, marks and pesetas were in their final weeks: people had to count differently.",
-        "plus": "The euro had existed since 1999, but only for transfers and accounts. Twelve countries adopted the new cash in 2002. In France, one euro was worth 6.55957 francs.",
+        "titre": "1492: Granada surrenders",
+        "texte": "On 2 January 1492, the Catholic Monarchs, Isabella of Castile and Ferdinand of Aragon, took Granada, the last Muslim kingdom in Spain, defended by Sultan Boabdil.",
+        "plus": "The fall of the city ended the Granada War, begun in 1482, and the Reconquista, closing more than 780 years of Muslim presence in the Iberian Peninsula. Granada still commemorates the event every 2 January.",
         "quiz": {
-          "question": "In which year did euro notes and coins come into circulation?",
+          "question": "In which year did the Catholic Monarchs take the city of Granada?",
           "choix": [
-            "2002",
-            "1999",
-            "2000",
-            "2005"
+            "1492",
+            "1453",
+            "1515",
+            "1415"
           ]
         }
       },
       "quiz": {
-        "question": "En quelle année les billets et pièces en euros sont-ils entrés en circulation ?",
+        "question": "En quelle année les Rois catholiques ont-ils pris la ville de Grenade ?",
         "choix": [
-          "2002",
-          "1999",
-          "2000",
-          "2005"
+          "1492",
+          "1453",
+          "1515",
+          "1415"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "mythologie",
-      "titre": "Janus, le dieu de janvier",
-      "texte": "Si le mois s’appelle janvier, c’est à cause de Janus, dieu romain des commencements et des portes. On le représente avec deux visages : l’un regarde le passé, l’autre l’avenir.",
-      "plus": "Son temple, sur le Forum romain, restait ouvert en temps de guerre et fermé en temps de paix : il a rarement été fermé. Le dieu porte souvent une clé et un bâton, et n’a pas d’équivalent direct chez les Grecs.",
+      "id": "geographie",
+      "titre": "Deux îles, deux jours",
+      "texte": "Dans le détroit de Béring, la Grande Diomède (Russie) et la Petite Diomède (États-Unis) sont à moins de 4 km. La ligne de changement de date passe entre elles : on les surnomme l’île de demain et l’île d’hier.",
+      "plus": "Le décalage entre les deux atteint 21 heures, 20 en été. Pendant la guerre froide, la frontière était fermée : on parlait de « rideau de glace ». En 1987, la nageuse américaine Lynne Cox a fait la traversée, saluée par Reagan et Gorbatchev.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Janus_(mythologie)"
+        "url": "https://fr.wikipedia.org/wiki/%C3%8Eles_Diom%C3%A8de"
       },
       "en": {
-        "titre": "Janus, the god of January",
-        "texte": "January owes its name to Janus, the Roman god of beginnings and doorways. He is shown with two faces: one looking at the past, the other at the future.",
-        "plus": "His temple in the Roman Forum stayed open in wartime and closed in peacetime: it was rarely closed. The god often holds a key and a staff, and has no direct Greek equivalent.",
+        "titre": "Two islands, two days",
+        "texte": "In the Bering Strait, Big Diomede (Russia) and Little Diomede (United States) are less than 4 km apart. The date line runs between them: they are nicknamed Tomorrow Island and Yesterday Island.",
+        "plus": "The time difference between them is 21 hours, 20 in summer. During the Cold War the border was closed and people spoke of an “ice curtain”. In 1987, American swimmer Lynne Cox made the crossing, praised by Reagan and Gorbachev.",
         "quiz": {
-          "question": "How is the Roman god Janus usually depicted?",
+          "question": "In which strait between Russia and the United States are the Diomede Islands?",
           "choix": [
-            "With two faces",
-            "With a single eye",
-            "With winged feet",
-            "With a falcon’s head"
+            "The Bering Strait",
+            "The Strait of Magellan",
+            "The Strait of Hormuz",
+            "The Strait of Malacca"
           ]
         }
       },
       "quiz": {
-        "question": "Comment le dieu romain Janus est-il le plus souvent représenté ?",
+        "question": "Dans quel détroit se trouvent les îles Diomède, entre la Russie et les États-Unis ?",
         "choix": [
-          "Avec deux visages",
-          "Avec un seul œil",
-          "Avec des ailes aux pieds",
-          "Avec une tête de faucon"
+          "Le détroit de Béring",
+          "Le détroit de Magellan",
+          "Le détroit d’Ormuz",
+          "Le détroit de Malacca"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "psychologie",
-      "titre": "L’inachevé trotte en tête",
-      "texte": "Dans les années 1920, la psychologue Bluma Zeigarnik fait faire de petites tâches à des enfants et en interrompt la moitié. Ensuite, ils se souviennent environ deux fois plus des tâches inachevées.",
-      "plus": "On parle depuis d’« effet Zeigarnik ». L’explication proposée : une tâche non terminée laisse une tension qui la garde en mémoire. Les séries exploitent un ressort voisin avec le cliffhanger, ce suspense qui coupe l’histoire en plein élan.",
+      "id": "citation",
+      "titre": "Boileau et le vraisemblable",
+      "texte": "« Le vrai peut quelquefois n’être pas vraisemblable. » Boileau, « L’Art poétique », chant III. Autrement dit : la réalité a parfois l’air inventée.",
+      "plus": "Boileau, qui publie ce long poème en 1674, donne là un conseil aux auteurs de théâtre : ne jamais offrir au spectateur « rien d’incroyable ». Il ajoute que l’esprit n’est point ému de ce qu’il ne croit pas.",
       "source": {
-        "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Effet_Zeigarnik"
+        "nom": "Wikisource",
+        "url": "https://fr.wikisource.org/wiki/L%E2%80%99Art_po%C3%A9tique/Chant_III"
       },
       "en": {
-        "titre": "Unfinished business sticks",
-        "texte": "In the 1920s, psychologist Bluma Zeigarnik gave children small tasks and interrupted half of them. Afterwards they recalled the unfinished ones about twice as often.",
-        "plus": "It has been called the “Zeigarnik effect” ever since. The proposed explanation: an unfinished task leaves a tension that keeps it in memory. TV series use a similar device with the cliffhanger, cutting the story in full flow.",
+        "titre": "Boileau on plausibility",
+        "texte": "“Truth may sometimes not seem plausible.” Boileau, “The Art of Poetry”, canto III. In other words, reality sometimes looks made up.",
+        "plus": "Boileau, who published this long poem in 1674, is advising playwrights here: never offer the audience anything unbelievable. He adds that the mind is not moved by what it does not believe.",
         "quiz": {
-          "question": "According to the Zeigarnik effect, which tasks do we remember best?",
+          "question": "Who wrote that the truth may sometimes not seem plausible?",
           "choix": [
-            "Unfinished tasks",
-            "Successful tasks",
-            "The easiest tasks",
-            "The very first tasks"
+            "Boileau",
+            "Molière",
+            "Voltaire",
+            "La Fontaine"
           ]
         }
       },
       "quiz": {
-        "question": "Selon l’effet Zeigarnik, de quelles tâches se souvient-on le mieux ?",
+        "question": "Qui a écrit « Le vrai peut quelquefois n’être pas vraisemblable » ?",
         "choix": [
-          "Les tâches inachevées",
-          "Les tâches réussies",
-          "Les tâches les plus faciles",
-          "Les toutes premières tâches"
+          "Boileau",
+          "Molière",
+          "Voltaire",
+          "La Fontaine"
         ],
         "reponse": 0
       }
     },
     {
       "id": "philosophie",
-      "titre": "Épictète : trier ses soucis",
-      "texte": "Ancien esclave devenu philosophe, Épictète propose de distinguer ce qui dépend de nous (nos jugements, nos désirs) de ce qui n’en dépend pas (le corps, les biens, la réputation). Un bon tri pour commencer l’année !",
-      "plus": "Ce stoïcien, né vers l’an 50, n’a rien écrit : son élève Arrien a consigné son enseignement, notamment dans le « Manuel ». Pour Épictète, ce ne sont pas les choses qui nous troublent, mais l’opinion que nous en avons. Marc Aurèle s’en est beaucoup inspiré.",
+      "titre": "La caverne de Platon",
+      "texte": "Des prisonniers enchaînés depuis toujours ne voient que des ombres sur un mur et les prennent pour la réalité. Avec cette image, Platon demande : et si nous aussi, nous nous contentions d’apparences ?",
+      "plus": "Dans « La République », au livre VII, un prisonnier libéré sort, d’abord ébloui, puis découvre le soleil, image du Bien. Revenu prévenir les autres, il n’est pas cru. Pour Platon, le philosophe doit pourtant redescendre pour les éclairer.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/%C3%89pict%C3%A8te"
+        "url": "https://fr.wikipedia.org/wiki/All%C3%A9gorie_de_la_caverne"
       },
       "en": {
-        "titre": "Epictetus: sorting worries",
-        "texte": "A former slave turned philosopher, Epictetus suggests separating what depends on us (our judgements and desires) from what does not (body, possessions, reputation). A good sorting to start the year!",
-        "plus": "This Stoic, born around the year 50, wrote nothing: his pupil Arrian recorded his teaching, notably in the “Handbook”. For Epictetus, it is not things that disturb us but our opinion of them. Marcus Aurelius drew heavily on him.",
+        "titre": "Plato’s cave",
+        "texte": "Prisoners chained all their lives see only shadows on a wall and take them for reality. With this image, Plato asks: what if we too were settling for appearances?",
+        "plus": "In Book VII of the “Republic”, a freed prisoner goes out, is dazzled at first, then discovers the sun, image of the Good. Back to warn the others, he is not believed. For Plato, the philosopher must still go down to enlighten them.",
         "quiz": {
-          "question": "According to Epictetus, which of these depends on us?",
+          "question": "In which work by Plato is the allegory of the cave found?",
           "choix": [
-            "Our judgements",
-            "Our reputation",
-            "Our possessions",
-            "Our body"
+            "The Republic",
+            "The Symposium",
+            "The Phaedo",
+            "The Apology of Socrates"
           ]
         }
       },
       "quiz": {
-        "question": "Selon Épictète, laquelle de ces choses dépend de nous ?",
+        "question": "Dans quel ouvrage de Platon se trouve l’allégorie de la caverne ?",
         "choix": [
-          "Nos jugements",
-          "Notre réputation",
-          "Nos biens",
-          "Notre corps"
+          "La République",
+          "Le Banquet",
+          "Le Phédon",
+          "L’Apologie de Socrate"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "mot",
-      "titre": "Étrennes",
-      "texte": "Les étrennes, ce petit cadeau ou billet offert au Nouvel An, viennent du latin « strena », qui désignait un présent, puis un présage : on donnait pour porter chance.",
-      "plus": "Le mot est attesté en français depuis le XIIe siècle. Il a donné le verbe « étrenner », c’est-à-dire utiliser quelque chose pour la première fois, comme un manteau neuf. On l’emploie le plus souvent au pluriel.",
+      "id": "livre",
+      "titre": "Monte-Cristo : deux mots",
+      "texte": "À la fin du « Comte de Monte-Cristo » d’Alexandre Dumas, le héros laisse une lettre : « toute la sagesse humaine sera dans ces deux mots ». Les voici : « Attendre et espérer ! »",
+      "plus": "La lettre est signée Edmond Dantès, le marin devenu comte. Le roman, paru entre 1844 et 1846, raconte son injuste emprisonnement au château d’If, son évasion, puis sa longue vengeance.",
       "source": {
-        "nom": "Wiktionnaire",
-        "url": "https://fr.wiktionary.org/wiki/%C3%A9trenne"
+        "nom": "Wikisource",
+        "url": "https://fr.wikisource.org/wiki/Le_Comte_de_Monte-Cristo/Chapitre_117"
       },
       "en": {
-        "titre": "Étrennes",
-        "texte": "“Étrennes”, the small gift or banknote given in France at New Year, come from the Latin “strena”, which meant a present, then an omen: people gave to bring luck.",
-        "plus": "The word has existed in French since the 12th century. It gave the verb “étrenner”, meaning to use something for the first time, such as a new coat. It is mostly used in the plural.",
+        "titre": "Monte Cristo’s two words",
+        "texte": "At the end of Alexandre Dumas’s “The Count of Monte Cristo”, the hero leaves a letter: “all human wisdom will be contained in these two words”. Here they are: “Wait and hope!”",
+        "plus": "The letter is signed Edmond Dantès, the sailor turned count. The novel, published between 1844 and 1846, tells of his unjust imprisonment in the Château d’If, his escape and his long revenge.",
         "quiz": {
-          "question": "Which Latin word gave the French New Year “étrennes”?",
+          "question": "With which words does Dumas’s “The Count of Monte Cristo” end?",
           "choix": [
-            "“Strena”",
-            "“Stella”",
-            "“Strata”",
-            "“Donum”"
+            "Wait and hope",
+            "Love and forgive",
+            "Live and forget",
+            "All for one"
           ]
         }
       },
       "quiz": {
-        "question": "De quel mot latin viennent les « étrennes » du Nouvel An ?",
+        "question": "Par quels mots s’achève « Le Comte de Monte-Cristo » de Dumas ?",
         "choix": [
-          "« Strena »",
-          "« Stella »",
-          "« Strata »",
-          "« Donum »"
+          "Attendre et espérer",
+          "Aimer et pardonner",
+          "Vivre et oublier",
+          "Tous pour un"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "jeux-video",
-      "titre": "Mario doit son nom à un loueur",
-      "texte": "Dans « Donkey Kong » (1981), le héros moustachu s’appelait Jumpman. Nintendo of America l’a ensuite rebaptisé en pensant à Mario Segale, propriétaire des entrepôts que la firme louait près de Seattle.",
-      "plus": "Sa tenue doit beaucoup aux limites techniques de l’époque : la moustache évitait de dessiner une bouche, et la casquette rouge évitait de dessiner des cheveux, qui se seraient perdus sur un fond sombre. Dans ce premier jeu, il est charpentier.",
+      "id": "art",
+      "titre": "La Grande Vague d’Hokusai",
+      "texte": "Cette célèbre estampe japonaise, créée vers 1830, montre une vague géante menaçant trois barques. Au fond, tout petit, le mont Fuji. Hokusai avait alors environ 70 ans.",
+      "plus": "Elle ouvre la série des « Trente-six vues du mont Fuji » et tire parti du bleu de Prusse, un pigment importé alors à la mode. Debussy, qui en possédait un exemplaire, a voulu qu’elle figure sur la couverture de sa partition « La Mer », en 1905.",
       "source": {
         "nom": "Wikipédia",
-        "url": "https://fr.wikipedia.org/wiki/Mario_(personnage)"
+        "url": "https://fr.wikipedia.org/wiki/La_Grande_Vague_de_Kanagawa"
       },
       "en": {
-        "titre": "Mario is named after a landlord",
-        "texte": "In “Donkey Kong” (1981), the moustached hero was called Jumpman. Nintendo of America later renamed him after Mario Segale, owner of the warehouses the firm rented near Seattle.",
-        "plus": "His look owes much to the technical limits of the time: the moustache avoided drawing a mouth, and the red cap avoided drawing hair, which would have vanished on a dark background. In that first game, he is a carpenter.",
+        "titre": "Hokusai’s Great Wave",
+        "texte": "This famous Japanese print, made around 1830, shows a giant wave threatening three boats. In the background, tiny, is Mount Fuji. Hokusai was then about 70.",
+        "plus": "It opens the series “Thirty-Six Views of Mount Fuji” and makes use of Prussian blue, an imported pigment then in fashion. Debussy, who owned a copy, wanted it on the cover of his score “La Mer” in 1905.",
         "quiz": {
-          "question": "What was Mario called when he first appeared in “Donkey Kong”?",
+          "question": "Which Japanese artist created “The Great Wave off Kanagawa”?",
           "choix": [
-            "Jumpman",
-            "Luigi",
-            "Wario",
-            "Pauline"
+            "Hokusai",
+            "Hiroshige",
+            "Utamaro",
+            "Kuniyoshi"
           ]
         }
       },
       "quiz": {
-        "question": "Comment s’appelait Mario à ses débuts dans « Donkey Kong » ?",
+        "question": "Quel artiste japonais a créé « La Grande Vague de Kanagawa » ?",
         "choix": [
-          "Jumpman",
-          "Luigi",
-          "Wario",
-          "Pauline"
+          "Hokusai",
+          "Hiroshige",
+          "Utamaro",
+          "Kuniyoshi"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "automobile",
-      "titre": "Le malus auto se durcit",
-      "texte": "Depuis ce 1er janvier, le malus CO2 frappe les voitures neuves dès 103 g/km, contre 108 en 2026. À 130 g/km, la note passe de 983 à 1 504 euros. Les voitures 100 % électriques y échappent.",
-      "plus": "Les hybrides non rechargeables perdent leur abattement de 100 kg sur le malus au poids à partir de 125 g/km de CO2. C’est la date de première immatriculation qui compte, et non celle de la commande. Le total des deux malus est plafonné à 90 000 euros.",
+      "id": "voyage",
+      "titre": "Alberobello et ses cônes",
+      "texte": "Dans les Pouilles, au sud de l’Italie, la petite ville d’Alberobello compte environ 1 500 « trulli » : des maisons de pierre sèche, sans mortier, coiffées d’un toit en forme de cône.",
+      "plus": "Les quartiers des trulli sont inscrits au patrimoine mondial de l’Unesco. Une légende raconte qu’on les montait sans mortier pour les démonter vite lors des contrôles royaux et éviter un impôt. Un professeur d’architecture y voit plutôt une vieille tradition artisanale.",
       "source": {
-        "nom": "Clubic",
-        "url": "https://www.clubic.com/actualite-646318-malus-automobile-2027-103-g-km-hybrides-abattement-100-kg.html"
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Alberobello"
       },
       "en": {
-        "titre": "France’s car penalty tightens",
-        "texte": "Since 1 January, France’s CO2 penalty hits new cars from 103 g/km, against 108 in 2026. At 130 g/km, the bill rises from 983 to 1,504 euros. Fully electric cars are exempt.",
-        "plus": "Non-plug-in hybrids lose their 100 kg allowance on the weight penalty from 125 g/km of CO2. What counts is the date of first registration, not of the order. The two penalties combined are capped at 90,000 euros.",
+        "titre": "Alberobello and its cones",
+        "texte": "In Apulia, in southern Italy, the small town of Alberobello has about 1,500 “trulli”: dry-stone houses built without mortar and topped with cone-shaped roofs.",
+        "plus": "The trulli quarters are on the UNESCO World Heritage list. A legend says they were built without mortar so they could be quickly dismantled during royal inspections, to avoid a tax. An architecture professor sees instead an old craft tradition.",
         "quiz": {
-          "question": "From how much CO2 per kilometre does France’s car penalty apply in 2027?",
+          "question": "What are the cone-roofed houses of Alberobello, in Italy, called?",
           "choix": [
-            "103 grams",
-            "108 grams",
-            "125 grams",
-            "150 grams"
+            "Trulli",
+            "Nuraghi",
+            "Bories",
+            "Riads"
           ]
         }
       },
       "quiz": {
-        "question": "À partir de combien de CO2 par kilomètre le malus auto s’applique-t-il en France en 2027 ?",
+        "question": "Comment appelle-t-on les maisons à toit conique d’Alberobello, en Italie ?",
         "choix": [
-          "103 grammes",
-          "108 grammes",
-          "125 grammes",
-          "150 grammes"
+          "Les trulli",
+          "Les nuraghes",
+          "Les bories",
+          "Les riads"
         ],
         "reponse": 0
       }
     },
     {
-      "id": "bien-etre",
-      "titre": "Un mois sans alcool, et après ?",
-      "texte": "Une étude française a suivi 2 123 participants au « Dry January » 2024 : la part de ceux qui jugent leur sommeil très bon est passée de 9 % à 24 %. Plusieurs mois après, 60 % buvaient moins qu’avant.",
-      "plus": "Selon cette étude de l’hôpital Le Vinatier, à Lyon, publiée en décembre 2025, trois participants sur cinq ont tenu tout le mois. Les bénéfices sont plus nets chez ceux qui buvaient beaucoup. Le défi est né au Royaume-Uni, avec une première campagne en janvier 2013.",
+      "id": "nourriture",
+      "titre": "La galette et sa fève",
+      "texte": "Ce dimanche 3 janvier, c’est l’Épiphanie : à table, le plus jeune se glisse sous la table et désigne qui reçoit chaque part. Celui qui trouve la fève est roi ou reine du jour.",
+      "plus": "La coutume pourrait venir des Saturnales romaines, où un esclave tiré au sort devenait « roi d’un jour ». Depuis 1975, une galette géante est livrée à l’Élysée chaque année, mais elle ne cache aucune fève. Dans le Sud, on préfère souvent la brioche.",
       "source": {
-        "nom": "franceinfo",
-        "url": "https://www.franceinfo.fr/sante/drogue-addictions/dry-january-ne-pas-boire-d-alcool-pendant-un-mois-ameliore-le-sommeil-la-sante-physique-et-mentale-selon-une-etude-francaise_7726672.html"
+        "nom": "Wikipédia",
+        "url": "https://fr.wikipedia.org/wiki/Galette_des_rois"
       },
       "en": {
-        "titre": "A month off alcohol, then what?",
-        "texte": "A French study followed 2,123 people who joined Dry January 2024: the share rating their sleep very good rose from 9% to 24%. Months later, 60% were drinking less than before.",
-        "plus": "According to this study by Le Vinatier hospital in Lyon, published in December 2025, three in five participants lasted the whole month. Benefits were clearer among heavy drinkers. The challenge began in the UK, with a first campaign in January 2013.",
+        "titre": "The king cake and its charm",
+        "texte": "Sunday 3 January is Epiphany in France: the youngest hides under the table and says who gets each slice. Whoever finds the “fève”, a small charm, is king or queen for the day.",
+        "plus": "The custom may come from the Roman Saturnalia, when a slave chosen by lot became “king for a day”. Since 1975, a giant galette has been delivered to the Élysée each year, with no charm inside. In the south, a brioche cake is often preferred.",
         "quiz": {
-          "question": "In which country was the “Dry January” campaign born under that name?",
+          "question": "What is special about the giant galette given each year to the French president?",
           "choix": [
-            "The United Kingdom",
-            "France",
-            "Sweden",
-            "Canada"
+            "It has no charm inside",
+            "It is square",
+            "It hides two charms",
+            "It is savoury"
           ]
         }
       },
       "quiz": {
-        "question": "Dans quel pays la campagne « Dry January » est-elle née sous ce nom ?",
+        "question": "Qu’a de particulier la galette géante offerte chaque année au président de la République ?",
         "choix": [
-          "Au Royaume-Uni",
-          "En France",
-          "En Suède",
-          "Au Canada"
+          "Elle n’a pas de fève",
+          "Elle est carrée",
+          "Elle contient deux fèves",
+          "Elle est salée"
         ],
         "reponse": 0
       }
     },
     {
       "id": "question",
-      "titre": "Qu’oserais-tu sans la peur ?",
-      "texte": "Si tu étais certain que personne ne se moquerait en cas d’échec, que tenterais-tu cette année ? Et qu’est-ce qui te freine le plus : rater, ou qu’on te voie rater ?",
+      "titre": "À qui donnes-tu ton temps ?",
+      "texte": "Pense à ta dernière semaine. Les personnes que tu dis les plus importantes ont-elles eu les meilleures heures, ou seulement les restes ?",
       "en": {
-        "titre": "What would you dare, unafraid?",
-        "texte": "If you were sure nobody would laugh if you failed, what would you try this year? And what holds you back more: failing, or being seen to fail?"
+        "titre": "Who gets your time?",
+        "texte": "Think about your past week. Did the people you call the most important get your best hours, or only the leftovers?"
       }
     }
   ]
